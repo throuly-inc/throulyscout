@@ -143,7 +143,7 @@ const FAQS = [
   },
   {
     q: 'Is throuly available in my state?',
-    a: 'throuly opens in New York City first. Join the waitlist and we’ll email you when it opens near you. Until then, Scout’s Analyzer tools work for homes in any state.',
+    a: 'Throuly opens in New York City first. Join the waitlist and we’ll email you when it opens near you.',
   },
   {
     q: 'How much does throuly cost?',
@@ -2240,6 +2240,15 @@ const css = `
   .lp-hero-home.h1 { right: auto; left: 700px; top: 386px; transform: rotate(4deg); animation: lp-pop-in 0.18s ease-out 0.6s both, lp-pop-h1-desk 0.66s cubic-bezier(0.45, 1.45, 0.8, 1) 0.6s both; }
   .lp-hero-home.h2 { right: auto; left: 672px; top: 484px; transform: rotate(-3deg); animation: lp-pop-in 0.24s ease-out 0.84s both, lp-pop-h2-desk 0.66s cubic-bezier(0.45, 1.45, 0.8, 1) 0.84s both; }
   .lp-hero-home.h3 { right: auto; left: 682px; top: 561px; transform: rotate(2deg); animation: lp-pop-in 0.24s ease-out 1.08s both, lp-pop-h3-desk 0.66s cubic-bezier(0.45, 1.45, 0.8, 1) 1.08s both; }
+}
+/* Small laptops (1000–1199px): photo beside the copy, like the desktop frame,
+   instead of stacked under it. */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .lp .lp-hero { padding: 48px 0 56px; }
+  .lp-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 48px; align-items: center; }
+  .lp-roles { grid-column: 1 / -1; }
+  .lp .lp-h1 { font-size: 56px; line-height: 60px; }
+  .lp-hero-visual { height: 572px; }
 }
 /* Wider than the design: the scrim follows the photo stage instead of the
    viewport, and the photo's left edge fades into the white page. */
