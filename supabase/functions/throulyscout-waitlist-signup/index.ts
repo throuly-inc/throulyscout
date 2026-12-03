@@ -55,27 +55,85 @@ async function verifyTurnstile(token: string | null, ip: string | null): Promise
 }
 
 const SHARE_URL = "https://throuly.com/?ref=share";
+const REPLY_TO = "throuly <info@throuly.com>";
 
-// Queues the "You're on the list" email; the email-queue function sends it via Resend.
-async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string) {
-  const subject = "You're on the throuly waitlist";
+// The confirmation email, written for what the person picked in the popup.
+// No role (the newsletter form) gets the general version.
+const COPY: Record<string, { subject: string; intro: string; points: string[]; next: string }> = {
+  buyer: {
+    subject: "You're on the list. Your home search starts here.",
+    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be one of the first in.",
+    points: [
+      "Search homes with your real numbers: monthly cost, cash to close and loan type on every listing.",
+      "Stay private. Sellers see an alias like Buyer 7Q4K, not your name, phone or email.",
+      "Tour, offer and close in one place, with an agent only when you want one.",
+    ],
+    next: "We'll email you the day we open so you can set up your search before everyone else.",
+  },
+  seller: {
+    subject: "You're on the list. Let's get your home sold.",
+    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be one of the first sellers in.",
+    points: [
+      "List your home and reach serious buyers who already know what they can afford.",
+      "Compare every offer side by side, with your net proceeds for each.",
+      "One flat fee, not a percentage of your sale price.",
+    ],
+    next: "We'll email you the day we open so you can get your listing ready early.",
+  },
+  agent: {
+    subject: "You're on the list. Compass is coming for agents.",
+    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be among the first agents on Compass.",
+    points: [
+      "Run every deal in one place: clients, showings, offers and closing on one timeline.",
+      "Your clients follow along themselves, so fewer \"any update?\" texts.",
+      "Get matched with buyers and sellers in the areas you know.",
+    ],
+    next: "Before launch we'll reach out to set up your account and check your license.",
+  },
+  pro: {
+    subject: "You're on the list. Get booked inside real deals.",
+    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be among the first throuly Professionals.",
+    points: [
+      "Get booked for inspections and repairs on homes that are under contract.",
+      "Send quotes and share reports right inside the deal.",
+      "Get paid through throuly when the work is done.",
+    ],
+    next: "Before launch we'll be in touch to check your license and insurance.",
+  },
+  default: {
+    subject: "You're on the throuly waitlist",
+    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City.",
+    points: [
+      "Search, sell or represent from one place, without handing out your information.",
+      "One platform for every step, from the first search to the keys.",
+    ],
+    next: "We'll email you the day we open.",
+  },
+};
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// Queues the confirmation email; the email-queue function sends it via Resend.
+async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string, role: string | null) {
+  const c = COPY[role ?? ""] ?? COPY.default;
+  const share = "Know someone buying or selling in New York City? Share the waitlist:";
+  const footer = "You're getting this because you joined the throuly waitlist. Reply to this email with any questions, or to leave the list.";
   const text = [
-    "You're on the list.",
-    "",
-    "throuly opens in New York City first. We'll email you when it's your turn.",
-    "",
-    `Know someone buying or selling? Share the waitlist: ${SHARE_URL}`,
-    "",
-    "No spam. One email when we open. Reply to leave the list any time.",
+    "You're on the list.", "", c.intro, "", ...c.points.map((p) => `- ${p}`), "", c.next, "",
+    `${share} ${SHARE_URL}`, "", "Thanks,", "The throuly team", "", footer,
   ].join("\n");
+  const li = c.points.map((p) => `<li style="margin:0 0 8px">${esc(p)}</li>`).join("");
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#000929;max-width:520px;margin:0 auto;padding:24px">
-<p style="font-size:22px;font-weight:600;margin:0 0 12px">You're on the list.</p>
-<p style="font-size:15px;line-height:1.5;margin:0 0 16px">throuly opens in New York City first. We'll email you when it's your turn.</p>
-<p style="font-size:15px;line-height:1.5;margin:0 0 20px">Know someone buying or selling? Share the waitlist:<br><a href="${SHARE_URL}" style="color:#2a2470">throuly.com</a></p>
-<p style="font-size:12px;color:#5f647c;margin:0">No spam. One email when we open. Reply to leave the list any time.</p></div>`;
+<p style="font-size:24px;font-weight:600;margin:0 0 12px">You're on the list.</p>
+<p style="font-size:15px;line-height:1.55;margin:0 0 16px">${esc(c.intro)}</p>
+<ul style="font-size:15px;line-height:1.5;margin:0 0 16px;padding-left:20px">${li}</ul>
+<p style="font-size:15px;line-height:1.55;margin:0 0 20px">${esc(c.next)}</p>
+<div style="background:#f5f6fa;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px;line-height:1.5">${esc(share)}<br><a href="${SHARE_URL}" style="color:#2a2470;font-weight:600">throuly.com</a></div>
+<p style="font-size:15px;line-height:1.55;margin:0 0 24px">Thanks,<br>The throuly team</p>
+<p style="font-size:12px;line-height:1.5;color:#5f647c;margin:0">${esc(footer)}</p></div>`;
   const { error } = await svc.rpc("enqueue_email", {
     queue_name: "transactional_emails",
-    payload: { to, subject, text, html, label: "waitlist_confirmation", idempotency_key: `waitlist-${id}`, message_id: `waitlist-${id}` },
+    payload: { to, subject: c.subject, text, html, reply_to: REPLY_TO, label: "waitlist_confirmation", idempotency_key: `waitlist-${id}`, message_id: `waitlist-${id}` },
   });
   if (error) console.error("waitlist-signup: could not queue confirmation", error);
 }
@@ -123,7 +181,7 @@ serve(async (req) => {
         .upsert({ email: rawEmail, source, role } as never, { onConflict: "normalized_email", ignoreDuplicates: true })
         .select("id");
       // Only first-time signups get the confirmation email.
-      if (Array.isArray(inserted) && inserted.length > 0) await sendConfirmation(svc, rawEmail, (inserted[0] as { id: string }).id);
+      if (Array.isArray(inserted) && inserted.length > 0) await sendConfirmation(svc, rawEmail, (inserted[0] as { id: string }).id, role);
     } else {
       await svc
         .from("pricing_waitlist")
