@@ -183,7 +183,7 @@ const QUOTES = [
     quote: 'Yield and cap rate are right on the listing. I ruled out ten homes in one afternoon.',
     initials: 'MT',
     name: 'Marcus Tate',
-    meta: 'Investor, Phoenix AZ',
+    meta: 'Investor, Queens NY',
     role: 'Scout',
     tone: 'scout',
   },
@@ -191,7 +191,7 @@ const QUOTES = [
     quote: 'Seeing every offer side by side made the decision obvious. No spreadsheets, no guessing.',
     initials: 'EG',
     name: 'Elena Gomez',
-    meta: 'Seller, Miami FL',
+    meta: 'Seller, Brooklyn NY',
     role: 'List',
     tone: 'list',
   },
@@ -1402,7 +1402,7 @@ export default function Landing() {
                   <figcaption>
                     <span className="lp-ava">{QUOTES[0].initials}</span>
                     <span><strong>{QUOTES[0].name}</strong><em>{QUOTES[0].meta}</em></span>
-                    <span className="lp-story-stat"><b>$9,875</b><small>in equity at closing</small></span>
+                    <span className="lp-story-stat"><b>$11,875</b><small>in equity at closing</small></span>
                   </figcaption>
                 </div>
               </figure>
@@ -2323,6 +2323,8 @@ const css = `
 .lp-sample-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .lp-sample-stats strong { display: block; font-size: 22px; line-height: 30px; font-weight: 600; letter-spacing: -0.4px; }
 .lp-sample-stats span { color: #5f647c; font-size: 14px; line-height: 20px; }
+@media (max-width: 420px) { .lp-sample-stats { gap: 8px; } .lp-sample-stats strong { font-size: 18px; line-height: 26px; letter-spacing: -0.2px; } }
+@media (max-width: 360px) { .lp-sample-stats strong { font-size: 16px; } }
 .lp .lp-numbers .lp-rent-box { margin-top: 20px; padding: 18px; border-radius: 14px; background: #f7f7fc; color: #000929; }
 .lp .lp-numbers .lp-rent-box > span { display: block; color: #5f647c; font-size: 14px; line-height: 20px; margin-bottom: 8px; }
 .lp-rvb-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; line-height: 20px; }
@@ -2417,6 +2419,14 @@ const css = `
 .lp-cash-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 @media (min-width: 1000px) {
   .lp-cash-grid { grid-template-columns: 580px minmax(0, 1fr); gap: 96px; }
+}
+/* Laptop widths: share the row evenly so the three fact cards keep their numbers inside. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .lp-cash-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+  .lp-cash-facts { gap: 12px; }
+  .lp-cash-facts div { padding: 16px; }
+  .lp-cash-facts strong { font-size: 26px; line-height: 34px; letter-spacing: -0.5px; }
+  .lp-cash-facts span { font-size: 14px; line-height: 20px; }
 }
 @media (max-width: 759px) {
   .lp-cash { padding: 64px 0; }
