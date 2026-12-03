@@ -1,0 +1,12 @@
+import { supabase } from '@/integrations/supabase/client'
+
+/* Server-side signup (throulyscout-waitlist-signup): validates, rate-limits,
+   de-duplicates and queues the confirmation email. `?ref=` on the URL is kept
+   as the source so shared links can be counted. */
+export async function joinWaitlist({ email, role, source }: { email: string; role?: string; source: string }) {
+  let ref: string | null = null
+  try { ref = new URLSearchParams(window.location.search).get('ref') } catch { /* no URL */ }
+  const tag = ref ? `${source}:ref-${ref}`.slice(0, 64) : source.slice(0, 64)
+  const { error } = await supabase.functions.invoke('throulyscout-waitlist-signup', { body: { email, role, source: tag, list: 'waitlist' } })
+  if (error) throw error
+}

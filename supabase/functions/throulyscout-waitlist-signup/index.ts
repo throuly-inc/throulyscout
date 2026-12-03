@@ -12,6 +12,7 @@ const corsHeaders = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_ROLES = new Set(["buyer", "seller", "agent", "pro"]);
 const ALLOWED_TIERS = new Set(["free", "premium", "professional", "team"]);
 const RATE_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const RATE_MAX_PER_IP = 5;
@@ -53,6 +54,32 @@ async function verifyTurnstile(token: string | null, ip: string | null): Promise
   }
 }
 
+const SHARE_URL = "https://throuly.com/?ref=share";
+
+// Queues the "You're on the list" email; the email-queue function sends it via Resend.
+async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string) {
+  const subject = "You're on the throuly waitlist";
+  const text = [
+    "You're on the list.",
+    "",
+    "throuly opens in New York City first. We'll email you when it's your turn.",
+    "",
+    `Know someone buying or selling? Share the waitlist: ${SHARE_URL}`,
+    "",
+    "No spam. One email when we open. Reply to leave the list any time.",
+  ].join("\n");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#000929;max-width:520px;margin:0 auto;padding:24px">
+<p style="font-size:22px;font-weight:600;margin:0 0 12px">You're on the list.</p>
+<p style="font-size:15px;line-height:1.5;margin:0 0 16px">throuly opens in New York City first. We'll email you when it's your turn.</p>
+<p style="font-size:15px;line-height:1.5;margin:0 0 20px">Know someone buying or selling? Share the waitlist:<br><a href="${SHARE_URL}" style="color:#2a2470">throuly.com</a></p>
+<p style="font-size:12px;color:#5f647c;margin:0">No spam. One email when we open. Reply to leave the list any time.</p></div>`;
+  const { error } = await svc.rpc("enqueue_email", {
+    queue_name: "transactional_emails",
+    payload: { to, subject, text, html, label: "waitlist_confirmation", idempotency_key: `waitlist-${id}`, message_id: `waitlist-${id}` },
+  });
+  if (error) console.error("waitlist-signup: could not queue confirmation", error);
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
@@ -66,6 +93,7 @@ serve(async (req) => {
     const list = String(body.list ?? "waitlist"); // 'waitlist' or 'pricing_waitlist'
     const source = body.source ? String(body.source).slice(0, 64) : null;
     const desiredTier = body.desired_tier ? String(body.desired_tier) : null;
+    const role = ALLOWED_ROLES.has(String(body.role)) ? String(body.role) : null;
     const turnstileToken = body.turnstile_token ? String(body.turnstile_token) : null;
 
     // Always return the same generic response, regardless of failure mode below.
@@ -90,9 +118,12 @@ serve(async (req) => {
 
     if (list === "waitlist") {
       // ON CONFLICT silently collapses duplicates via unique normalized_email index
-      await svc
+      const { data: inserted } = await svc
         .from("waitlist")
-        .upsert({ email: rawEmail, source } as never, { onConflict: "normalized_email", ignoreDuplicates: true });
+        .upsert({ email: rawEmail, source, role } as never, { onConflict: "normalized_email", ignoreDuplicates: true })
+        .select("id");
+      // Only first-time signups get the confirmation email.
+      if (Array.isArray(inserted) && inserted.length > 0) await sendConfirmation(svc, rawEmail, (inserted[0] as { id: string }).id);
     } else {
       await svc
         .from("pricing_waitlist")

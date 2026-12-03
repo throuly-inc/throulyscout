@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { PrivacyProvider } from "@/contexts/PrivacyContext";
 import { AuthProvider } from "@/hooks/useAuth";
-import Index from "./pages/Index";
+import WaitlistLanding from "./waitlist/WaitlistLanding";
 import Buyers from "./pages/Buyers";
 import HomebuyingFinancialHealth from "./pages/HomebuyingFinancialHealth";
 import HomebuyingResults from "./pages/HomebuyingResults";
@@ -60,7 +60,7 @@ const App = () => (
               <ScrollToTop />
               <Routes>
                 {/* Public routes */}
-                <Route path="/" element={<Index />} />
+                <Route path="/" element={<WaitlistLanding />} />
                 <Route path="/buyers" element={<Buyers />} />
                 <Route path="/homebuying-estimate/financial-health" element={<HomebuyingFinancialHealth />} />
                 <Route path="/homebuying-estimate/results" element={<HomebuyingResults />} />

@@ -1,0 +1,1218 @@
+/* Throuly marketing site. Light only.
+   Scoped under .mkt-root so the app dark theme cannot recolor these pages. */
+
+.mkt-root {
+  --mkt-lavender: #efedfb;
+  --mkt-ink: #000929;
+  --mkt-purple: #5b4bc4;
+  --mkt-white: #ffffff;
+  --mkt-muted: #5f647c;
+  --mkt-faint: #8b90a3;
+  --mkt-line: rgba(0, 9, 41, 0.08);
+  --mkt-footer: #f6f7fa;
+  --mkt-sans: 'Geist', system-ui, sans-serif;
+  --mkt-serif: 'Fraunces', Georgia, serif;
+
+  /* Override app theme tokens for any ledger rules that leak in. */
+  --bg: #efedfb;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f4f3fb;
+  --ink: #000929;
+  --ink-secondary: #3c4460;
+  --ink-tertiary: #6d738c;
+  --ink-muted: #6d738c;
+  --stroke: rgba(0, 9, 41, 0.12);
+  --stroke-soft: rgba(0, 9, 41, 0.06);
+  --shadow-rgb: 0, 9, 41;
+  --accent: #5b4bc4;
+  --accent-hover: #4c3eb0;
+  --accent-subtle: rgba(91, 75, 196, 0.1);
+  --on-accent: #ffffff;
+  --sans: 'Geist', system-ui, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+  --brand-serif: 'Fraunces', Georgia, serif;
+
+  color-scheme: light;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mkt-lavender);
+  color: var(--mkt-ink);
+  font-family: var(--mkt-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='dark'] .mkt-root {
+  color-scheme: light;
+  background: #efedfb;
+  color: #000929;
+}
+
+.mkt-root > main {
+  flex: 1;
+}
+
+.mkt-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mkt-root button,
+.mkt-root input,
+.mkt-root textarea,
+.mkt-root select {
+  font-family: inherit;
+}
+
+.mkt-root :focus-visible {
+  outline: 2px solid var(--mkt-purple);
+  outline-offset: 2px;
+}
+
+/* ---------- Container ---------- */
+
+.mkt-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 760px) {
+  .mkt-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mkt-container {
+    padding-inline: 80px;
+  }
+}
+
+/* ---------- Wordmark ---------- */
+
+.mkt-wordmark img {
+  display: block;
+  width: 94px;
+  height: auto;
+}
+
+.mkt-footer .mkt-wordmark img {
+  width: 126px;
+}
+
+.mkt-wordmark {
+  display: inline-block;
+  font-family: var(--mkt-serif);
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--mkt-ink);
+  text-decoration: none;
+  font-optical-sizing: auto;
+}
+
+/* ---------- Header ---------- */
+
+.mkt-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid #e5e6ea;
+}
+
+.mkt-header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 63px;
+  gap: 16px;
+}
+
+@media (min-width: 760px) {
+  .mkt-header-bar {
+    min-height: 71px;
+  }
+}
+
+.mkt-header:not(.is-compact) .mkt-header-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.mkt-header-measure-clip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mkt-header-measure {
+  position: static;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mkt-nav-row,
+.mkt-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Figma "Site nav link": every primary link is a 12px-padded pill that fills
+   light grey on hover (smart animate, 200ms ease-out). */
+.mkt-nav-row .mkt-nav-link,
+.mkt-nav-desktop .mkt-nav-link {
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  line-height: 24px;
+  transition: background 200ms ease-out, color 200ms ease-out;
+}
+
+.mkt-nav-desktop .mkt-nav-link:hover {
+  background: #f6f7fa;
+  color: var(--mkt-ink);
+}
+
+.mkt-nav-desktop .mkt-nav-link.is-active:not(:hover) {
+  color: var(--mkt-purple);
+}
+
+.mkt-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mkt-header:not(.is-compact) .mkt-header-actions {
+  justify-self: end;
+}
+
+.mkt-header.is-compact > .mkt-container > .mkt-nav-desktop,
+.mkt-header.is-compact > .mkt-container > .mkt-header-actions {
+  display: none;
+}
+
+.mkt-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--mkt-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.mkt-nav-link:hover,
+.mkt-nav-link.is-active {
+  color: var(--mkt-purple);
+}
+
+.mkt-chevron {
+  display: block;
+  width: 16px;
+  height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+  color: #6e7698;
+  transition: transform 200ms ease-out;
+}
+
+/* Log in sits in a pill that fills light grey on hover. Negative margins keep
+   its position identical to a plain link. */
+.mkt-header-actions > .mkt-nav-link {
+  margin-inline: -16px -10px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  transition: background 150ms ease-out, color 150ms ease-out;
+}
+
+.mkt-header-actions > .mkt-nav-link:hover,
+.mkt-header-actions > .mkt-nav-link:focus-visible {
+  background: #f6f7fa;
+  color: var(--mkt-ink);
+}
+
+.mkt-drop {
+  position: relative;
+}
+
+/* Product / Analyzer triggers turn lavender while their menu is open
+   (Figma "Site nav link / State=Open"). */
+.mkt-drop:hover > .mkt-nav-link,
+.mkt-drop:focus-within > .mkt-nav-link,
+.mkt-drop.is-open > .mkt-nav-link {
+  background: var(--mkt-lavender);
+  color: var(--mkt-purple);
+}
+
+.mkt-drop-panel {
+  position: absolute;
+  top: 100%;
+  left: -8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 362px;
+  padding: 8px;
+  /* The bar is 72px and the trigger 40px, so this lands 4px below the header. */
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid #e5e6ea;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px -4px rgba(0, 9, 41, 0.1), 0 4px 8px -2px rgba(0, 9, 41, 0.04);
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  /* Figma smart-animates the menu in: a 200ms ease-out fade. */
+  transition: opacity 200ms ease-out, visibility 0s linear 200ms;
+}
+
+/* Invisible bridge so the panel stays open while the pointer crosses the gap. */
+.mkt-drop-panel::before {
+  content: '';
+  position: absolute;
+  inset: -21px 0 auto;
+  height: 21px;
+}
+
+.mkt-drop:hover .mkt-drop-panel,
+.mkt-drop:focus-within .mkt-drop-panel,
+.mkt-drop.is-open .mkt-drop-panel {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease-out, visibility 0s;
+}
+
+/* While a menu is open Figma lays a 6% navy backdrop over the page. */
+.mkt-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 100vh;
+  background: rgba(0, 9, 41, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+
+.mkt-header:has(.mkt-drop:hover, .mkt-drop:focus-within, .mkt-drop.is-open)::after {
+  opacity: 1;
+}
+
+.mkt-drop:hover .mkt-chevron,
+.mkt-drop:focus-within .mkt-chevron,
+.mkt-drop.is-open .mkt-chevron {
+  transform: rotate(180deg);
+}
+
+.mkt-drop-panel a.mkt-drop-item {
+  display: grid;
+  /* The arrow column is collapsed at rest so descriptions use the full width;
+     on hover it opens and the text reflows narrower, as in the design. */
+  grid-template-columns: 40px minmax(0, 1fr) 0px;
+  column-gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border-radius: 12px;
+  color: var(--mkt-ink);
+  text-decoration: none;
+  white-space: normal;
+  transition: background 160ms ease, grid-template-columns 160ms ease;
+}
+
+.mkt-drop-panel a.mkt-drop-item:hover,
+.mkt-drop-panel a.mkt-drop-item:focus-visible {
+  grid-template-columns: 40px minmax(0, 1fr) 16px;
+}
+
+.mkt-drop-panel a.mkt-drop-item:hover,
+.mkt-drop-panel a.mkt-drop-item:focus-visible,
+.mkt-drop-panel a.mkt-drop-item.is-active {
+  background: #f6f7fa;
+}
+
+.mkt-drop-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--mkt-lavender);
+  color: var(--mkt-purple);
+}
+
+.mkt-drop-icon.is-green {
+  background: #ecfdf3;
+  color: #079455;
+}
+
+.mkt-drop-icon.is-blue {
+  background: #eff8ff;
+  color: #1570ef;
+}
+
+.mkt-root .mkt-header .mkt-drop-icon svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  flex: 0 0 20px;
+}
+
+.mkt-drop-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mkt-drop-text strong {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.mkt-drop-text span {
+  color: #5f647c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.mkt-drop-go {
+  margin-left: -12px;
+  padding-top: 4px;
+  color: var(--mkt-ink);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.mkt-drop-item:hover .mkt-drop-go,
+.mkt-drop-item:focus-visible .mkt-drop-go {
+  margin-left: 0;
+  opacity: 1;
+  transform: none;
+}
+
+.mkt-drop-foot {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7f7fc;
+  color: #5f647c;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+.mkt-drop-foot a {
+  color: var(--mkt-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mkt-drop-foot a:hover {
+  color: var(--mkt-purple);
+}
+
+.mkt-burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #e4e6ee;
+  background: #fff;
+  color: var(--mkt-ink);
+  cursor: pointer;
+}
+
+.mkt-header.is-compact .mkt-burger {
+  display: inline-flex;
+}
+
+.mkt-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  max-height: calc(100dvh - 72px);
+  overflow: auto;
+  background: #fff;
+  border-top: 1px solid #e5e6ea;
+  box-shadow: 0 18px 40px rgba(0, 9, 41, 0.08);
+}
+
+.mkt-menu-inner {
+  padding-top: 8px;
+  padding-bottom: 20px;
+}
+
+.mkt-menu-label {
+  margin: 16px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-faint);
+}
+
+.mkt-menu-sub a,
+.mkt-menu-top {
+  display: flex;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--mkt-line);
+  color: var(--mkt-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mkt-menu-sub a {
+  padding-left: 8px;
+  font-weight: 500;
+}
+
+.mkt-menu-sub a.is-active,
+.mkt-menu-top.is-active {
+  color: var(--mkt-purple);
+}
+
+.mkt-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.mkt-menu-actions .mkt-btn {
+  width: 100%;
+}
+
+/* ---------- Buttons ---------- */
+
+
+.mkt-root .mkt-btn,
+.mkt-root a.mkt-btn,
+.mkt-root button.mkt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: auto;
+  margin: 0;
+  min-height: 48px;
+  padding: 11px 20px;
+  overflow: visible;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #000929;
+  -webkit-text-fill-color: #000929;
+  font-family: var(--mkt-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  /* Figma button states smart-animate in 150ms ease-out. */
+  transition: background 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, color 150ms ease-out;
+}
+
+.mkt-root .mkt-btn:disabled,
+.mkt-root button.mkt-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mkt-root .mkt-btn.mkt-btn-primary,
+.mkt-root a.mkt-btn.mkt-btn-primary,
+.mkt-root a.mkt-btn.mkt-btn-primary:visited,
+.mkt-root button.mkt-btn.mkt-btn-primary {
+  background: #000929;
+  background-color: #000929;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  border-color: #000929;
+}
+
+.mkt-root .mkt-btn.mkt-btn-primary:hover,
+.mkt-root a.mkt-btn.mkt-btn-primary:hover,
+.mkt-root button.mkt-btn.mkt-btn-primary:hover,
+.mkt-root .mkt-btn.mkt-btn-primary:focus,
+.mkt-root a.mkt-btn.mkt-btn-primary:focus,
+.mkt-root button.mkt-btn.mkt-btn-primary:focus,
+.mkt-root .mkt-btn.mkt-btn-primary:focus-visible,
+.mkt-root a.mkt-btn.mkt-btn-primary:focus-visible,
+.mkt-root button.mkt-btn.mkt-btn-primary:focus-visible,
+.mkt-root .mkt-btn.mkt-btn-primary:active,
+.mkt-root a.mkt-btn.mkt-btn-primary:active,
+.mkt-root button.mkt-btn.mkt-btn-primary:active {
+  background: #1b2650;
+  background-color: #1b2650;
+  border-color: #1b2650;
+  box-shadow: 0 1px 3px rgba(0, 9, 41, 0.08), 0 1px 2px -1px rgba(0, 9, 41, 0.06);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.mkt-root .mkt-btn.mkt-btn-secondary,
+.mkt-root a.mkt-btn.mkt-btn-secondary,
+.mkt-root a.mkt-btn.mkt-btn-secondary:visited,
+.mkt-root button.mkt-btn.mkt-btn-secondary {
+  background: #ffffff;
+  background-color: #ffffff;
+  color: #000929;
+  -webkit-text-fill-color: #000929;
+  border-color: #c5c8d5;
+}
+
+.mkt-root .mkt-btn.mkt-btn-secondary:hover,
+.mkt-root a.mkt-btn.mkt-btn-secondary:hover,
+.mkt-root button.mkt-btn.mkt-btn-secondary:hover,
+.mkt-root .mkt-btn.mkt-btn-secondary:focus-visible,
+.mkt-root a.mkt-btn.mkt-btn-secondary:focus-visible,
+.mkt-root button.mkt-btn.mkt-btn-secondary:focus-visible {
+  border-color: #000929;
+  background: #f6f7fa;
+  background-color: #f6f7fa;
+  color: #000929;
+  -webkit-text-fill-color: #000929;
+}
+
+.mkt-root .mkt-header-actions .mkt-btn,
+.mkt-root .mkt-header-actions a.mkt-btn {
+  flex: 0 0 auto;
+  align-self: center;
+  width: auto;
+  max-width: calc(100vw - 40px);
+  height: auto;
+  min-height: 40px;
+  padding: 8px 16px;
+  overflow: visible;
+  font-size: 14px;
+  line-height: 20px;
+  border-radius: 8px;
+}
+
+/* ---------- Section type ---------- */
+
+.mkt-section {
+  padding-block: 48px;
+}
+
+.mkt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--mkt-purple);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.mkt-h1,
+.mkt-h2 {
+  margin: 0;
+  color: var(--mkt-ink);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.mkt-h1 {
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  line-height: 1.02;
+}
+
+.mkt-h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.mkt-lead {
+  margin: 0;
+  color: #3d4460;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.mkt-muted {
+  color: #6b7188;
+}
+
+.mkt-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid rgba(91, 75, 196, 0.28);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mkt-purple);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+@media (min-width: 760px) {
+  .mkt-section {
+    padding-block: 72px;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.mkt-hero {
+  padding-block: 36px 56px;
+}
+
+.mkt-hero-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .mkt-hero {
+    padding-block: 64px 80px;
+  }
+
+  .mkt-hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+
+/* ---------- Cards ---------- */
+
+.mkt-card {
+  background: #fff;
+  color: var(--mkt-ink);
+  border: 1px solid rgba(0, 9, 41, 0.06);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 9, 41, 0.05);
+  padding: 24px;
+}
+
+.mkt-card-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .mkt-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .mkt-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Ticker ---------- */
+
+.mkt-ticker {
+  overflow: hidden;
+  background: #fff;
+  color: var(--mkt-ink);
+  border-block: 1px solid var(--mkt-line);
+}
+
+.mkt-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: mkt-ticker-scroll 36s linear infinite;
+}
+
+.mkt-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.mkt-ticker-track > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 22px;
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mkt-ticker:not(:has(.mkt-ticker-track)) {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 20px;
+  white-space: nowrap;
+}
+
+@keyframes mkt-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-ticker-track {
+    animation: none;
+  }
+}
+
+/* ---------- Tabs ---------- */
+
+.mkt-tabs {
+  background: #fff;
+  border-bottom: 1px solid var(--mkt-line);
+}
+
+.mkt-tabs-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 63px;
+}
+
+.mkt-tabs-label {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mkt-ink);
+}
+
+.mkt-tabs-list {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mkt-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.mkt-tabs-list a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 0 14px;
+  color: var(--mkt-faint);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mkt-tabs-list a[aria-current='page'] {
+  color: var(--mkt-ink);
+  font-weight: 600;
+}
+
+.mkt-tabs-list a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mkt-ink);
+}
+
+@media (max-width: 759px) {
+  .mkt-tabs-label {
+    display: none;
+  }
+
+  .mkt-tabs-bar {
+    justify-content: flex-start;
+    min-height: 47px;
+  }
+
+  .mkt-tabs-list {
+    gap: 22px;
+  }
+
+  .mkt-tabs-list a {
+    padding: 12px 0 13px;
+  }
+}
+
+/* ---------- Auth split ---------- */
+
+.mkt-auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #fff;
+  color: var(--mkt-ink);
+}
+
+.mkt-auth > :first-child,
+.mkt-auth-photo {
+  position: relative;
+  min-height: 250px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 16px 40px;
+  background: #1b2140 center / cover no-repeat;
+}
+
+.mkt-auth-photo > img,
+.mkt-auth > :first-child > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mkt-auth > :last-child,
+.mkt-auth-form {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin-top: -20px;
+  padding: 28px 20px 40px;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+}
+
+@media (min-width: 900px) {
+  .mkt-auth {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .mkt-auth > :first-child,
+  .mkt-auth-photo,
+  .mkt-auth > :last-child,
+  .mkt-auth-form {
+    flex: 1 1 50%;
+    min-width: 0;
+  }
+
+  .mkt-auth > :first-child,
+  .mkt-auth-photo {
+    min-height: 100dvh;
+    margin: 16px 0 16px 16px;
+    padding: 0;
+    border-radius: 28px;
+    justify-content: flex-start;
+  }
+
+  .mkt-auth > :last-child,
+  .mkt-auth-form {
+    margin-top: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 56px 40px;
+  }
+}
+
+/* ---------- Fields ---------- */
+
+.mkt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--mkt-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mkt-input {
+  width: 100%;
+  box-sizing: border-box;
+  appearance: none;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e3e5ee;
+  border-radius: 12px;
+  background: #fff;
+  color: #000929;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  outline: none;
+}
+
+.mkt-input::placeholder {
+  color: #9aa0b4;
+  font-weight: 500;
+}
+
+.mkt-input:focus {
+  border-color: #000929;
+  box-shadow: 0 0 0 3px rgba(0, 9, 41, 0.06);
+}
+
+.mkt-field.is-error .mkt-input {
+  border-color: #c4362c;
+}
+
+.mkt-error {
+  margin: 0;
+  color: #c4362c;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ---------- Footer ---------- */
+
+.mkt-footer {
+  background: var(--mkt-footer);
+  color: var(--mkt-ink);
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+.mkt-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 20px;
+}
+
+.mkt-footer-brand {
+  grid-column: 1 / -1;
+}
+
+.mkt-footer-tagline {
+  max-width: 320px;
+  margin: 20px 0 0;
+  color: var(--mkt-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.mkt-footer-col h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--mkt-ink);
+}
+
+.mkt-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mkt-footer-col a,
+.mkt-footer-item {
+  color: var(--mkt-muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.mkt-footer-col a:hover {
+  color: var(--mkt-ink);
+}
+
+.mkt-footer-item {
+  display: inline;
+  cursor: default;
+}
+
+.mkt-contact-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mkt-contact-line svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  margin-top: 4px;
+}
+
+.mkt-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e6ea;
+  color: var(--mkt-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mkt-footer-legal p {
+  margin: 0;
+}
+
+.mkt-footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-weight: 500;
+}
+
+/* Phone frame: the legal links sit above the copyright and the link
+   rows run on a 36px pitch */
+@media (max-width: 759px) {
+  .mkt-footer-col ul {
+    gap: 12px;
+  }
+
+  .mkt-footer-tagline {
+    max-width: none;
+  }
+
+  .mkt-footer-legal {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 760px) {
+  .mkt-footer {
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+
+  /* On tablets the brand keeps its own row so the four link columns are wide
+     enough for the email address. */
+  .mkt-footer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mkt-footer-grid {
+    grid-template-columns: 384px repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+  }
+
+  .mkt-footer-brand {
+    grid-column: auto;
+  }
+
+  .mkt-footer-col h2 {
+    margin-bottom: 12px;
+  }
+
+  .mkt-footer-col ul {
+    gap: 12px;
+  }
+
+  .mkt-footer-legal {
+    margin-top: 48px;
+    padding-top: 40px;
+  }
+}
+
+/* Icon size and button text. These beat `.mkt-root a { color: inherit }`
+   (navy text on a navy button) and unscoped page `svg` size rules. */
+
+.mkt-root .mkt-header svg,
+.mkt-root .mkt-footer svg,
+.mkt-root .mkt-menu svg,
+.mkt-root .mkt-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+  overflow: visible;
+}
+
+.mkt-root .mkt-header svg.mkt-chevron,
+.mkt-root .mkt-menu svg.mkt-chevron,
+.mkt-root svg.mkt-chevron {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+}
+
+.mkt-root .mkt-header .mkt-burger svg,
+.mkt-root .mkt-burger svg {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  flex: 0 0 18px;
+}
+
+/* The old site styles every h1–h4 in Playfair (Tailwind base, loaded after
+   this file). No landing heading sets its own font, so reset just the family. */
+.mkt-root :is(h1, h2, h3, h4) { font-family: inherit; }
