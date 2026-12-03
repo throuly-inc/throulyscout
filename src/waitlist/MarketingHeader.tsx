@@ -243,11 +243,8 @@ export function MarketingHeader() {
             <span className="mkt-nav-link">Pricing</span>
           </span>
           <span className="mkt-header-actions">
-            <span className="mkt-nav-link">
-              {measureAccount} <ArrowIcon />
-            </span>
             <span className="mkt-btn mkt-btn-primary">
-              Get started <ArrowUpRightIcon />
+              Join the Waitlist <ArrowUpRightIcon />
             </span>
           </span>
         </div>
@@ -294,11 +291,8 @@ export function MarketingHeader() {
         </nav>
 
         <div className="mkt-header-actions">
-          <SiteLink to={account.to} className="mkt-nav-link">
-            {account.label} <ArrowIcon />
-          </SiteLink>
           <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary">
-            Get started <ArrowUpRightIcon />
+            Join the Waitlist <ArrowUpRightIcon />
           </SiteLink>
         </div>
 
@@ -340,11 +334,8 @@ export function MarketingHeader() {
               Pricing
             </SiteLink>
             <div className="mkt-menu-actions">
-              <SiteLink to={account.to} className="mkt-btn mkt-btn-secondary">
-                {account.label} <ArrowIcon />
-              </SiteLink>
               <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary">
-                Get started <ArrowUpRightIcon />
+                Join the Waitlist <ArrowUpRightIcon />
               </SiteLink>
             </div>
           </div>

@@ -92,7 +92,7 @@ export function MarketingFooter() {
             <SiteLink to="/" className="mkt-wordmark">
               <img src="/marketing/throuly-wordmark.png" alt="throuly" />
             </SiteLink>
-            <p className="mkt-footer-tagline">Your complete guide to real estate across all 50 states.</p>
+            <p className="mkt-footer-tagline">Buy, sell and close in New York City, all in one place.</p>
           </div>
 
           {COLUMNS.map((column) => (
@@ -130,7 +130,7 @@ export function MarketingFooter() {
               <li>
                 <span className="mkt-footer-item mkt-contact-line">
                   <PinIcon />
-                  Available in all 50 states
+                  Available in New York City
                 </span>
               </li>
             </ul>
@@ -138,10 +138,13 @@ export function MarketingFooter() {
         </div>
 
         <div className="mkt-footer-legal">
-          <p>Copyright © 2026 throuly. All rights reserved.</p>
+          <p>© 2026 throuly Realty LLC · Licensed real estate broker in New York</p>
           <div className="mkt-footer-legal-links">
-            <span>Terms and Conditions</span>
-            <span>Privacy Policy</span>
+            <span>Terms of use</span>
+            <span>Privacy</span>
+            <span>Fair housing notice</span>
+            <span>NY operating procedures</span>
+            <span>Accessibility</span>
             <span>Equal Housing Opportunity</span>
           </div>
         </div>

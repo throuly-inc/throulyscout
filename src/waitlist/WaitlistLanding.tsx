@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { MarketingLayout } from './MarketingLayout'
 import { EcosystemDiagram } from './EcosystemDiagram'
-import { readQualifyState, rememberQualifyState } from './qualifyState'
+import { rememberQualifyState } from './qualifyState'
 import { SiteLink } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
 import { SEO } from '@/components/seo/SEO'
@@ -143,7 +143,7 @@ const FAQS = [
   },
   {
     q: 'Is throuly available in my state?',
-    a: 'Yes. You can qualify in any of the 50 states. Scout works out your budget, monthly cost, and the programs you can use before you talk to anyone.',
+    a: 'throuly opens in New York City first. Join the waitlist and we’ll email you when it opens near you. Until then, Scout’s Analyzer tools work for homes in any state.',
   },
   {
     q: 'How much does throuly cost?',
@@ -584,16 +584,10 @@ function finePointerHover(pointerType: string) {
   return pointerType === 'mouse' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 }
 
-function stateIdFromName(name: string | null) {
-  if (!name) return 'or'
-  const match = Object.entries(STATE_NAMES).find(([, label]) => label === name)
-  return match?.[0] ?? 'or'
-}
-
 function UsMap() {
-  const [selected, setSelected] = useState(() => stateIdFromName(readQualifyState()))
+  const [selected, setSelected] = useState('ny')
   useLayoutEffect(() => {
-    rememberQualifyState(STATE_NAMES[selected] ?? 'Oregon')
+    rememberQualifyState(STATE_NAMES[selected] ?? 'New York')
   }, [selected])
   const [hovered, setHovered] = useState<string | null>(null)
   const previewing = hovered != null && hovered !== selected
@@ -615,7 +609,7 @@ function UsMap() {
 
   return (
     <div className="lp-map-card">
-      <p className="lp-map-title">Explore all 50 states</p>
+      <p className="lp-map-title">{selected === 'ny' ? 'Explore New York City' : `Explore ${STATE_NAMES[selected] ?? 'your state'}`}</p>
       <svg
         viewBox="0 0 959 713"
         className="lp-map"
@@ -1002,10 +996,10 @@ export default function Landing() {
                 </label>
                 <div className="lp-cash-math">
                   <p><span>Buyer agent commission, 2.5%</span><b>{money(cashPrice * 0.025)}</b></p>
-                  <p><span>throuly flat fee</span><b>−$2,500</b></p>
+                  <p><span>throuly flat fee</span><b>−$500</b></p>
                   <p><span>Agent consultation, if used</span><b>−$750</b></p>
                 </div>
-                <div className="lp-cash-total"><span>Equity to you at closing</span><strong>{money(Math.max(0, cashPrice * 0.025 - 3250))}</strong></div>
+                <div className="lp-cash-total"><span>Equity to you at closing</span><strong>{money(Math.max(0, cashPrice * 0.025 - 1250))}</strong></div>
                 <p className="lp-cash-fine">Sample numbers. Final fees to be confirmed.</p>
               </div>
             </div>
@@ -1016,9 +1010,9 @@ export default function Landing() {
               <div className="lp-cash-facts">
                 <div><strong>1 fee</strong><span>Flat, not 1% of the price</span></div>
                 <div><strong>0</strong><span>Contracts to tour with throuly</span></div>
-                <div><strong>$9,875</strong><span>Equity on a $525K home</span></div>
+                <div><strong>{money(525000 * 0.025 - 1250)}</strong><span>Equity on a $525K home</span></div>
               </div>
-              <p className="lp-cash-versus"><i /> {money(cashPrice * 0.01 - 3250)} more equity than a 1% fee service on a {money(cashPrice)} home.</p>
+              <p className="lp-cash-versus"><i /> {money(cashPrice * 0.01 - 1250)} more equity than a 1% fee service on a {money(cashPrice)} home.</p>
               <div className="lp-cash-actions">
                 <SiteLink to="/cash-back" className="mkt-btn mkt-btn-primary lp-btn">See your equity</SiteLink>
                 <button
@@ -1186,7 +1180,7 @@ export default function Landing() {
         <section className="lp-section">
           <div className="mkt-container lp-split lp-qualify-split">
             <div>
-              <h2 className="lp-h2">Find out what you qualify for, in any of the 50 states</h2>
+              <h2 className="lp-h2">Find out what you qualify for in New York City</h2>
               <p className="lp-lead">
                 Answer a few questions once. Scout works out your budget, monthly cost and the programs
                 you can use<span className="lp-from-desk">, before you talk to anyone</span>.

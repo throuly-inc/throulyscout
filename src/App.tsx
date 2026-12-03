@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { PrivacyProvider } from "@/contexts/PrivacyContext";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -40,6 +40,12 @@ import Trust from "./pages/Trust";
 import Pricing from "./pages/Pricing";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import { AIChatBot } from "./components/chat/AIChatBot";
+
+// The waitlist landing (Figma) has no chat bubble; every other page keeps it.
+function ChatBotOffLanding() {
+  const { pathname } = useLocation();
+  return pathname === "/" ? null : <AIChatBot />;
+}
 import { GuidedTour } from "./components/onboarding/GuidedTour";
 
 import Scout from "./pages/Scout";
@@ -148,7 +154,7 @@ const App = () => (
 
                 <Route path="*" element={<NotFound />} />
               </Routes>
-              <AIChatBot />
+              <ChatBotOffLanding />
               <GuidedTour />
             </BrowserRouter>
           </PrivacyProvider>
