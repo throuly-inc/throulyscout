@@ -763,7 +763,7 @@ const COMPARE_RIVALS = [
 
 // Each row's rivals follow COMPARE_RIVALS order; throuly is yes on every row.
 const COMPARE_ROWS = [
-  { title: 'Full help or pay per step', sub: 'Choose an agent, or only the help you need', rivals: [false, true, true, true] },
+  { title: 'Full help or pay per step', sub: 'Choose an agent, or only the help you need', rivals: [false, false, false, false] },
   { title: 'List your home on the MLS', sub: 'Reach every buyer and agent', rivals: [true, false, true, true] },
   { title: 'Data Privacy is prioritized', sub: 'No spam calls or texts', rivals: [false, true, true, false] },
   { title: 'Buyers to sellers direct communication', sub: 'No forced middleman', rivals: [false, false, false, true] },
@@ -2587,6 +2587,33 @@ const css = `
   .mkt-root .lp a.lp-why-cta { padding: 0 16px; height: 48px; }
   .lp .lp-reason h3 { margin-top: 20px; }
   .lp .lp-reason p { margin-top: 8px; }
+}
+/* Compare, Figma table card: 432 / 200 / 4 x 150 columns, 88px header, 74px rows */
+@media (min-width: 1200px) {
+  .lp .lp-compare .lp-lead { margin-top: 16px; }
+  .lp .lp-compare-card { margin-top: 32px; padding: 20px 24px; }
+  .lp .lp-compare-table { table-layout: fixed; }
+  .lp .lp-compare-table th, .lp .lp-compare-table td { padding: 14px 16px; height: 74px; box-sizing: border-box; font-size: 16px; line-height: 24px; }
+  .lp .lp-compare-table thead th { height: 88px; padding: 14px 4px; white-space: nowrap; }
+  .lp .lp-compare-table thead .lp-compare-what { padding: 14px 16px; }
+  .lp .lp-compare-table small { margin-top: 2px; font-size: 14px; line-height: 20px; }
+  .lp .lp-compare-table .lp-compare-what { width: 432px; }
+  .lp .lp-compare-table .lp-compare-us { width: 200px; }
+  .lp .lp-compare-table thead .lp-compare-us { padding: 16px; }
+  .lp .lp-compare-table thead .lp-compare-us img { height: 34px; }
+  .lp .lp-compare-table .lp-compare-foot > * { height: 72px; }
+  .lp .lp-compare-table .lp-compare-foot .lp-compare-us { padding: 12px 16px 16px; }
+  .lp .lp-compare-table .lp-mark, .lp .lp-compare-table .lp-mark svg { width: 20px; height: 20px; }
+  .lp .lp-compare-note { margin-top: 32px !important; }
+}
+/* Qualify, Figma: 600px copy centred beside a 616 x 520 map card, 40px gap */
+@media (min-width: 1200px) {
+  .lp .lp-qualify-split { grid-template-columns: 600px 616px; gap: 40px; align-items: center; justify-content: start; }
+  .lp .lp-qualify-split .lp-lead { margin-top: 16px; }
+  .lp .lp-qualify { margin: 28px 0; gap: 20px; }
+  .lp .lp-qualify strong { line-height: 26px; }
+  .lp .lp-qualify p { margin-top: 4px; }
+  .lp .lp-map-card { width: 616px; height: 520px; box-sizing: border-box; padding: 22px 24px; }
 }
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
 .lp .lp-eco { background: #000929; }
