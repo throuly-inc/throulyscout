@@ -35,6 +35,7 @@ interface EmailPayload {
   subject: string
   html?: string
   text?: string
+  reply_to?: string
   idempotency_key?: string
   message_id?: string
 }
@@ -64,6 +65,7 @@ async function sendResendEmail(payload: EmailPayload, apiKey: string): Promise<v
       subject: `${SUBJECT_PREFIX}${payload.subject}`,
       html: payload.html,
       text: payload.text,
+      ...(payload.reply_to ? { reply_to: payload.reply_to } : {}),
     }),
   })
 

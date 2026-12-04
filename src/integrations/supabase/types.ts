@@ -725,6 +725,7 @@ export type Database = {
           email: string
           id: string
           normalized_email: string | null
+          role: string | null
           source: string | null
         }
         Insert: {
@@ -732,6 +733,7 @@ export type Database = {
           email: string
           id?: string
           normalized_email?: string | null
+          role?: string | null
           source?: string | null
         }
         Update: {
@@ -739,6 +741,7 @@ export type Database = {
           email?: string
           id?: string
           normalized_email?: string | null
+          role?: string | null
           source?: string | null
         }
         Relationships: []
