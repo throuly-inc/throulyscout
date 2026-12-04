@@ -15,6 +15,7 @@ import CashBackPage from "./waitlist/pages/CashBackPage";
 import AboutPage from "./waitlist/pages/AboutPage";
 import ResourcesPage from "./waitlist/pages/ResourcesPage";
 import ArticlePage from "./waitlist/pages/ArticlePage";
+import GlossaryPage from "./waitlist/pages/GlossaryPage";
 import Buyers from "./pages/Buyers";
 import HomebuyingFinancialHealth from "./pages/HomebuyingFinancialHealth";
 import HomebuyingResults from "./pages/HomebuyingResults";
@@ -81,7 +82,7 @@ const App = () => (
                 <Route path="/try-it-free" element={<TryItFree />} />
                 <Route path="/welcome" element={<Welcome />} />
                 <Route path="/resources" element={<ResourcesPage tab="blog" />} />
-                <Route path="/resources/glossary" element={<ResourcesPage tab="glossary" />} />
+                <Route path="/resources/glossary" element={<GlossaryPage />} />
                 <Route path="/resources/faq" element={<ResourcesPage tab="faq" />} />
                 <Route path="/resources/:slug" element={<ArticlePage />} />
                 <Route path="/list" element={<ListPage />} />

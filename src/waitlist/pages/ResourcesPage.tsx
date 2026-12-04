@@ -174,7 +174,7 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
   // Figma opens the glossary with A lit but the whole list showing; the filter starts on a click
   const [letter, setLetter] = useState<string | null>('A')
   const [picked, setPicked] = useState(false)
-  const [allTerms, setAllTerms] = useState(false)
+  const [allTerms] = useState(false)
   const [group, setGroup] = useState('General')
   const [open, setOpen] = useState(0)
   const [helpful, setHelpful] = useState<string | null>(null)
@@ -202,13 +202,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
       return letterOk && (!needle || text.includes(needle))
     })
   const capped = !byLetter && !allTerms && !needle && terms.length > PHONE_TERMS
-  const showSeeAll = Boolean(byLetter) || capped
-
-  function seeAllTerms() {
-    setLetter(null)
-    setPicked(false)
-    setAllTerms(true)
-  }
 
   const questions = FAQS.filter((item) => {
     const groupOk = item.group === group
@@ -303,7 +296,7 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
         {showGlossary ? (
           <section className="res-glossary">
             <div className="mkt-container">
-              <h2 className="res-title">Real estate terms, explained simply</h2>
+              <h2 className="res-title">Real estate terms, A-Z explained simply</h2>
               <div className="letters" aria-label="Jump to a letter">
                 {LETTERS.map((item) => {
                   const has = TERMS.some(([name]) => name.startsWith(item))
@@ -340,15 +333,7 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
                   </article>
                 ))}
               </div>
-              {showSeeAll ? (
-                <button
-                  type="button"
-                  className={byLetter ? 'mkt-btn mkt-btn-secondary see-all' : 'mkt-btn mkt-btn-secondary see-all phone-only'}
-                  onClick={seeAllTerms}
-                >
-                  See all terms <ArrowIcon size={20} />
-                </button>
-              ) : null}
+              <Link className="mkt-btn mkt-btn-primary see-all" to="/resources/glossary">See all 132 terms, stage by stage</Link>
             </div>
           </section>
         ) : null}
@@ -823,46 +808,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
         }
 
         /* Platform cards, restyled to the "Pick where you start" frame */
-        .res-page .platform-start { background: #fff; padding: 64px 0; }
-        .res-page .platform-start .mkt-h2 { margin: 0; font-size: 32px; font-weight: 600; line-height: 40px; letter-spacing: -0.008em; }
-        .res-page .platform-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
-        .res-page .platform-card {
-          gap: 0;
-          min-height: 0;
-          padding: 24px;
-          border: 1px solid #e5e6ea;
-          border-radius: 24px;
-          transition: box-shadow 200ms ease-out;
-        }
-        .res-page .platform-card-top { margin-bottom: 32px; }
-        .res-page .is-quiet .platform-icon { width: 48px; height: 48px; border-radius: 8px; }
-        .res-page .is-quiet .platform-icon svg { width: 24px; height: 24px; }
-        .res-page .is-quiet .platform-icon.icon-scout { background: #efedfb; color: #5b4bc4; }
-        .res-page .is-quiet .platform-icon.icon-list { background: #e5f6ea; color: #1d8a4c; }
-        .res-page .is-quiet .platform-icon.icon-compass {
-          background-color: #eff8ff;
-          background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231570ef' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M7 3.5h6.8L19 8.4V20a1.2 1.2 0 0 1-1.2 1.2H7A1.2 1.2 0 0 1 5.8 20V4.7A1.2 1.2 0 0 1 7 3.5z'/><path d='M13.5 3.8V8.6H18.4'/><path d='M8.4 12.4h7.2M8.4 16h4.8'/></svg>");
-          background-repeat: no-repeat;
-          background-position: center;
-          background-size: 24px 24px;
-        }
-        .res-page .icon-compass svg { display: none; }
-        .res-page .platform-kicker { margin: 0 0 8px; color: #5f647c; font-size: 14px; font-weight: 500; line-height: 20px; }
-        .res-page .platform-card h3 { margin: 0 0 8px; color: #000929; font-size: 32px; font-weight: 600; line-height: 40px; letter-spacing: -0.008em; }
-        .res-page .platform-card h3 + p { margin: 0 0 32px; color: #5f647c; font-size: 18px; line-height: 28px; letter-spacing: -0.001em; }
-        .res-page .platform-pill {
-          gap: 8px;
-          height: 40px;
-          padding: 0 16px;
-          box-sizing: border-box;
-          border: 1px solid #c5c8d5;
-          border-radius: 8px;
-          font-size: 14px;
-          font-weight: 500;
-          line-height: 20px;
-          transition: background 150ms ease-out, border-color 150ms ease-out;
-        }
-        .res-page .platform-pill:hover { background: #f6f7fa; border-color: #000929; }
 
         /* Tablet: phone rhythm with more room, two-up grids */
         @media (min-width: 760px) {
@@ -902,12 +847,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .help-band h2 { font-size: 36px; line-height: 44px; letter-spacing: -0.012em; }
           .res-page .help-band p { font-size: 18px; line-height: 28px; letter-spacing: -0.001em; }
           .res-page .help-actions { flex-direction: row; align-self: center; }
-          .res-page .platform-start { padding: 88px 0; }
-          .res-page .platform-start .mkt-h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.012em; }
-          .res-page .platform-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
-          .res-page .platform-card { padding: 20px; }
-          .res-page .platform-card h3 { font-size: 28px; line-height: 36px; }
-          .res-page .platform-card h3 + p { font-size: 16px; line-height: 24px; }
         }
 
         /* Small desktop: Figma's side-by-side featured card */
@@ -921,10 +860,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .letters { flex-wrap: nowrap; gap: 4px; margin: 40px 0; }
           .res-page .letters button { flex: 1 1 0; min-width: 0; max-width: 40px; width: auto; height: auto; aspect-ratio: 1; }
           .res-page .res-faq .topic-row { margin: 40px 0; }
-          .res-page .platform-grid { gap: 24px; margin-top: 64px; }
-          .res-page .platform-card { padding: 24px; }
-          .res-page .platform-card h3 { font-size: 32px; line-height: 40px; }
-          .res-page .platform-card h3 + p { font-size: 18px; line-height: 28px; }
         }
 
         /* Desktop 1440 frame */
@@ -950,17 +885,20 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .res-help { padding-bottom: 120px; }
           .res-page .help-band { padding: 64px; }
           .res-page .help-band h2 { font-size: 40px; line-height: 48px; }
-          .res-page .platform-start { padding: 120px 0; }
-          .res-page .platform-start .mkt-h2 { font-size: 48px; line-height: 56px; letter-spacing: -0.015em; }
         }
 
         @media (max-width: 759px) {
-          .res-page .platform-card h3 + p { margin-bottom: 16px; }
           .res-page .faq-list .res-q:nth-child(4), .res-page .faq-list .res-q:nth-child(5) { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
           .res-page *, .res-page *::before, .res-page *::after { transition: none !important; }
         }
+        /* Figma Dec 2026: plain-text tags, grey help box, shared platform cards */
+        .res-page .term-cat, .res-page .post-card .tag, .res-page .featured .tag, .res-page .feature-copy .pill { background: none !important; padding: 0 !important; border: 0 !important; color: #5f647c !important; font-size: 12px; line-height: 16px; font-weight: 500; }
+        .res-page .term-cat i, .res-page .post-card .tag i, .res-page .featured .tag i, .res-page .feature-copy .pill i { display: none !important; }
+        .res-page .term-cat.cat-selling { color: #1d8a4c !important; }
+        .res-page .help-band { background: #f7f7fc !important; }
+        .res-page .see-all { background: #000929 !important; border-color: #000929 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
       `}</style>
     </MarketingLayout>
   )
