@@ -29,7 +29,7 @@ const CARDS = [
     id: 'professionals' as const,
     kicker: 'For home pros',
     name: 'Professionals',
-    line: 'Get booked for the work every sale needs.',
+    line: 'Get hired on real home sales.',
     cta: 'Explore Professionals',
     to: '/professionals',
   },
@@ -48,7 +48,9 @@ function PlatformIcon({ id }: { id: 'scout' | 'list' | 'compass' | 'professional
   if (id === 'professionals') {
     return (
       <svg {...common}>
-        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.4-.4-2.3z" />
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
       </svg>
     )
   }
@@ -123,6 +125,13 @@ export function PlatformStart({ here }: { here?: 'scout' | 'list' | 'compass' | 
         .platform-icon.icon-compass { background: #eff8ff; color: #1570ef; }
         .platform-icon.icon-professionals { background: #5b4bc4; color: #fff; }
         .platform-card:not(.is-here) .platform-icon.icon-professionals { background: #efedfb; color: #5b4bc4; }
+        /* Figma Dec 2026: ink icons on lavender, white on the dark "You're here" card */
+        .platform-start { padding: 64px 0; }
+        .platform-grid { margin-top: 40px; }
+        .platform-card { padding: 24px; gap: 24px; }
+        .platform-card:not(.is-here) .platform-icon { background: #efedfb !important; color: #000929 !important; }
+        .platform-card.is-here .platform-icon { background: rgba(255, 255, 255, 0.1) !important; color: #fff !important; }
+        .platform-card.is-here p, .platform-card.is-here .platform-kicker { color: #bfc7db; }
         .platform-card h3 { font-size: clamp(24px, 2.2vw, 32px); }
         .platform-badge { font-size: 12px; line-height: 16px; font-weight: 600; color: #fff; border: 1px solid #c5c8d5; border-radius: 999px; padding: 4px 12px; }
         .platform-pill {

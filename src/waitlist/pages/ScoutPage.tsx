@@ -128,10 +128,10 @@ export default function ScoutPage() {
               Browse live listings, see the true monthly cost of every home, and talk to sellers without giving out your information.
             </p>
             <div className="sc-ctas">
-              <Link className="mkt-btn mkt-btn-primary" to="/signup?role=buy">
+              <Link className="mkt-btn mkt-btn-inverse" to="/signup?role=buy">
                 Start searching <Icon name="arrowUpRight" />
               </Link>
-              <button type="button" className="mkt-btn mkt-btn-secondary" onClick={scrollToFeatures}>
+              <button type="button" className="mkt-btn mkt-btn-inverse" onClick={scrollToFeatures}>
                 See how it works <Icon name="arrow" />
               </button>
             </div>
@@ -183,7 +183,7 @@ export default function ScoutPage() {
             </article>
             <div className="sc-copy">
               <div className="sc-heading">
-                <h2 className="sc-h2">Know the numbers. Before you buy.</h2>
+                <h2 className="sc-h2">Know the numbers. Before you commit.</h2>
                 <p className="sc-sub">
                   Go beyond the asking price. Every home shows what it really costs to own.
                 </p>
@@ -228,14 +228,7 @@ export default function ScoutPage() {
               <article className="sc-feature">
                 <h3>Map and list search</h3>
                 <p><span className="sc-desk-only">A new view of what’s out there. </span>Draw your area, filter by what matters.</p>
-                <div className="sc-visual sc-minimap" aria-hidden="true">
-                  <span className="sc-mpin">$545K</span>
-                  <span className="sc-mpin">$489K</span>
-                  <span className="sc-mpin is-dark">$612K</span>
-                  <span className="sc-mpin is-match">$530K</span>
-                  <span className="sc-mpin">$575K</span>
-                  <i className="sc-mpin is-cluster">12</i>
-                </div>
+                <img className="sc-visual sc-pic" src="/marketing/scout-map.webp" alt="" width={798} height={322} />
               </article>
               <article className="sc-feature">
                 <h3>Saved searches and alerts</h3>
@@ -256,29 +249,23 @@ export default function ScoutPage() {
                       <span>412 7th Ave · 2 hours ago</span>
                     </div>
                   </li>
+                  <li>
+                    <span className="sc-round"><Icon name="calendar" size={18} /></span>
+                    <div>
+                      <strong>Showing confirmed for Sat, Oct 10 at 11:00 AM</strong>
+                      <span>412 7th Ave · 2 hours ago</span>
+                    </div>
+                  </li>
                 </ul>
               </article>
             </div>
             <div className="sc-row2">
               <article className="sc-feature sc-tool">
-                <span className="sc-tool-icon"><Icon name="calculator" size={24} /></span>
                 <h3>Affordability check</h3>
                 <p>See what you can afford before you tour.</p>
-                <div className="sc-visual sc-center">
-                  <div className="sc-meter">
-                    <div className="sc-meter-top">
-                      <span>Debt-to-income</span>
-                      <strong>31%</strong>
-                    </div>
-                    <div className="sc-track" aria-hidden="true">
-                      <i />
-                    </div>
-                    <p>You are inside the 43% most lenders allow.</p>
-                  </div>
-                </div>
+                <img className="sc-visual sc-pic" src="/marketing/scout-afford.webp" alt="" width={361} height={262} />
               </article>
               <article className="sc-feature sc-tool">
-                <span className="sc-tool-icon"><Icon name="chat" size={24} /></span>
                 <h3>In-app messaging</h3>
                 <p>From a question to a connection.</p>
                 <div className="sc-visual sc-center">
@@ -295,31 +282,16 @@ export default function ScoutPage() {
                 </div>
               </article>
               <article className="sc-feature sc-tool">
-                <span className="sc-tool-icon"><Icon name="lock" size={24} /></span>
                 <h3>Privacy controls</h3>
                 <p>Your search stays yours. Sellers see an alias.</p>
-                <div className="sc-visual sc-center">
-                  <div className="sc-alias">
-                    <div className="sc-alias-head">
-                      <p>How sellers see you</p>
-                      <Icon name="lock" size={16} />
-                    </div>
-                    <strong>Buyer 7Q4K</strong>
-                    <div className="sc-chips">
-                      <span>Financing verified</span>
-                      <span>3+ bed house</span>
-                      <span>New York City</span>
-                    </div>
-                    <small>Hidden from sellers: your name, phone, email and balances.</small>
-                  </div>
-                </div>
+                <img className="sc-visual sc-pic" src="/marketing/scout-privacy.webp" alt="" width={361} height={262} />
               </article>
             </div>
             <article className="sc-market">
               <div className="sc-market-copy">
                 <span className="sc-market-icon"><Icon name="barChart" size={22} /></span>
                 <h3>Market dashboard</h3>
-                <p>Local context. Smarter decisions.<span className="sc-desk-only"> Prices, speed and supply for every area you search.</span></p>
+                <p>See prices, how fast homes sell and how many are for sale in every area you search.</p>
               </div>
               <ul>
                 <li>
@@ -354,9 +326,9 @@ export default function ScoutPage() {
         <section className="sc-quote">
           <blockquote className="mkt-container">
             <span className="sc-quote-mark" aria-hidden="true">“</span>
-            <p>I browsed for three weeks before anyone had my number. When I finally reached out, it was on my terms.</p>
+            <p>I browsed for three weeks before anyone had my information. When I finally reached out, it was on my terms.</p>
             <footer>
-              <span>DR</span>
+              <img className="sc-quote-photo" src="/marketing/scout-hero.jpg" alt="" width={48} height={48} />
               <div>
                 <strong>Dana Ruiz</strong>
                 <small>Buyer, New York NY</small>
@@ -367,6 +339,19 @@ export default function ScoutPage() {
       </div>
 
       <PlatformStart here="scout" />
+      <section className="sc-ready">
+        <div className="mkt-container">
+          <div className="sc-ready-inner">
+            <div>
+              <h2>Ready when you are.</h2>
+              <p>Search for free. Share your information only when you are ready.</p>
+            </div>
+            <Link className="mkt-btn sc-ready-btn" to="/signup?role=buy">
+              Start searching <Icon name="arrowUpRight" />
+            </Link>
+          </div>
+        </div>
+      </section>
       <style>{css}</style>
     </MarketingLayout>
   )
@@ -390,6 +375,8 @@ const NAV: { icon: keyof typeof ICONS; label: string; count?: string; on?: boole
 function ScoutMock() {
   return (
     <div className="sc-mock" aria-hidden="true">
+      {/* Desktop and tablet: the Figma House match screen, exported at 2x. */}
+      <img className="sc-shot" src="/marketing/scout-window.webp" alt="" width={1280} height={740} />
       <div className="sc-window">
         <div className="sc-chrome">
           <div className="sc-dots"><i /><i /><i /></div>
@@ -519,7 +506,7 @@ function ScoutMock() {
       <div className="sc-callout sc-callout-b">
         <span className="sc-callout-icon"><Icon name="lock" size={18} /></span>
         <div>
-          <strong>Your number stays private</strong>
+          <strong>Your information stays yours</strong>
           <p>Sellers reach you inside throuly</p>
         </div>
       </div>
@@ -596,10 +583,20 @@ const css = `
 .sc-heading { display: grid; gap: 16px; }
 
 /* Hero */
-.sc-hero { background: var(--lav); padding: 48px 0 40px; text-align: center; }
-.sc-hero-copy { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.sc-hero { background: linear-gradient(rgba(0, 9, 41, 0.78), rgba(0, 9, 41, 0.78)), url('/marketing/scout-hero.jpg') center / cover no-repeat, var(--ink); padding: 64px 0; text-align: center; }
+.sc-hero .sc-h1, .sc-hero .sc-sub { color: #fff; }
+.mkt-root .sc-hero .mkt-btn-inverse, .mkt-root .sc-hero .mkt-btn-inverse:hover { background: #fff; color: var(--ink); -webkit-text-fill-color: var(--ink); border: 0; }
+.mkt-root .sc-hero .mkt-btn-inverse:hover { background: #edeef2; }
+.sc-hero-copy { display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .sc-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); font-size: 14px; line-height: 20px; font-weight: 600; }
 .sc-eyebrow .sc-icon { color: var(--purple); }
+.sc-hero .sc-eyebrow { background: rgba(255, 255, 255, 0.12); border-color: transparent; color: #fff; font-size: 16px; }
+.sc-hero .sc-eyebrow .sc-icon { color: #fff; }
+.sc-shot { display: none; }
+@media (min-width: 760px) {
+  .sc-shot { position: relative; z-index: 1; display: block; width: 100%; height: auto; border: 1px solid #e5e6ea; border-radius: 24px; box-shadow: 0 24px 48px -24px rgba(0, 9, 41, 0.5); }
+  .sc-mock > .sc-window { display: none; }
+}
 .sc-hero .sc-h1 { max-width: 1040px; }
 .sc-hero .sc-sub { max-width: 1040px; margin-top: -4px; }
 .sc-ctas { display: flex; flex-direction: column; gap: 12px; width: 100%; }
@@ -834,18 +831,18 @@ const css = `
   .sc-h1-desk { display: none; }
   .sc-h1-phone { display: inline; }
   /* Phone frame: only the first row of feature tiles carries a picture */
-  .sc-row2 .sc-visual, .sc-market ul, .sc-alerts li:nth-child(n + 2) { display: none; }
+  .sc-market ul, .sc-alerts li:nth-child(n + 2) { display: none; }
   .sc .mkt-container { padding-inline: 20px; }
   .sc-h1 { font-size: clamp(36px, 11.7vw, 44px); line-height: 1.09; letter-spacing: -2.5px; }
   .sc-h2 { font-size: 32px; line-height: 40px; letter-spacing: -0.8px; }
   .sc-sub { font-size: 16px; line-height: 24px; letter-spacing: 0; }
   .sc-heading { gap: 12px; }
-  .sc-hero { padding: 48px 0 32px; text-align: left; }
+  .sc-hero { padding: 48px 0; text-align: left; }
   .sc-hero-copy { align-items: flex-start; gap: 32px; }
   .sc-hero .sc-sub { margin-top: 0; }
   .sc-stage { background: var(--lav); padding-bottom: 64px; }
   .sc-band { display: none; }
-  .sc-mock { display: flex; flex-direction: column; padding-top: 28px; }
+  .sc-mock { display: flex; flex-direction: column; padding-top: 60px; }
   .sc-window { padding: 16px; border-radius: 24px; }
   .sc-chrome, .sc-topbar, .sc-filters { display: none; }
   .sc-app { display: block; height: auto; overflow: visible; background: #fff; }
@@ -925,7 +922,7 @@ const css = `
   .sc-h1 { font-size: 52px; line-height: 60px; letter-spacing: -2px; }
   .sc-h2 { font-size: 40px; line-height: 48px; letter-spacing: -1.2px; }
   .sc-sub { font-size: 18px; line-height: 28px; }
-  .sc-hero { padding: 80px 0 64px; }
+  .sc-hero { padding: 64px 0; }
   .sc-hero-copy { gap: 32px; }
   .sc-hero .sc-sub { margin-top: -12px; }
   .sc-ctas { flex-direction: row; justify-content: center; width: auto; }
@@ -983,9 +980,9 @@ const css = `
 @media (min-width: 1200px) {
   .sc-h1 { font-size: 64px; line-height: 72px; letter-spacing: -2.5px; }
   .sc-h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
-  .sc-hero { padding: 120px 0 80px; }
-  .sc-hero-copy { gap: 40px; }
-  .sc-hero .sc-sub { margin-top: -20px; }
+  .sc-hero { padding: 64px 0; }
+  .sc-hero-copy { gap: 28px; }
+  .sc-hero .sc-sub { margin-top: -12px; }
   .sc-band { height: 380px; }
   .sc-mock { padding: 0; }
   .sc-app { height: 694px; }
@@ -1031,7 +1028,6 @@ const css = `
 }
 
 /* Figma colour pass (Throuly file, Nov 2026) */
-.sc-hero { background: #f7f7fc; }
 .sc-numbers { background: #000929; color: #fff; }
 .sc-numbers .sc-copy h2, .sc-numbers .sc-points strong { color: #fff; }
 .sc-numbers .sc-copy p, .sc-numbers .sc-points span:not(.sc-tile) { color: #c5c8d5; }
@@ -1039,5 +1035,51 @@ const css = `
 .sc-numbers .sc-num-card { border-color: #fff; color: #000929; }
 .mkt-root .sc-numbers a.mkt-btn.sc-cta { background: #fff; border-color: #fff; color: #000929; -webkit-text-fill-color: #000929; }
 .mkt-root .sc-numbers a.mkt-btn.sc-cta:hover { background: #edeef2; }
-.sc-quote { background: #2e3a66; }
+/* Figma Dec 2026: numbers band */
+.sc-numbers .sc-copy p, .sc-numbers .sc-points span:not(.sc-tile) { color: #bfc7db; }
+.sc-numbers .sc-tile { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.sc-num-card { gap: 20px; }
+.sc-stats { gap: 20px; }
+.sc-rentbuy { padding: 16px; background: #f7f7fc; }
+.sc-rentbuy p { color: #2e3a66; }
+.sc-fine { color: #6e7698; }
+.sc-points { gap: 20px; }
+@media (min-width: 760px) { .sc-num-card { padding: 24px; } }
+.sc-features { background: #f7f7fc; }
+.sc-quote { background: #000929; }
+.sc-quote-photo { width: 48px; height: 48px; flex: none; border-radius: 999px; object-fit: cover; object-position: 62% 30%; }
+.sc-ready { background: #000929; color: #fff; padding: 44px 0; }
+.sc-ready-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.sc-ready h2 { margin: 0; color: #fff; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; font-weight: 600; }
+.sc-ready p { margin: 12px 0 0; color: #fff; font-size: 16px; line-height: 24px; }
+.mkt-root .sc-ready .sc-ready-btn { flex: none; height: 48px; padding: 0 16px; background: #fff; border: 0; color: #000929; -webkit-text-fill-color: #000929; font-size: 16px; }
+.mkt-root .sc-ready .sc-ready-btn:hover { background: #edeef2; }
+.sc-ready-btn .sc-icon { width: 20px; height: 20px; }
+@media (min-width: 760px) {
+  .sc-ready-inner { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 64px; }
+  .sc-ready h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
+  .sc-ready p { font-size: 18px; line-height: 28px; }
+}
+.sc-visual { background: #f7f7fc; }
+.sc-visual.sc-pic { display: block; width: 100%; height: auto; min-height: 0; flex: none; padding: 0; background: none; border-radius: 16px; }
+@media (min-width: 760px) {
+  .sc-market-icon { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .sc-market-copy h3 { font-size: 24px; line-height: 32px; }
+  .sc-market-copy p { color: #bfc7db; }
+}
+@media (min-width: 1200px) {
+  .sc-section.sc-numbers { padding: 64px 0; }
+  .sc-section.sc-features { padding: 64px 0; }
+  .sc-quote { padding: 64px 0; }
+  .sc-quote blockquote { gap: 24px; }
+  .sc-quote p { font-size: 40px; line-height: 48px; letter-spacing: -1.2px; }
+  .sc-features-head { margin-bottom: 32px; }
+  .sc-row1, .sc-row2 { gap: 24px; margin-bottom: 32px; }
+  .sc-row1 { grid-template-columns: minmax(0, 848fr) minmax(0, 408fr); }
+  .sc-feature { padding: 24px; }
+  .sc-row1 .sc-visual:not(.sc-pic) { min-height: 322px; }
+  .sc-market { padding: 28px 40px; gap: 28px; }
+  .sc-numbers .sc-split { gap: 40px; }
+  .sc-numbers .sc-copy { gap: 28px; }
+}
 `
