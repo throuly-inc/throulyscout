@@ -169,15 +169,15 @@ export default function CompassPage() {
                           </span>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Stage">
                         <span className="cp-stage-tag" style={{ color: STAGE_COLOR[row[3]] ?? '#2e3a66' }}>
                           <i aria-hidden="true" />
                           {row[3]}
                         </span>
                       </td>
-                      <td className="cp-when">{row[4]}</td>
-                      <td className="cp-next">{row[5]}</td>
-                      <td className="cp-source">{row[6]}</td>
+                      <td className="cp-when" data-label="Last contact">{row[4]}</td>
+                      <td className="cp-next" data-label="Next step">{row[5]}</td>
+                      <td className="cp-source" data-label="Source">{row[6]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -317,6 +317,15 @@ const css = `
   .cp-callout.is-ping { right: -70px; }
 }
 @media (max-width: 759px) {
+  /* Phones: each client becomes a card, so no column hides off the right edge */
+  .cp-table { overflow: visible; background: transparent; border: 0; border-radius: 0; }
+  .cp-table table, .cp-table tbody, .cp-table tr, .cp-table td { display: block; width: auto !important; min-width: 0; }
+  .cp-table thead { display: none; }
+  .cp-table tr { margin-bottom: 12px; padding: 16px; background: #fff; border-radius: 16px; }
+  .cp-table td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 !important; border-top: 1px solid #e5e6ea; font-size: 14px !important; line-height: 20px !important; }
+  .cp-table td:first-child { border-top: 0; padding-top: 0 !important; }
+  .cp-table td[data-label]::before { content: attr(data-label); color: #5f647c; font-size: 12px; line-height: 16px; font-weight: 500; }
+  .cp-next { text-align: right; }
   .cp-ctas { flex-direction: column; align-self: stretch; }
   .mkt-root .cp .cp-ctas .mkt-btn { width: 100%; }
 }

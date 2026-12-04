@@ -812,6 +812,9 @@ const css = `
 
 /* Laptop */
 @media (max-width: 1199px) {
+  .year-table { min-width: 0; }
+  .year-table th, .year-table td { padding: 10px 8px; }
+  .year-table td { font-size: 14px; line-height: 20px; }
   .rent-hero { padding: 64px 0 48px; }
   .rent-hero h1 { font-size: 48px; line-height: 56px; letter-spacing: -2px; }
   .rent-layout { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; }
@@ -876,6 +879,8 @@ const css = `
   .plot svg { height: 172px; }
   .x-axis { margin-top: 12px; }
   .you-tag, .be-tag { top: 4px; }
+  /* Phones: the stay tag sits right of its line, under the break-even tag, so it never clips */
+  .you-tag, .you-tag.is-right { top: 28px; transform: translateX(6px); }
   .be-tag { top: 30px; }
   .chart-card > .hint { font-size: 12px; line-height: 16px; }
   .month-card { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; }

@@ -975,7 +975,7 @@ const css = `
   .sc-row2 > :last-child { grid-column: auto; }
   .sc-row2 > :last-child .sc-visual { padding: 24px 8px; }
   .sc-market { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 40px; }
-  .sc-market li > div { flex-wrap: nowrap; }
+  .sc-market li > div { flex-wrap: wrap; }
 }
 @media (min-width: 1360px) {
   .sc-nav { width: 272px; }

@@ -881,7 +881,8 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .res-glossary, .res-page .res-faq { padding: 120px 0; }
           .res-page .res-title { font-size: 48px; line-height: 56px; letter-spacing: -0.015em; }
           .res-page .letters { gap: 8px; }
-          .res-page .letters button { flex: none; width: 40px; height: 40px; }
+          /* 26 letters at 40px plus gaps is 1240px: let them shrink to fit narrower laptops */
+          .res-page .letters button { flex: 1 1 0; min-width: 0; max-width: 40px; width: auto; height: auto; aspect-ratio: 1; }
           .res-page .res-help { padding-bottom: 120px; }
           .res-page .help-band { padding: 64px; }
           .res-page .help-band h2 { font-size: 40px; line-height: 48px; }

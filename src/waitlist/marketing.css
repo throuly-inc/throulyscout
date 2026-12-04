@@ -1222,7 +1222,7 @@
    peek in. Content sits in the vertical middle. The landing has its own sizes. */
 @media (min-height: 560px) {
   .mkt-root main section:not(section section):not(.cp-col):not(.lp *) {
-    min-height: calc(100svh - 72px);
+    min-height: calc(100svh - var(--mkt-header-h, 72px));
   }
   .mkt-root main section:not(section section):not(.cp-col):not(.lp *):not(.pp-hero):not(.ab-hero) {
     display: flex;
@@ -1236,7 +1236,7 @@
   /* The first section also sits under the Product / Resources tab bar. */
   .mkt-root main .mkt-tabs + section:not(section section):not(.cp-col):not(.lp *),
   .mkt-root main .mkt-tabs + div > section:first-child:not(section section):not(.cp-col):not(.lp *) {
-    min-height: calc(100svh - 72px - var(--mkt-tabs-h, 64px));
+    min-height: calc(100svh - var(--mkt-header-h, 72px) - var(--mkt-tabs-h, 64px));
   }
 }
 @media (max-width: 759px) { .mkt-root { --mkt-tabs-h: 49px; } }
