@@ -2,6 +2,7 @@ import { SiteLink as Link } from '../SiteLink'
 import { MarketingLayout } from '../MarketingLayout'
 import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
+import { QuoteBand, ReadyBand } from './MarketingBands'
 import { Shot } from './shots'
 
 const HOUSE_1 = '/marketing/scout-house-1.jpg'
@@ -323,35 +324,16 @@ export default function ScoutPage() {
           </div>
         </section>
 
-        <section className="sc-quote">
-          <blockquote className="mkt-container">
-            <span className="sc-quote-mark" aria-hidden="true">“</span>
-            <p>I browsed for three weeks before anyone had my information. When I finally reached out, it was on my terms.</p>
-            <footer>
-              <img className="sc-quote-photo" src="/marketing/scout-hero.jpg" alt="" width={48} height={48} />
-              <div>
-                <strong>Dana Ruiz</strong>
-                <small>Buyer, New York NY</small>
-              </div>
-            </footer>
-          </blockquote>
-        </section>
       </div>
 
+      <QuoteBand
+        quote="I browsed for three weeks before anyone had my information. When I finally reached out, it was on my terms."
+        name="Dana Ruiz"
+        role="Buyer, New York NY"
+        photo="/marketing/scout-hero.jpg"
+      />
       <PlatformStart here="scout" />
-      <section className="sc-ready">
-        <div className="mkt-container">
-          <div className="sc-ready-inner">
-            <div>
-              <h2>Ready when you are.</h2>
-              <p>Search for free. Share your information only when you are ready.</p>
-            </div>
-            <Link className="mkt-btn sc-ready-btn" to="/signup?role=buy">
-              Start searching <Icon name="arrowUpRight" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ReadyBand line="Search for free. Share your information only when you are ready." cta="Start searching" to="/signup?role=buy" />
       <style>{css}</style>
     </MarketingLayout>
   )
@@ -812,15 +794,6 @@ const css = `
 .sc-market small { color: var(--faint); font-size: 14px; line-height: 20px; }
 
 /* Quote */
-.sc-quote { background: var(--purple); color: #fff; padding: 72px 0; text-align: center; }
-.sc-quote blockquote { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.sc-quote-mark { height: 48px; font-size: 64px; line-height: 72px; letter-spacing: -2.5px; font-weight: 600; }
-.sc-quote p { max-width: 980px; font-size: 26px; line-height: 34px; letter-spacing: -0.6px; font-weight: 600; }
-.sc-quote footer { display: flex; align-items: center; gap: 12px; text-align: left; }
-.sc-quote footer > span { display: grid; place-items: center; width: 48px; height: 48px; background: var(--lav); border-radius: 999px; color: var(--accent); font-size: 16px; line-height: 24px; font-weight: 600; }
-.sc-quote footer div { display: grid; gap: 2px; }
-.sc-quote strong { font-size: 16px; line-height: 24px; font-weight: 600; }
-.sc-quote small { font-size: 14px; line-height: 20px; }
 
 /* Figma's figures plus the investor returns we already showed */
 .sc-mtop, .sc-mfilters, .sc-tool-icon { display: none; }
@@ -906,11 +879,6 @@ const css = `
   /* Figma Feature tile hover: purple border, soft shadow, filled icon tile, 200ms ease-out */
   .sc-tool, .sc-market { transition: border-color 200ms ease-out, box-shadow 200ms ease-out; }
   .sc-tool-icon, .sc-market-icon { transition: background 200ms ease-out, color 200ms ease-out; }
-  .sc-quote { padding: 64px 0; text-align: left; }
-  .sc-quote blockquote { align-items: flex-start; gap: 20px; }
-  .sc-quote-mark { height: 48px; font-size: 44px; line-height: 48px; }
-  .sc-quote p { font-size: 20px; line-height: 28px; letter-spacing: -0.3px; }
-  .sc-quote footer > span { width: 40px; height: 40px; }
 }
 @media (max-width: 759px) and (hover: hover) and (pointer: fine) {
   .sc-tool:hover, .sc-market:hover { border-color: var(--purple); box-shadow: 0 4px 8px -2px rgba(0, 9, 41, 0.08), 0 2px 4px -2px rgba(0, 9, 41, 0.04); }
@@ -962,9 +930,6 @@ const css = `
   .sc-market ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sc-market li { padding: 20px; }
   .sc-market strong { font-size: 26px; line-height: 34px; }
-  .sc-quote { padding: 96px 0; }
-  .sc-quote blockquote { gap: 32px; }
-  .sc-quote p { font-size: 32px; line-height: 40px; letter-spacing: -1px; }
 }
 @media (min-width: 1000px) {
   .sc-results { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr); }
@@ -1011,9 +976,6 @@ const css = `
   .sc-row2 > :last-child .sc-visual { padding: 24px 8px; }
   .sc-market { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 40px; }
   .sc-market li > div { flex-wrap: nowrap; }
-  .sc-quote { padding: 120px 0; }
-  .sc-quote-mark { height: 72px; }
-  .sc-quote p { font-size: 40px; line-height: 48px; letter-spacing: -1.2px; }
 }
 @media (min-width: 1360px) {
   .sc-nav { width: 272px; }
@@ -1046,20 +1008,6 @@ const css = `
 .sc-points { gap: 20px; }
 @media (min-width: 760px) { .sc-num-card { padding: 24px; } }
 .sc-features { background: #f7f7fc; }
-.sc-quote { background: #000929; }
-.sc-quote-photo { width: 48px; height: 48px; flex: none; border-radius: 999px; object-fit: cover; object-position: 62% 30%; }
-.sc-ready { background: #000929; color: #fff; padding: 44px 0; }
-.sc-ready-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
-.sc-ready h2 { margin: 0; color: #fff; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; font-weight: 600; }
-.sc-ready p { margin: 12px 0 0; color: #fff; font-size: 16px; line-height: 24px; }
-.mkt-root .sc-ready .sc-ready-btn { flex: none; height: 48px; padding: 0 16px; background: #fff; border: 0; color: #000929; -webkit-text-fill-color: #000929; font-size: 16px; }
-.mkt-root .sc-ready .sc-ready-btn:hover { background: #edeef2; }
-.sc-ready-btn .sc-icon { width: 20px; height: 20px; }
-@media (min-width: 760px) {
-  .sc-ready-inner { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 64px; }
-  .sc-ready h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
-  .sc-ready p { font-size: 18px; line-height: 28px; }
-}
 .sc-visual { background: #f7f7fc; }
 .sc-visual.sc-pic { display: block; width: 100%; height: auto; min-height: 0; flex: none; padding: 0; background: none; border-radius: 16px; }
 @media (min-width: 760px) {
@@ -1070,9 +1018,6 @@ const css = `
 @media (min-width: 1200px) {
   .sc-section.sc-numbers { padding: 64px 0; }
   .sc-section.sc-features { padding: 64px 0; }
-  .sc-quote { padding: 64px 0; }
-  .sc-quote blockquote { gap: 24px; }
-  .sc-quote p { font-size: 40px; line-height: 48px; letter-spacing: -1.2px; }
   .sc-features-head { margin-bottom: 32px; }
   .sc-row1, .sc-row2 { gap: 24px; margin-bottom: 32px; }
   .sc-row1 { grid-template-columns: minmax(0, 848fr) minmax(0, 408fr); }
