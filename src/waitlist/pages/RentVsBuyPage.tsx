@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react'
 import { showToast } from '../toast'
+import { exportPdf, PRINT_CSS } from './printReport'
+import { SiteLink as Link } from '../SiteLink'
 import { useSearchParams } from 'react-router-dom'
 import { MarketingLayout } from '../MarketingLayout'
 import { AnalyzerTabs } from '../MarketingTabs'
@@ -196,7 +198,7 @@ export default function RentVsBuyPage() {
     rent: seed.rent,
   }))
   const [flags, setFlags] = useState<Flags>(EMPTY_FLAGS)
-  const [note, setNote] = useState<string | null>(null)
+  const [note] = useState<string | null>(null)
   const [showMath, setShowMath] = useState(false)
   const [editingPlace, setEditingPlace] = useState(false)
   const [draftPlace, setDraftPlace] = useState(place)
@@ -626,9 +628,9 @@ export default function RentVsBuyPage() {
                   </div>
                 </div>
               </div>
-              <div className="end-actions">
-                <button type="button" className="mkt-btn mkt-btn-secondary" onClick={() => setNote('Saving this comparison is not live yet.')}><HeartIcon /> Save</button>
-                <button type="button" className="mkt-btn mkt-btn-secondary" onClick={() => setNote('Exporting a PDF is not live yet.')}><DocIcon /> Export PDF</button>
+              <div className="end-actions" data-print="hide">
+                <Link className="mkt-btn mkt-btn-secondary" to="/signup?role=buy"><HeartIcon /> Save</Link>
+                <button type="button" className="mkt-btn mkt-btn-secondary" onClick={() => exportPdf('throuly rent vs buy')}><DocIcon /> Export PDF</button>
               </div>
             </div>
           </div>
@@ -923,6 +925,15 @@ const css = `
 @media (prefers-reduced-motion: reduce) {
   .rvb *, .rvb *::before, .rvb *::after { transition: none !important; animation: none !important; }
 }
+@media print {
+  .rent-hero { padding: 0 0 16px !important; background: #fff !important; }
+  .rent-hero button, .stay input, .rv-card .mkt-btn, .how { display: none !important; }
+  .rent-layout { display: grid !important; grid-template-columns: 1fr !important; gap: 16px !important; }
+  .rv-card { border: 1px solid #e5e6ea !important; }
+  .verdict, .chart-card, .month-card, .month-col, .year-scroll, label { break-inside: avoid; }
+  .math-wrap { display: block !important; max-height: none !important; opacity: 1 !important; }
+}
+`+PRINT_CSS+`
 `
 
 function MoneyField({
