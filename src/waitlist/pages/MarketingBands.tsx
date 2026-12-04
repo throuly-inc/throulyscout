@@ -53,7 +53,7 @@ export function ReadyBand({ title = 'Ready when you are.', line, cta, to }: { ti
 const css = `
 .mb-quote { background: #000929; color: #fff; padding: 64px 0; text-align: center; }
 .mb-quote blockquote { display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 0 auto; }
-.mb-quote-mark { height: 48px; font-size: 64px; line-height: 72px; letter-spacing: -2.5px; font-weight: 600; }
+.mb-quote-mark { height: 72px; font-size: 64px; line-height: 72px; letter-spacing: -2.5px; font-weight: 600; }
 .mb-quote p { max-width: 980px; margin: 0; color: #fff; font-size: 40px; line-height: 48px; letter-spacing: -1.2px; font-weight: 600; }
 .mb-quote footer { display: flex; align-items: center; gap: 12px; text-align: left; }
 .mb-quote img { width: 48px; height: 48px; flex: none; border-radius: 999px; object-fit: cover; }
