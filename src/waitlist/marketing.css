@@ -1240,3 +1240,8 @@
   }
 }
 @media (max-width: 759px) { .mkt-root { --mkt-tabs-h: 49px; } }
+
+/* The old site sets body text to weight 600 with tight tracking for every
+   element. The marketing pages use the Figma weights: regular unless a rule
+   says otherwise. */
+.mkt-root { font-weight: 400; letter-spacing: normal; }

@@ -103,7 +103,7 @@ const GUIDES: Guide[] = [
 ]
 
 const STEPS = [
-  ['Get verified first', 'Upload a pre-approval letter or proof of cash. We read the terms and show the seller a verified badge, never the file.'],
+  ['Get verified first', 'Upload a pre-approval letter or proof of cash. The seller sees a verified badge, never the file.'],
   ['Pick the home and price', 'Open the home in Scout, check the cost per month and set your price against recent sales nearby.'],
   ['Set your terms', 'Choose the closing date, earnest money and any contingencies. Each one comes with a plain-English note.'],
   ['Send it under your alias', 'The seller gets the offer with your badges. Replies arrive in your throuly inbox, never on your phone.'],
@@ -176,38 +176,21 @@ function PhoneArticle() {
     <>
       <div className="article-col">
         <Crumbs section="Privacy guides" />
-        <h1 className="article-title">How to make an offer without giving out your phone number</h1>
+        <h1 className="article-title">How to make an offer without giving out your information</h1>
         <p className="article-dek">
-          Sellers need to know you’re serious. They don’t need your number. Here is how an alias offer works on throuly, step by step.
+          Sellers need to know you’re serious. They don’t need your personal information. Here is how an alias offer works on throuly, step by step.
         </p>
         <Byline initials="th" author="throuly editorial team" updated="Updated October 2026, 6 min read" />
         <Shot className="hero-shot" src="/marketing/house-exterior.jpg" alt="White two-story house with a dark garage door and a front lawn" />
         <p>
-          Most buyers hand over their name, phone and email the moment they ask about a home. From then on, calls and texts come from agents, lenders and anyone who bought the listing data. throuly works the other way round: you stay private until you choose to share.
+          Most buyers hand over their name and contact information the moment they ask about a home. From then on, calls and texts come from agents, lenders and anyone who bought the listing data. throuly works the other way round: you stay private until you choose to share.
         </p>
         <h2>What a seller sees</h2>
         <p>
           When you send an offer, the seller sees your alias, such as Buyer 7Q4K, your price and terms, and badges that prove you can close: financing verified and, if you add it, proof of cash. They never see your name, number, email or bank balance.
         </p>
         <div className="seller-frame">
-          <div className="alias">
-            <div className="alias-head">
-              <p>How sellers see you</p>
-              <span className="alias-mark" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
-                  <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
-                  <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" strokeLinecap="round" />
-                </svg>
-              </span>
-            </div>
-            <strong>Buyer 7Q4K</strong>
-            <div className="alias-chips">
-              <span>Financing verified</span>
-              <span>3+ bed house</span>
-              <span>New York City</span>
-            </div>
-            <small>Hidden from sellers: your name, phone, email and balances.</small>
-          </div>
+          <img className="seller-card" src="/marketing/scout-privacy.webp" alt="A buyer card: Buyer 7Q4K, financing verified, 3+ bed house, New York City. Name hidden until your offer is accepted." width={361} height={262} />
           <p className="seller-caption">This is the whole profile a seller sees.</p>
         </div>
         <h2>Make the offer in four steps</h2>
@@ -222,14 +205,14 @@ function PhoneArticle() {
             </li>
           ))}
         </ol>
-        <blockquote className="pull">Serious buyers prove it with verified money, not a phone number.</blockquote>
+        <blockquote className="pull">Serious buyers prove it with verified capital, not personal information.</blockquote>
         <h3>When to share your details</h3>
         <p>
           You share your name when you sign the purchase agreement, because the contract needs it. Until then, every message, counteroffer and showing request stays inside throuly.
         </p>
         <h3>If the seller asks for more</h3>
         <p>
-          Some sellers want a call before they accept. You can start a masked call from the offer thread. They hear your voice. They don’t get your number.
+          Some sellers want a call before they accept. You can start a masked call from the offer thread. They hear your voice. They don’t get your information.
         </p>
         <aside className="offer-cta">
           <div>
@@ -545,6 +528,7 @@ export default function ArticlePage() {
         @media (prefers-reduced-motion: reduce) {
           .art-page *, .art-page *::before, .art-page *::after { transition: none !important; }
         }
+        .art-page .seller-card { display: block; width: min(361px, 100%); height: auto; margin: 0 auto; }
 `}</style>
     </MarketingLayout>
   )
