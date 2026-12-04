@@ -23,7 +23,7 @@ export function isLive(to: string) {
   if (to === '#waitlist') return false
   if (to.startsWith('#')) return true
   const path = to.split(/[?#]/)[0] || '/'
-  if (path === '/analyzer/readiness' || path === '/analyzer/rent-vs-buy' || path === '/analyzer/market') return false
+  if (path === '/analyzer/readiness') return false
   if (path === '/login') return true
   return LIVE.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(`${p}/`)))
 }

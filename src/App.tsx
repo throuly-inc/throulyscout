@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useSearchParams, Navigate } from "react-router-dom";
 import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { PrivacyProvider } from "@/contexts/PrivacyContext";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -16,6 +16,9 @@ import AboutPage from "./waitlist/pages/AboutPage";
 import ResourcesPage from "./waitlist/pages/ResourcesPage";
 import ArticlePage from "./waitlist/pages/ArticlePage";
 import GlossaryPage from "./waitlist/pages/GlossaryPage";
+import AnalyzerPage from "./waitlist/pages/AnalyzerPage";
+import MarketAnalysisPage from "./waitlist/pages/MarketAnalysisPage";
+import RentVsBuyPage from "./waitlist/pages/RentVsBuyPage";
 import Buyers from "./pages/Buyers";
 import HomebuyingFinancialHealth from "./pages/HomebuyingFinancialHealth";
 import HomebuyingResults from "./pages/HomebuyingResults";
@@ -25,7 +28,6 @@ import Welcome from "./pages/Welcome";
 import News from "./pages/News";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
-import Analyzer from "./pages/Analyzer";
 import NotFound from "./pages/NotFound";
 import SavedScenarios from "./pages/SavedScenarios";
 import BuyersGuide from "./pages/guides/BuyersGuide";
@@ -49,11 +51,18 @@ import Pricing from "./pages/Pricing";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import { AIChatBot } from "./components/chat/AIChatBot";
 
+// Market analysis needs a place; without one it goes back to the Analyzer search.
+function AnalyzerMarketRoute() {
+  const [params] = useSearchParams();
+  if (!params.get("place")?.trim()) return <Navigate to="/analyzer" replace />;
+  return <MarketAnalysisPage />;
+}
+
 // The waitlist marketing pages (Figma) have no chat bubble; every other page keeps it.
 function ChatBotOffLanding() {
   const { pathname } = useLocation();
   const marketing = ["/", "/scout", "/list", "/compass", "/professionals", "/cash-back", "/equity", "/about"];
-  return marketing.includes(pathname) || pathname.startsWith("/resources") ? null : <AIChatBot />;
+  return marketing.includes(pathname) || pathname.startsWith("/resources") || pathname.startsWith("/analyzer") ? null : <AIChatBot />;
 }
 import { GuidedTour } from "./components/onboarding/GuidedTour";
 
@@ -94,7 +103,9 @@ const App = () => (
                 <Route path="/news" element={<News />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
-                <Route path="/analyzer" element={<Analyzer />} />
+                <Route path="/analyzer" element={<AnalyzerPage />} />
+                <Route path="/analyzer/market" element={<AnalyzerMarketRoute />} />
+                <Route path="/analyzer/rent-vs-buy" element={<RentVsBuyPage />} />
                 <Route path="/saved" element={<SavedScenarios />} />
                 <Route path="/guides/buyers" element={<BuyersGuide />} />
                 <Route path="/guides/investors" element={<InvestorsGuide />} />
