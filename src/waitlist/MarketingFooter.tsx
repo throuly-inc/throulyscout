@@ -8,7 +8,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'Product',
     links: [
       { label: 'Features', href: '/#features' },
-      { label: 'Pricing', href: '/pricing' },
       { label: 'Case studies', href: null },
       { label: 'Reviews', href: null },
       { label: 'Updates', href: null },

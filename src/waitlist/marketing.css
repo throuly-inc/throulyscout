@@ -1216,3 +1216,26 @@
 /* The old site styles every h1–h4 in Playfair (Tailwind base, loaded after
    this file). No landing heading sets its own font, so reset just the family. */
 .mkt-root :is(h1, h2, h3, h4) { font-family: inherit; }
+
+/* Product, cash back, about and resources pages: like the landing page, each
+   section fills one screen below the 72px header, so the next section does not
+   peek in. Content sits in the vertical middle. The landing has its own sizes. */
+@media (min-height: 560px) {
+  .mkt-root main section:not(section section):not(.cp-col):not(.lp *) {
+    min-height: calc(100svh - 72px);
+  }
+  .mkt-root main section:not(section section):not(.cp-col):not(.lp *):not(.pp-hero):not(.ab-hero) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mkt-root main section:not(section section):not(.cp-col):not(.lp *):not(.pp-hero):not(.ab-hero) > * {
+    width: 100%;
+  }
+  /* The first section also sits under the Product / Resources tab bar. */
+  .mkt-root main .mkt-tabs + section:not(section section):not(.cp-col):not(.lp *),
+  .mkt-root main .mkt-tabs + div > section:first-child:not(section section):not(.cp-col):not(.lp *) {
+    min-height: calc(100svh - 72px - var(--mkt-tabs-h, 64px));
+  }
+}
+@media (max-width: 759px) { .mkt-root { --mkt-tabs-h: 49px; } }

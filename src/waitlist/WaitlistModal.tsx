@@ -24,7 +24,9 @@ export function WaitlistModal() {
 
   useEffect(() => onOpenWaitlist((src) => {
     lastFocus.current = document.activeElement as HTMLElement | null
-    setSource(src); setOpen(true); setError(''); setCopied(false)
+    setSource(src); setOpen(true)
+    const r = /role=sell|^list|^cash-back/.test(src) ? 'seller' : /role=represent|^compass/.test(src) ? 'agent' : /role=pro|^professionals/.test(src) ? 'pro' : /role=buy|^scout/.test(src) ? 'buyer' : null
+    if (r) setRole(r); setError(''); setCopied(false)
     setState((s) => (s === 'done' ? 'done' : 'form'))
   }), [])
 

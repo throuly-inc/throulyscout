@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 /* The waitlist site only has a few live pages. Links to anything else (Scout,
    List, Compass, pricing, sign-up…) open the "Join the waitlist" popup. */
-const LIVE = ['/', '/resources', '/analyzer', '/news', '/auth', '/privacy', '/terms']
+const LIVE = ['/', '/scout', '/list', '/compass', '/professionals', '/cash-back', '/about', '/resources', '/analyzer', '/news', '/auth', '/privacy', '/terms']
 
 const OPEN_EVENT = 'throuly:open-waitlist'
 
@@ -23,6 +23,7 @@ export function isLive(to: string) {
   if (to === '#waitlist') return false
   if (to.startsWith('#')) return true
   const path = to.split(/[?#]/)[0] || '/'
+  if (path === '/analyzer/readiness' || path === '/analyzer/rent-vs-buy' || path === '/analyzer/market') return false
   if (path === '/login') return true
   return LIVE.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(`${p}/`)))
 }

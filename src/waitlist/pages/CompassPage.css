@@ -1,0 +1,1978 @@
+/* Compass page (/compass). Everything is scoped under .compass-page.
+   Values come from the Figma frame "Compass / Desktop 1440" (6:5682). */
+
+.compass-page {
+  --cp-ink: #000929;
+  --cp-muted: #5f647c;
+  --cp-faint: #6e7698;
+  --cp-line: #e5e6ea;
+  --cp-strong: #c5c8d5;
+  --cp-subtle: #f6f7fa;
+  --cp-blue: #1570ef;
+  --cp-blue-subtle: #eff8ff;
+  --cp-accent: #3f3399;
+  --cp-accent-subtle: #efedfb;
+  --cp-shadow-lg: 0 12px 24px -4px rgba(0, 9, 41, 0.1), 0 4px 8px -2px rgba(0, 9, 41, 0.04);
+  --cp-shadow-hero: 0 24px 48px -24px rgba(0, 9, 41, 0.5);
+  --cp-pad: 64px;
+  background: #fff;
+  color: var(--cp-ink);
+}
+
+.compass-page h1,
+.compass-page h2,
+.compass-page h3,
+.compass-page h4,
+.compass-page h5,
+.compass-page p,
+.compass-page ul {
+  margin: 0;
+}
+
+.compass-page .cp-icon {
+  display: block;
+  flex: none;
+}
+
+/* ---------- Type ---------- */
+
+.compass-page .cp-h1 {
+  color: #fff;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 48px;
+  letter-spacing: -1.5px;
+}
+
+.compass-page .cp-h2 {
+  color: var(--cp-ink);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -1px;
+}
+
+.compass-page .cp-lead {
+  color: var(--cp-muted);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+}
+
+.compass-page .cp-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compass-page .cp-kicker {
+  color: var(--cp-blue);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Inverse (white) button: Button / Type=Inverse. Hover fills #edeef2, 150ms ease-out. */
+.mkt-root .compass-page a.mkt-btn.cp-inverse {
+  border-color: #fff;
+  background: #fff;
+  color: var(--cp-ink);
+  -webkit-text-fill-color: var(--cp-ink);
+}
+
+.mkt-root .compass-page a.mkt-btn.cp-inverse:hover,
+.mkt-root .compass-page a.mkt-btn.cp-inverse:focus-visible {
+  border-color: #edeef2;
+  background: #edeef2;
+}
+
+/* "Button on dark": hover fills #0a1536 and the border turns white. */
+.mkt-root .compass-page button.mkt-btn.cp-ghost {
+  border-color: var(--cp-strong);
+  background: transparent;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.mkt-root .compass-page button.mkt-btn.cp-ghost:hover,
+.mkt-root .compass-page button.mkt-btn.cp-ghost:focus-visible {
+  border-color: #fff;
+  background: #0a1536;
+}
+
+.compass-page .cp-ctas .mkt-btn,
+.compass-page .cp-btn,
+.compass-page .cp-band .mkt-btn {
+  white-space: normal;
+}
+
+/* ---------- Hero ---------- */
+
+.compass-page .cp-hero {
+  background: var(--cp-ink);
+  padding: 56px 0 48px;
+}
+
+.compass-page .cp-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.compass-page .cp-hero-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.compass-page .cp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cp-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.compass-page .cp-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.compass-page .cp-hero-lead {
+  color: var(--cp-strong);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+}
+
+.compass-page .cp-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Dashboard stage ---------- */
+
+.compass-page .cp-stage {
+  --cp-band: 140px;
+  padding-bottom: 56px;
+  background: linear-gradient(var(--cp-ink) 0 var(--cp-band), #fff var(--cp-band));
+}
+
+.compass-page .cp-window {
+  position: relative;
+  border: 1px solid var(--cp-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--cp-shadow-hero);
+}
+
+.compass-page .cp-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--cp-line);
+  border-radius: 16px 16px 0 0;
+  background: var(--cp-subtle);
+}
+
+.compass-page .cp-dots,
+.compass-page .cp-dots-spacer {
+  display: flex;
+  gap: 8px;
+  width: 46px;
+  flex: none;
+}
+
+.compass-page .cp-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cp-strong);
+}
+
+.compass-page .cp-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 26px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--cp-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.compass-page .cp-url .cp-icon {
+  color: var(--cp-faint);
+}
+
+.compass-page .cp-app {
+  display: flex;
+  overflow: hidden;
+  border-radius: 0 0 16px 16px;
+  background: #f7f7fc;
+}
+
+.compass-page .cp-rail {
+  display: none;
+}
+
+.compass-page .cp-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 16px 20px;
+}
+
+.compass-page .cp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compass-page .cp-top h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+}
+
+.compass-page .cp-top p {
+  margin-top: 2px;
+  color: var(--cp-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compass-page .cp-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Small buttons in the mock. Secondary / Primary Size=Small hover, 150ms ease-out. */
+.compass-page .cp-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--cp-strong);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.compass-page .cp-mini.is-primary {
+  border-color: var(--cp-ink);
+  background: var(--cp-ink);
+  color: #fff;
+}
+
+.compass-page .cp-mini.is-primary:hover {
+  border-color: #1b2650;
+  background: #1b2650;
+  box-shadow: 0 1px 3px rgba(0, 9, 41, 0.08), 0 1px 2px -1px rgba(0, 9, 41, 0.06);
+}
+
+.compass-page .cp-board-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Phones swipe through the four columns. */
+.compass-page .cp-board {
+  display: grid;
+  grid-auto-columns: minmax(220px, 78%);
+  grid-auto-flow: column;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.compass-page .cp-board::-webkit-scrollbar {
+  display: none;
+}
+
+.compass-page .cp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: var(--cp-subtle);
+  scroll-snap-align: start;
+}
+
+.compass-page .cp-col header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.compass-page .cp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--cp-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.compass-page .cp-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compass-page .cp-who b {
+  font-weight: 600;
+}
+
+.compass-page .cp-card p {
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.compass-page .cp-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cp-accent-subtle);
+  color: var(--cp-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.compass-page .cp-avatar.is-lg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Badge / Status tag tones */
+.compass-page .cp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #edeef2;
+  color: var(--cp-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.compass-page .cp-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.compass-page .cp-badge.is-neutral i { background: var(--cp-faint); }
+.compass-page .cp-badge.is-accent { background: var(--cp-accent-subtle); color: var(--cp-accent); }
+.compass-page .cp-badge.is-accent i { background: #5b4bc4; }
+.compass-page .cp-badge.is-success { background: #e5f6ea; color: #1d8a4c; }
+.compass-page .cp-badge.is-warning { background: #fffaeb; color: #a35f00; }
+.compass-page .cp-badge.is-info { background: var(--cp-blue-subtle); color: var(--cp-blue); }
+.compass-page .cp-badge.is-brand { background: var(--cp-ink); color: #fff; }
+
+.compass-page .cp-today {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--cp-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.compass-page .cp-today-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compass-page .cp-today h4 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.compass-page .cp-today h5 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.compass-page .cp-today hr {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--cp-line);
+}
+
+.compass-page .cp-tasks,
+.compass-page .cp-events {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.compass-page .cp-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compass-page .cp-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--cp-strong);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.compass-page .cp-box.is-done {
+  border: 0;
+  background: var(--cp-ink);
+  color: #fff;
+}
+
+.compass-page .cp-events li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-events b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.compass-page .cp-events small,
+.compass-page .cp-callout small {
+  display: block;
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-event-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cp-blue-subtle);
+  color: var(--cp-blue);
+}
+
+/* Floating callouts. Figma swaps Position=Up/Down (8px apart) with a
+   1.6s ease-in-out smart animate, forever; the two run out of phase. */
+.compass-page .cp-callout {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cp-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--cp-shadow-lg);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  animation: cp-bob 1.6s ease-in-out infinite alternate;
+}
+
+.compass-page .cp-callout b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.compass-page .cp-callout-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--cp-blue-subtle);
+  color: var(--cp-blue);
+}
+
+.compass-page .cp-callout.is-ping {
+  top: -30px;
+  right: 12px;
+  animation-delay: -1.6s;
+}
+
+.compass-page .cp-callout.is-same {
+  bottom: -30px;
+  left: 12px;
+}
+
+@keyframes cp-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(8px); }
+}
+
+/* ---------- Client portal ---------- */
+
+.compass-page .cp-portal {
+  padding: var(--cp-pad) 0;
+  background: #f7f7fc;
+}
+
+.compass-page .cp-portal-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.compass-page .cp-portal-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.compass-page .cp-heading .cp-kicker {
+  margin-bottom: -4px;
+}
+
+.compass-page .cp-points {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.compass-page .cp-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+}
+
+.compass-page .cp-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cp-blue);
+  color: #fff;
+}
+
+.compass-page .cp-views {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.compass-page .cp-view {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.compass-page .cp-view-label {
+  padding: 4px 12px;
+  border: 1px solid var(--cp-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.compass-page .cp-view-label.is-dark {
+  border-color: var(--cp-ink);
+  background: var(--cp-ink);
+  color: #fff;
+}
+
+.compass-page .cp-deal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid var(--cp-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--cp-shadow-lg);
+}
+
+.compass-page .cp-view.is-client .cp-deal {
+  box-shadow: var(--cp-shadow-hero);
+}
+
+.compass-page .cp-deal-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.compass-page .cp-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #edeef2;
+  color: var(--cp-faint);
+}
+
+.compass-page .cp-deal-title {
+  display: flex;
+  flex: 1 0 150px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.compass-page .cp-deal-title h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+
+.compass-page .cp-deal-title p {
+  color: var(--cp-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compass-page .cp-parties {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compass-page .cp-overline {
+  color: var(--cp-faint);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.compass-page .cp-party {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.compass-page .cp-party .cp-icon {
+  color: var(--cp-faint);
+}
+
+.compass-page .cp-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--cp-accent-subtle);
+  color: var(--cp-accent);
+}
+
+.compass-page .cp-next div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.compass-page .cp-next span {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-next strong {
+  color: #2a2470;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.compass-page .cp-next small {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* Client timeline card (phone only) */
+.compass-page .cp-timeline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--cp-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.compass-page .cp-timeline h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+
+.compass-page .cp-timeline ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compass-page .cp-timeline li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+.compass-page .cp-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* Connector line: accent after done steps, muted after the rest, none on the last. */
+.compass-page .cp-timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: -12px;
+  left: 11px;
+  width: 2px;
+  border-radius: 999px;
+  background: #edeef2;
+}
+
+.compass-page .cp-timeline li.is-done:not(:last-child)::after {
+  background: #5b4bc4;
+}
+
+.compass-page .cp-marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #5b4bc4;
+  color: #fff;
+}
+
+.compass-page .is-current .cp-marker {
+  border: 6px solid var(--cp-ink);
+  background: #fff;
+}
+
+.compass-page .is-upcoming .cp-marker {
+  border: 1.5px solid var(--cp-strong);
+  background: #fff;
+}
+
+.compass-page .cp-timeline b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.compass-page .cp-timeline small {
+  display: block;
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .is-upcoming b {
+  color: var(--cp-muted);
+}
+
+.compass-page .cp-m-next {
+  color: var(--cp-muted);
+}
+
+/* ---------- CRM ---------- */
+
+.compass-page .cp-crm {
+  padding: var(--cp-pad) 0;
+  background: #fff;
+}
+
+.compass-page .cp-crm-head {
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.compass-page .cp-table {
+  overflow: hidden;
+  border: 1px solid var(--cp-line);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.compass-page .cp-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.compass-page .cp-table thead {
+  background: var(--cp-subtle);
+}
+
+.compass-page .cp-table th {
+  padding: 12px 8px;
+  color: var(--cp-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+}
+
+.compass-page .cp-table td {
+  padding: 16px 8px;
+  border-top: 1px solid var(--cp-line);
+  font-size: 16px;
+  line-height: 24px;
+  vertical-align: middle;
+}
+
+.compass-page .cp-table th:first-child,
+.compass-page .cp-table td:first-child {
+  padding-left: 24px;
+}
+
+.compass-page .cp-table th:last-child,
+.compass-page .cp-table td:last-child {
+  padding-right: 24px;
+}
+
+.compass-page .cp-client {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compass-page .cp-client strong {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.compass-page .cp-client small {
+  display: block;
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-td-when {
+  color: var(--cp-muted);
+}
+
+.compass-page .cp-td-next {
+  font-weight: 500;
+}
+
+.compass-page .cp-source {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.compass-page .cp-source.is-on {
+  background: var(--cp-ink);
+  color: #fff;
+}
+
+/* Below 1000px each row becomes a small card. */
+@media (max-width: 999px) {
+  .compass-page .cp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .compass-page .cp-table table,
+  .compass-page .cp-table tbody {
+    display: block;
+  }
+
+  .compass-page .cp-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 16px;
+  }
+
+  .compass-page .cp-table tr + tr {
+    border-top: 1px solid var(--cp-line);
+  }
+
+  .compass-page .cp-table td,
+  .compass-page .cp-table td:first-child,
+  .compass-page .cp-table td:last-child {
+    padding: 0;
+    border: 0;
+  }
+
+  .compass-page .cp-td-client { grid-column: 1; grid-row: 1; }
+  .compass-page .cp-td-stage { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
+  .compass-page .cp-table td.cp-td-next { grid-column: 1; grid-row: 2; padding-left: 44px; font-size: 14px; line-height: 20px; }
+  .compass-page .cp-td-source { grid-column: 2; grid-row: 2; justify-self: end; }
+  .compass-page .cp-table td.cp-td-when { grid-column: 1; grid-row: 3; padding-left: 44px; font-size: 13px; line-height: 18px; }
+  .compass-page .cp-source:not(.is-on) { padding-right: 0; }
+}
+
+@media (min-width: 760px) and (max-width: 999px) {
+  .compass-page .cp-table tr {
+    padding: 16px 24px;
+  }
+}
+
+/* ---------- Tools ---------- */
+
+.compass-page .cp-tools {
+  padding-bottom: var(--cp-pad);
+  background: #fff;
+}
+
+.compass-page .cp-tools-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.compass-page .cp-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--cp-line);
+  border-radius: 24px;
+  background: #fff;
+}
+
+.compass-page .cp-tile h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+}
+
+.compass-page .cp-tile > p {
+  color: var(--cp-muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.compass-page .cp-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--cp-blue-subtle);
+}
+
+.compass-page .cp-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.compass-page .cp-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.compass-page .cp-notes li.is-unread {
+  background: var(--cp-subtle);
+}
+
+.compass-page .cp-note-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cp-accent-subtle);
+  color: #5b4bc4;
+}
+
+.compass-page .cp-note-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.compass-page .cp-note-text strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.compass-page .cp-note-text span {
+  color: var(--cp-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-unread {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #5b4bc4;
+}
+
+.compass-page .cp-perf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.compass-page .cp-perf span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--cp-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.compass-page .cp-perf strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+}
+
+.compass-page .cp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 120px;
+}
+
+.compass-page .cp-bars span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--cp-faint);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.compass-page .cp-bars i {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  background: #b2ddff;
+}
+
+.compass-page .cp-bars i.is-now {
+  background: var(--cp-blue);
+}
+
+/* ---------- CTA band ---------- */
+
+.compass-page .cp-ready {
+  background: #fff;
+}
+
+.compass-page .cp-band {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 24px;
+  border-radius: 24px;
+  background: var(--cp-blue);
+  color: #fff;
+}
+
+.compass-page .cp-band-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.compass-page .cp-band h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -1px;
+}
+
+.compass-page .cp-band p {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+}
+
+/* ---------- Pick where you start (shared PlatformStart, quiet mode) ---------- */
+
+.compass-page .platform-start {
+  padding: var(--cp-pad) 0;
+  background: #fff;
+}
+
+.compass-page .platform-start .mkt-h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -1px;
+}
+
+.compass-page .platform-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.compass-page .platform-card {
+  gap: 8px;
+  min-height: 0;
+  padding: 24px;
+  border: 1px solid var(--cp-line);
+  border-radius: 24px;
+}
+
+.compass-page .platform-card-top {
+  margin-bottom: 24px;
+}
+
+.compass-page .platform-icon,
+.compass-page .is-quiet .platform-icon.icon-scout,
+.compass-page .is-quiet .platform-icon.icon-list,
+.compass-page .is-quiet .platform-icon.icon-compass {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+}
+
+.compass-page .is-quiet .platform-icon.icon-scout { background: var(--cp-accent-subtle); color: #5b4bc4; }
+.compass-page .is-quiet .platform-icon.icon-list { background: #e5f6ea; color: #1d8a4c; }
+.compass-page .is-quiet .platform-icon.icon-compass { background: var(--cp-blue-subtle); color: var(--cp-blue); }
+.compass-page .platform-icon svg { width: 24px; height: 24px; }
+
+.compass-page .platform-kicker {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.compass-page .platform-card h3 {
+  color: var(--cp-ink);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.8px;
+}
+
+.compass-page .platform-card p {
+  color: var(--cp-muted);
+}
+
+.compass-page .platform-card > p:not(.platform-kicker) {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+}
+
+/* Secondary / Size=Medium button, hover per Figma 3:575, 150ms ease-out. */
+.compass-page .platform-pill {
+  height: 40px;
+  box-sizing: border-box;
+  margin-top: 24px;
+  padding: 0 16px;
+  gap: 8px;
+  border: 1px solid var(--cp-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background 150ms ease-out, border-color 150ms ease-out;
+}
+
+.compass-page .platform-pill:hover,
+.compass-page .platform-pill:focus-visible {
+  border-color: var(--cp-ink);
+  background: var(--cp-subtle);
+}
+
+.compass-page .platform-card.is-here {
+  border-color: var(--cp-ink);
+  background: var(--cp-ink);
+  box-shadow: var(--cp-shadow-lg);
+}
+
+.compass-page .platform-card.is-here h3 {
+  color: #fff;
+}
+
+.compass-page .platform-card.is-here p,
+.compass-page .platform-card.is-here .platform-kicker {
+  color: var(--cp-strong);
+}
+
+.compass-page .is-quiet .platform-card.is-here .platform-icon.icon-compass {
+  background: var(--cp-blue);
+  color: #fff;
+}
+
+.compass-page .platform-badge {
+  padding: 4px 12px;
+  border: 1px solid var(--cp-strong);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* Inverse / Size=Medium on the current card, hover #edeef2 (Figma 3:683). */
+.compass-page .platform-card.is-here .platform-pill {
+  border-color: #fff;
+}
+
+.compass-page .platform-card.is-here .platform-pill:hover,
+.compass-page .platform-card.is-here .platform-pill:focus-visible {
+  border-color: #edeef2;
+  background: #edeef2;
+}
+
+/* Pieces that only exist in the phone frame (Compass / Mobile 375, 58:15245). */
+.compass-page .cp-today-out,
+.compass-page .cp-timeline,
+.compass-page .cp-client .cp-m-next {
+  display: none;
+}
+
+/* ---------- Phone (<760px), Figma "Compass / Mobile 375" ---------- */
+
+@media (max-width: 759px) {
+  .compass-page > section .mkt-container,
+  .compass-page .cp-stage .mkt-container {
+    padding-inline: 20px;
+  }
+
+  /* Hero: 48px top, 32px between blocks, full-width buttons. */
+  .compass-page .cp-hero {
+    padding: 48px 0 32px;
+  }
+
+  .compass-page .cp-hero-inner,
+  .compass-page .cp-hero-head {
+    gap: 32px;
+  }
+
+  .compass-page .cp-h1 {
+    font-size: clamp(36px, 11.7vw, 44px);
+    line-height: 1.09;
+  }
+
+  .compass-page .cp-hero-side {
+    gap: 32px;
+  }
+
+  .compass-page .cp-ctas {
+    flex-direction: column;
+  }
+
+  .compass-page .cp-ctas .mkt-btn {
+    width: 100%;
+  }
+
+  /* The pipeline card and Today card both sit on the dark hero. */
+  .compass-page .cp-stage {
+    --cp-band: 100%;
+    padding-bottom: 64px;
+  }
+
+  .compass-page .cp-window {
+    border: 0;
+    border-radius: 24px;
+    box-shadow: var(--cp-shadow-lg);
+  }
+
+  .compass-page .cp-chrome,
+  .compass-page .cp-board-wrap > .cp-today {
+    display: none;
+  }
+
+  .compass-page .cp-app {
+    border-radius: 24px;
+    background: #fff;
+  }
+
+  .compass-page .cp-content {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .compass-page .cp-top h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .compass-page .cp-top p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .compass-page .cp-board {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .compass-page .cp-today-out {
+    display: block;
+    margin-top: 32px;
+  }
+
+  .compass-page .cp-today-out .cp-today {
+    border: 0;
+    border-radius: 16px;
+  }
+
+  /* No callouts in the phone frame; they sit inside the card, still bobbing. */
+  .compass-page .cp-callout,
+  .compass-page .cp-callout.is-ping,
+  .compass-page .cp-callout.is-same {
+    position: static;
+    margin: 0 16px 12px;
+    white-space: normal;
+  }
+
+  .compass-page .cp-callout.is-ping {
+    margin-top: 4px;
+  }
+
+  .compass-page .cp-callout.is-same {
+    margin-bottom: 16px;
+  }
+
+  /* Client portal: heading, bullets, client timeline, deal cards, button. */
+  .compass-page .cp-portal-inner {
+    gap: 32px;
+  }
+
+  .compass-page .cp-portal-copy {
+    display: contents;
+  }
+
+  .compass-page .cp-heading {
+    gap: 12px;
+  }
+
+  .compass-page .cp-points {
+    order: 1;
+    gap: 12px;
+  }
+
+  .compass-page .cp-views {
+    order: 2;
+    gap: 16px;
+  }
+
+  .compass-page .cp-portal-copy .cp-btn {
+    order: 3;
+    width: 100%;
+  }
+
+  .compass-page .cp-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--cp-shadow-lg);
+  }
+
+  .compass-page .cp-view {
+    margin-top: 8px;
+  }
+
+  /* CRM: compact list rows. */
+  .compass-page .cp-crm-head {
+    margin-bottom: 32px;
+  }
+
+  .compass-page .cp-table tr {
+    gap: 4px 12px;
+    padding: 12px 16px;
+  }
+
+  .compass-page .cp-table td.cp-td-next {
+    display: none;
+  }
+
+  .compass-page .cp-table td.cp-td-when {
+    grid-row: 2;
+    color: var(--cp-faint);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .compass-page .cp-client strong {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .compass-page .cp-client .cp-m-next {
+    display: block;
+  }
+
+  .compass-page .cp-client small + small {
+    color: var(--cp-faint);
+  }
+
+  /* Tools sit on #f7f7fc on phones. */
+  .compass-page .cp-tools {
+    padding: 64px 0;
+    background: #f7f7fc;
+  }
+
+  .compass-page .cp-tile .cp-visual {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .compass-page .cp-tile:last-child .cp-visual {
+    padding: 16px;
+  }
+
+  .compass-page .cp-perf {
+    gap: 16px;
+  }
+
+  .compass-page .cp-perf strong {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .compass-page .cp-bars {
+    height: 110px;
+  }
+
+  .compass-page .cp-ready {
+    padding-top: 48px;
+  }
+
+  .compass-page .cp-band {
+    gap: 16px;
+    padding: 40px 24px;
+  }
+
+  .compass-page .cp-band .mkt-btn {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Tablet (760px+) ---------- */
+
+@media (min-width: 760px) {
+  .compass-page {
+    --cp-pad: 88px;
+  }
+
+  .compass-page .cp-h1 {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -2px;
+  }
+
+  .compass-page .cp-h2,
+  .compass-page .platform-start .mkt-h2,
+  .compass-page .cp-band h2 {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -1.2px;
+  }
+
+  .compass-page .cp-lead,
+  .compass-page .cp-hero-lead,
+  .compass-page .cp-band p {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .compass-page .cp-points li {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .compass-page .cp-hero {
+    padding: 88px 0 72px;
+  }
+
+  .compass-page .cp-hero-inner {
+    gap: 32px;
+  }
+
+  .compass-page .cp-hero-head {
+    gap: 32px;
+  }
+
+  .compass-page .cp-hero-side {
+    max-width: 560px;
+  }
+
+  .compass-page .cp-stage {
+    --cp-band: 220px;
+    padding-bottom: 60px;
+  }
+
+  .compass-page .cp-window,
+  .compass-page .cp-chrome {
+    border-radius: 24px 24px 0 0;
+  }
+
+  .compass-page .cp-window {
+    border-radius: 24px;
+  }
+
+  .compass-page .cp-app {
+    border-radius: 0 0 24px 24px;
+  }
+
+  .compass-page .cp-dots,
+  .compass-page .cp-dots-spacer {
+    width: 120px;
+  }
+
+  .compass-page .cp-rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 72px;
+    padding: 20px 0;
+    background: var(--cp-ink);
+  }
+
+  .compass-page .cp-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--cp-blue);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .compass-page .cp-rail-item {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--cp-strong);
+  }
+
+  .compass-page .cp-rail-item.is-active {
+    background: #0a1536;
+    color: #fff;
+  }
+
+  .compass-page .cp-content {
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  .compass-page .cp-top h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .compass-page .cp-board {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .compass-page .cp-today {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 24px;
+  }
+
+  .compass-page .cp-today hr {
+    width: 1px;
+    height: auto;
+  }
+
+  .compass-page .cp-callout.is-ping {
+    top: -28px;
+    right: 24px;
+  }
+
+  .compass-page .cp-callout.is-same {
+    bottom: -30px;
+    left: 96px;
+  }
+
+  .compass-page .cp-portal-inner {
+    gap: 56px;
+  }
+
+  .compass-page .cp-views {
+    gap: 0;
+    width: 100%;
+    max-width: 796px;
+  }
+
+  .compass-page .cp-view {
+    width: min(520px, 100%);
+  }
+
+  /* The client card overlaps the agent card by 40px and sits to the right. */
+  .compass-page .cp-view.is-client {
+    position: relative;
+    margin-top: -40px;
+    margin-left: auto;
+  }
+
+  .compass-page .cp-deal {
+    padding: 24px;
+  }
+
+  .compass-page .cp-crm-head {
+    margin-bottom: 40px;
+  }
+
+  .compass-page .cp-tile {
+    padding: 32px;
+  }
+
+  .compass-page .cp-visual {
+    padding: 24px;
+  }
+
+  .compass-page .cp-bars {
+    gap: 12px;
+  }
+
+  .compass-page .cp-band {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    padding: 48px;
+  }
+
+  .compass-page .platform-grid {
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .compass-page .platform-card {
+    padding: 32px;
+  }
+}
+
+/* ---------- Small desktop (1000px+) ---------- */
+
+@media (min-width: 1000px) {
+  .compass-page .cp-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .compass-page .cp-board-wrap {
+    gap: 16px;
+  }
+
+  .compass-page .cp-callout.is-same {
+    bottom: -30px;
+    left: 37.5%;
+  }
+
+  .compass-page .cp-table th:nth-child(1) { width: 32%; }
+  .compass-page .cp-table th:nth-child(2) { width: 17%; }
+  .compass-page .cp-table th:nth-child(3) { width: 15%; }
+  .compass-page .cp-table th:nth-child(5) { width: 15%; }
+
+  .compass-page .cp-tools-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .compass-page .platform-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Desktop (1200px+), the 1440 Figma frame ---------- */
+
+@media (min-width: 1200px) {
+  .compass-page {
+    --cp-pad: 120px;
+  }
+
+  .compass-page .cp-h1 {
+    font-size: 64px;
+    line-height: 72px;
+    letter-spacing: -2.5px;
+  }
+
+  .compass-page .cp-h2,
+  .compass-page .platform-start .mkt-h2,
+  .compass-page .cp-band h2 {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -1.5px;
+  }
+
+  .compass-page .cp-hero {
+    padding: 120px 0 96px;
+  }
+
+  .compass-page .cp-hero-inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .compass-page .cp-hero-head {
+    flex: 0 1 720px;
+  }
+
+  .compass-page .cp-hero-side {
+    flex: 0 0 420px;
+  }
+
+  .compass-page .cp-stage {
+    --cp-band: 360px;
+  }
+
+  .compass-page .cp-board-wrap {
+    flex-direction: row;
+    min-height: 460px;
+  }
+
+  .compass-page .cp-board {
+    flex: 1;
+  }
+
+  .compass-page .cp-today {
+    display: flex;
+    flex: 0 0 250px;
+    box-sizing: border-box;
+  }
+
+  .compass-page .cp-today hr {
+    width: 100%;
+    height: 1px;
+  }
+
+  /* Figma: ping at x1150 y60 of the stage (overhangs the window by 70px),
+     timeline note at x560 y470. */
+  .compass-page .cp-callout.is-ping {
+    top: 60px;
+    right: -70px;
+  }
+
+  .compass-page .cp-callout.is-same {
+    top: 470px;
+    bottom: auto;
+    left: 37.5%;
+  }
+
+  .compass-page .cp-portal-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .compass-page .cp-portal-copy {
+    flex: 0 1 420px;
+  }
+
+  .compass-page .cp-views {
+    flex: 0 1 796px;
+    min-width: 0;
+  }
+
+
+  .compass-page .cp-view.is-client {
+    margin-left: calc(100% - 520px);
+  }
+
+  .compass-page .cp-tools-grid {
+    gap: 32px;
+  }
+
+  .compass-page .cp-band {
+    padding: 64px;
+  }
+
+  .compass-page .platform-grid {
+    gap: 32px;
+    margin-top: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-page .cp-callout {
+    animation: none;
+  }
+}
+
+/* Phone frame: the pipeline and Today panel are trimmed to the design */
+@media (max-width: 759px) {
+  .compass-page .cp-col:nth-child(1) .cp-card:nth-of-type(2),
+  .compass-page .cp-col:nth-child(n + 2) .cp-card:nth-of-type(n + 2),
+  .compass-page .cp-today > hr,
+  .compass-page .cp-today-block:last-child,
+  .compass-page .cp-tasks li:nth-child(n + 4),
+  .compass-page .cp-d-only,
+  .compass-page .cp-heading .cp-kicker,
+  .compass-page .cp-view,
+  .compass-page .cp-stage .cp-callout,
+  .compass-page .cp-table td.cp-td-next,
+  .compass-page .cp-table td.cp-td-when,
+  .compass-page .cp-table td.cp-td-source,
+  .compass-page .cp-client small + small,
+  .compass-page .cp-notes li:nth-child(n + 2),
+  .compass-page .cp-table tbody tr:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .compass-page .cp-p-only {
+    display: none;
+  }
+}

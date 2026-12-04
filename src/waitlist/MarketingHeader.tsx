@@ -240,7 +240,6 @@ export function MarketingHeader() {
             <span className="mkt-nav-link">
               Analyzer <Chevron />
             </span>
-            <span className="mkt-nav-link">Pricing</span>
           </span>
           <span className="mkt-header-actions">
             <span className="mkt-btn mkt-btn-primary">
@@ -263,8 +262,8 @@ export function MarketingHeader() {
             footer={
               <>
                 Not sure where to start?{' '}
-                <SiteLink to="/pricing" role="menuitem">
-                  Compare plans
+                <SiteLink to="#waitlist" role="menuitem">
+                  Join the waitlist
                 </SiteLink>
               </>
             }
@@ -282,12 +281,6 @@ export function MarketingHeader() {
             pathname={pathname}
             footer="Free in every plan. No account needed."
           />
-          <SiteLink
-            to="/pricing"
-            className={({ isActive }) => `mkt-nav-link${isActive ? ' is-active' : ''}`}
-          >
-            Pricing
-          </SiteLink>
         </nav>
 
         <div className="mkt-header-actions">
@@ -330,9 +323,6 @@ export function MarketingHeader() {
                 </SiteLink>
               ))}
             </div>
-            <SiteLink to="/pricing" className={`mkt-menu-top${onPath(pathname, '/pricing') ? ' is-active' : ''}`}>
-              Pricing
-            </SiteLink>
             <div className="mkt-menu-actions">
               <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary">
                 Join the Waitlist <ArrowUpRightIcon />

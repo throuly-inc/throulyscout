@@ -1,0 +1,85 @@
+/* About us page (/about). Scoped under .about-page.
+   Values come from the Figma frame "About us / Desktop 1440" (877:21782). */
+.about-page { --ab-ink: #000929; --ab-muted: #5f647c; --ab-line: #e5e6ea; background: #fff; color: var(--ab-ink); }
+.about-page p, .about-page h1, .about-page h2, .about-page h3 { margin: 0; }
+.ab-container { width: min(1280px, 100% - 32px); margin: 0 auto; }
+.ab-h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.2; letter-spacing: -1.2px; font-weight: 600; }
+.ab-label { color: var(--ab-muted); font-size: 14px; line-height: 20px; font-weight: 500; }
+.ab-section { padding: 96px 0; }
+.ab-section.is-canvas { background: #f7f7fc; }
+.about-page .ab-btn { min-height: 48px; padding: 0 20px; border-radius: 8px; font-size: 16px; font-weight: 500; line-height: 24px; }
+.mkt-root .about-page a.mkt-btn.ab-btn-light { background: #fff; border: 1px solid #fff; color: #000929; -webkit-text-fill-color: #000929; }
+.mkt-root .about-page a.mkt-btn.ab-btn-light:hover { background: #edeef2; }
+
+.ab-hero { display: flex; align-items: flex-end; min-height: 600px; padding: 96px 0 80px; color: #fff;
+  background: linear-gradient(180deg, rgba(0, 9, 41, 0.15) 0%, rgba(0, 9, 41, 0.85) 100%), url('/marketing/bedroom.jpg') center / cover; }
+.ab-kicker { color: #c5c8d5; font-size: 16px; line-height: 24px; font-weight: 500; }
+.ab-hero h1 { max-width: 720px; margin-top: 16px; font-size: clamp(40px, 4.4vw, 56px); line-height: 1.143; letter-spacing: -2px; font-weight: 600; }
+.ab-lead { max-width: 640px; margin-top: 20px !important; color: #c5c8d5; font-size: 18px; line-height: 28px; letter-spacing: -0.1px; }
+
+.ab-manifesto { display: grid; gap: 16px; }
+.ab-statement { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.35; letter-spacing: -0.6px; font-weight: 600; }
+.ab-vm { display: grid; gap: 16px; margin-top: 64px; }
+.ab-vm > div { display: grid; gap: 8px; padding: 28px; border-radius: 16px; background: #f7f7fc; font-size: 18px; line-height: 28px; font-weight: 600; }
+.ab-vm > .is-dark { background: #000929; color: #fff; }
+.ab-vm > .is-dark .ab-label { color: #c5c8d5; }
+
+.ab-compare { display: grid; gap: 16px; margin-top: 40px; }
+.ab-compare > div { padding: 28px; border-radius: 20px; background: #fff; }
+.ab-compare > .is-dark { background: #000929; color: #fff; }
+.ab-compare > .is-dark .ab-label { color: #c5c8d5; }
+.ab-compare ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.ab-compare li { padding: 16px 0; border-top: 1px solid var(--ab-line); font-size: 16px; line-height: 24px; }
+.ab-compare > .is-dark li { border-top-color: #1b2650; }
+
+.ab-eco { padding: 96px 0; background: #000829; color: #fff; overflow: hidden; }
+.ab-eco-grid { display: grid; gap: 48px; align-items: center; }
+.ab-eco .ab-h2 { margin-top: 16px; }
+.ab-eco-stats { display: flex; gap: 32px; margin: 32px 0; }
+.ab-eco-stats dt { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; font-weight: 600; }
+.ab-eco-stats dd { margin: 2px 0 0; color: #c5c8d5; font-size: 16px; line-height: 24px; }
+
+.ab-numbers { padding: 64px 0; background: #f7f7fc; }
+.ab-numbers dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-block: 0; }
+.ab-numbers dt { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; font-weight: 600; }
+.ab-numbers dd { margin: 4px 0 0; color: var(--ab-muted); font-size: 16px; line-height: 24px; }
+
+.ab-road { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ab-road li { display: grid; gap: 8px; padding: 28px; border-radius: 20px; background: #f7f7fc; }
+.ab-road h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.5px; font-weight: 600; }
+.ab-road li p:last-child { color: var(--ab-muted); font-size: 16px; line-height: 24px; }
+.ab-road li.is-now { background: #000929; color: #fff; }
+.ab-road li.is-now .ab-label, .ab-road li.is-now p:last-child { color: #c5c8d5; }
+
+.ab-team-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.ab-team-head p { color: var(--ab-muted); font-size: 16px; line-height: 24px; }
+.ab-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ab-team li { display: grid; gap: 4px; }
+.ab-photo { display: grid; place-items: center; aspect-ratio: 1 / 1; margin-bottom: 12px; border-radius: 20px; background: #fff; border: 1px solid var(--ab-line); color: #6e7698; font-size: 40px; font-weight: 600; letter-spacing: -1px; }
+.ab-team b { font-size: 18px; line-height: 26px; font-weight: 600; }
+.ab-team small { color: var(--ab-muted); font-size: 14px; line-height: 20px; }
+
+.ab-join { display: grid; overflow: hidden; border-radius: 24px; background: #000929; color: #fff; }
+.ab-join > div { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 40px; }
+.ab-join p { color: #c5c8d5; font-size: 16px; line-height: 24px; }
+.ab-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.ab-join img { display: block; width: 100%; height: 260px; object-fit: cover; }
+
+@media (min-width: 760px) {
+  .ab-container { width: min(1280px, 100% - 64px); }
+  .ab-vm, .ab-compare { grid-template-columns: 1fr 1fr; }
+  .ab-numbers dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ab-road { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ab-join { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+  .ab-join img { height: 100%; min-height: 300px; }
+}
+@media (min-width: 1000px) {
+  .ab-manifesto { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+  .ab-vm { margin-left: auto; width: min(100%, 860px); }
+  .ab-eco-grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); }
+  .ab-join > div { padding: 48px 56px; }
+}
+@media (max-width: 759px) {
+  .ab-section, .ab-eco { padding: 64px 0; }
+  .ab-hero { min-height: 480px; }
+}
