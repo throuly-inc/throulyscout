@@ -1290,7 +1290,7 @@ export default function Landing() {
                   key={`${article.title}-${i}`}
                   to={article.to}
                   className="lp-article"
-                  inert={per !== 1 && !shown(articleRow, i)}
+                  {...(per !== 1 && !shown(articleRow, i) ? { inert: '' } : {})}
                   aria-hidden={(per !== 1 && !shown(articleRow, i)) || undefined}
                 >
                   <div className="lp-article-media">

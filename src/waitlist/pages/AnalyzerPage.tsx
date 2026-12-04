@@ -154,7 +154,7 @@ export default function AnalyzerPage() {
             <p className="what-lead">A plain-English report for any US area.</p>
             <div className="card-3">
               {FEATURES.map((feature) => (
-                <Link key={feature.id} className="feature" to={marketHref(place, feature.id)}>
+                <Link key={feature.title} className="feature" to={marketHref(place, feature.id)}>
                   <span className="feature-icon" aria-hidden="true"><FeatureIcon name={feature.icon} /></span>
                   <span className="feature-text">
                     <h3>{feature.title}</h3>
