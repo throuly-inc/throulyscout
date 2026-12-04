@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { MarketingLayout } from './MarketingLayout'
-import { EcosystemDiagram } from './EcosystemDiagram'
 import { rememberQualifyState } from './qualifyState'
 import { SiteLink } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
@@ -919,7 +918,7 @@ export default function Landing() {
                 See how it works
               </button>
             </div>
-            <EcosystemDiagram listing />
+            <img className="lp-eco-figure" src="/marketing/landing-shared-deal.webp" alt="Buyers, sellers, agents and home pros around one shared throuly deal" width={760} height={620} />
           </div>
         </section>
 
@@ -2521,7 +2520,18 @@ const css = `
 @media (min-width: 1000px) {
   .lp .lp-section, .lp .lp-pros, .lp .lp-compare, .lp .lp-eco, .lp .lp-cash { padding-top: 64px; padding-bottom: 64px; }
   .lp .lp-news-section { padding-top: 0; }
-  /* Figma's shared-deal graphic is 620px tall */
-  .lp .lp-eco-diagram { max-width: 608px; }
+}
+/* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
+.lp .lp-eco { background: #000929; }
+.lp .lp-eco-figure { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.lp .lp-eco-kicker { height: 36px; margin: 0 0 20px !important; padding: 6px 12px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 24px; font-weight: 500; }
+.lp .lp-eco .lp-lead { margin-top: 20px; color: #bfc7db; font-size: 18px; line-height: 28px; }
+.lp .lp-eco-stats { margin: 20px 0; padding: 16px 0; border: 1px solid #e5e6ea; border-radius: 18px; }
+.lp .lp-eco-stats > div { display: grid; gap: 2px; }
+.lp .lp-eco-stats dt { font-size: 40px; line-height: 56px; letter-spacing: 0; font-weight: 600; color: #000929; }
+.lp .lp-eco-stats dd { margin: 0; color: #000; font-size: 14px; line-height: 24px; }
+.mkt-root .lp .lp-eco .lp-btn { height: 48px; padding: 0 16px; font-size: 16px; line-height: 24px; }
+@media (min-width: 1200px) {
+  .lp .lp-eco-grid { grid-template-columns: 440px 760px; gap: 40px; justify-content: start; }
 }
 `
