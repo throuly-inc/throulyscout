@@ -31,13 +31,13 @@ export function QuoteBand({ quote, name, role, photo }: { quote: string; name: s
   )
 }
 
-export function ReadyBand({ line, cta, to }: { line: string; cta: string; to: string }) {
+export function ReadyBand({ title = 'Ready when you are.', line, cta, to }: { title?: string; line: string; cta: string; to: string }) {
   return (
     <section className="mb-ready">
       <div className="mkt-container">
         <div className="mb-ready-inner">
           <div>
-            <h2>Ready when you are.</h2>
+            <h2>{title}</h2>
             <p>{line}</p>
           </div>
           <Link className="mkt-btn mb-ready-btn" to={to}>
