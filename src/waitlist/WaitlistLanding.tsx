@@ -2514,13 +2514,14 @@ const css = `
 .mkt-root .lp .lp-pros a.mkt-btn.lp-btn-ghost { background: #fff; border-color: #c5c8d5; color: #000929; -webkit-text-fill-color: #000929; }
 .mkt-root .lp .lp-pros a.mkt-btn.lp-btn-ghost:hover { background: #f7f7fc; background-color: #f7f7fc; border-color: #000929; color: #000929; -webkit-text-fill-color: #000929; }
 .lp .lp-pros-head > div:first-child { max-width: 1000px; }
-/* Each band fills one screen on desktop, so the next one never peeks in above the fold. */
-@media (min-width: 1000px) {
-  .lp > section:not(.lp-news-section) { display: grid; align-content: center; min-height: calc(100svh - 72px); }
-}
 @media (min-width: 1200px) {
-  .lp > section.lp-hero { min-height: max(888px, calc(100svh - 72px - 64px)); }
-  .lp-hero-visual { height: max(960px, 100%); }
   .lp-hero-photo { object-fit: cover; }
+}
+/* Figma "Landing / Waitlist / Desktop 1440": every band has 64px above and below. */
+@media (min-width: 1000px) {
+  .lp .lp-section, .lp .lp-pros, .lp .lp-compare, .lp .lp-eco, .lp .lp-cash { padding-top: 64px; padding-bottom: 64px; }
+  .lp .lp-news-section { padding-top: 0; }
+  /* Figma's shared-deal graphic is 620px tall */
+  .lp .lp-eco-diagram { max-width: 608px; }
 }
 `
