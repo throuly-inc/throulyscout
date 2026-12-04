@@ -12,9 +12,9 @@ function UpRight() {
   )
 }
 
-export function QuoteBand({ quote, name, role, photo }: { quote: string; name: string; role: string; photo: string }) {
+export function QuoteBand({ quote, name, role, photo, light = false }: { quote: string; name: string; role: string; photo: string; light?: boolean }) {
   return (
-    <section className="mb-quote">
+    <section className={light ? 'mb-quote is-light' : 'mb-quote'}>
       <blockquote className="mkt-container">
         <span className="mb-quote-mark" aria-hidden="true">“</span>
         <p>{quote}</p>
@@ -60,6 +60,9 @@ const css = `
 .mb-quote footer div { display: grid; gap: 2px; }
 .mb-quote strong { color: #fff; font-size: 16px; line-height: 24px; font-weight: 600; }
 .mb-quote small { color: #fff; font-size: 14px; line-height: 20px; }
+.mb-quote.is-light { background: #f7f7fc; color: #000929; }
+.mb-quote.is-light p, .mb-quote.is-light strong { color: #000929; }
+.mb-quote.is-light small { color: #616678; }
 
 .mb-ready { background: #000929; color: #fff; padding: 44px 0; }
 .mb-ready-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }

@@ -330,7 +330,7 @@ export default function ScoutPage() {
         quote="I browsed for three weeks before anyone had my information. When I finally reached out, it was on my terms."
         name="Dana Ruiz"
         role="Buyer, New York NY"
-        photo="/marketing/scout-hero.jpg"
+        photo="/marketing/scout-quote.jpg"
       />
       <PlatformStart here="scout" />
       <ReadyBand line="Search for free. Share your information only when you are ready." cta="Start searching" to="/signup?role=buy" />
