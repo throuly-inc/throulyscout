@@ -928,10 +928,6 @@ export default function Landing() {
               <h2 className="lp-h2">
                 Why people <br className="lp-br-desk" />choose throuly
               </h2>
-              <p className="lp-lead">
-                Most property sites sell your details to the first agent who pays. We built throuly the
-                other way round.
-              </p>
               <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-why-cta lp-from-desk-flex">
                 <ArrowLink>Try for free</ArrowLink>
               </SiteLink>
@@ -2520,6 +2516,77 @@ const css = `
 @media (min-width: 1000px) {
   .lp .lp-section, .lp .lp-pros, .lp .lp-compare, .lp .lp-eco, .lp .lp-cash { padding-top: 64px; padding-bottom: 64px; }
   .lp .lp-news-section { padding-top: 0; }
+}
+/* Equity, Figma "Landing / Waitlist" Equity (580px visual, 40px gap, 660px copy) */
+@media (min-width: 1200px) {
+  .lp .lp-cash-grid { grid-template-columns: 580px 660px; gap: 40px; justify-content: start; align-items: center; }
+  .lp .lp-cash-visual { position: relative; width: 580px; height: 712px; margin: 0; }
+  .lp .lp-cash-photo { position: absolute; left: 20px; top: 0; right: auto; bottom: auto; width: 560px; height: 420px; object-fit: cover; border-radius: 24px; }
+  .lp .lp-cash-chip { position: absolute; left: 361px; top: 28px; right: auto; bottom: auto; width: 217px; height: 68px; box-sizing: border-box; padding: 12px 14px 12px 16px; gap: 10px; border-radius: 14px; }
+  .lp .lp-cash-calc { position: absolute; left: 0; top: 300px; right: auto; bottom: auto; width: 470px; box-sizing: border-box; margin: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-radius: 24px; }
+  .lp .lp-cash-calc > * { margin: 0; }
+  .lp .lp-cash-math p { margin: 0; padding: 8px 0; min-height: 40px; box-sizing: border-box; }
+  .lp .lp-cash-total { height: 80px; box-sizing: border-box; padding: 16px; border-radius: 16px; align-items: center; }
+  .lp .lp-cash-total strong { font-size: 40px; line-height: 48px; }
+  .lp .lp-cash-copy > * { margin: 0; }
+  .lp .lp-cash-copy .lp-h2, .lp .lp-cash-copy .lp-lead { margin-top: 16px; }
+  .lp .lp-cash-facts, .lp .lp-cash-versus, .lp .lp-cash-actions { margin-top: 24px; }
+  .lp .lp-cash-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .lp .lp-cash-facts > div { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; background: #fff; }
+  .lp .lp-cash-facts strong { font-size: 32px; line-height: 40px; }
+  .lp .lp-cash-facts span { font-size: 16px; line-height: 24px; color: #5f647c; }
+}
+/* Professionals, Figma bento: 631px cards, side cards with a 230px photo on the left */
+@media (min-width: 1200px) {
+  .lp .lp-pros-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .lp .lp-pros-head > div:first-child { max-width: 996px; display: flex; flex-direction: column; gap: 14px; }
+  .lp .lp-pros-head > div:first-child > * { margin: 0; }
+  .lp .lp-pros-actions { flex: none; margin: 0; }
+  .lp .lp-pros-grid { display: grid; grid-template-columns: 631px 631px; grid-template-rows: 245px 245px; gap: 16px; margin-top: 28px; justify-content: space-between; }
+  .lp .lp-pro-main { grid-row: 1 / 3; display: flex; flex-direction: column; height: 506px; overflow: hidden; border-radius: 24px; background: #fff; }
+  .lp .lp-pro-main img { width: 100%; height: 380px; aspect-ratio: auto; object-fit: cover; flex: none; }
+  .lp .lp-pro-main .lp-pro-body { display: flex; align-items: flex-end; gap: 20px; padding: 20px; height: 126px; box-sizing: border-box; }
+  .lp .lp-pro-main h3 { font-size: 24px; line-height: 32px; margin: 0; }
+  .lp .lp-pro-main .lp-pro-body p { font-size: 16px; line-height: 24px; margin: 6px 0 0; }
+  .lp .lp-pro-main .lp-pro-stat { flex: none; width: 107px; padding: 14px 16px; box-sizing: border-box; border-radius: 16px; background: #efedfb; }
+  .lp .lp-pro-side { display: flex; flex-direction: row; height: 245px; overflow: hidden; border-radius: 24px; background: #fff; }
+  .lp .lp-pro-side img { width: 230px; height: 245px; aspect-ratio: auto; object-fit: cover; flex: none; }
+  .lp .lp-pro-side .lp-pro-body { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 20px; flex: 1; min-width: 0; }
+  .lp .lp-pro-side h3 { font-size: 20px; line-height: 28px; margin: 0; }
+  .lp .lp-pro-side .lp-pro-body p { font-size: 14px; line-height: 20px; margin: 6px 0 0; }
+  .lp .lp-pros-steps { margin-top: 28px; height: 62px; box-sizing: border-box; padding: 16px 28px; border: 1px solid #e5e6ea; border-radius: 20px; background: #fff; }
+}
+@media (min-width: 1200px) {
+  .lp .lp-pros-head { flex-wrap: nowrap; }
+  .lp .lp-pros-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+  .lp .lp-pros-head .lp-pros-kicker { margin: 0 !important; font-size: 14px; line-height: 20px; }
+  .lp .lp-cash-facts > div { border: 0; }
+  .lp .lp-cash-facts span { margin: 0; }
+  .lp .lp-cash-versus { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; }
+}
+@media (min-width: 1200px) {
+  .lp .lp-cash-copy .lp-lead { margin-top: 16px !important; }
+  .lp .lp-cash-copy .lp-cash-facts, .lp .lp-cash-copy .lp-cash-versus, .lp .lp-cash-copy .lp-cash-actions { margin-top: 24px !important; margin-bottom: 0 !important; }
+  .lp .lp-pro-main .lp-pro-stat.is-boxed { align-self: flex-end; padding: 14px 16px; border-radius: 16px; }
+  .lp .lp-pros-steps { flex-wrap: nowrap; gap: 0; margin-top: 28px; padding: 16px 28px; }
+  .lp .lp-pros-steps > li { flex: 0 0 269px; gap: 10px; color: #000929; }
+  .lp .lp-pros-steps > li.is-last { flex: 0 0 auto; }
+  .lp .lp-pros-steps > li:not(.is-last)::after { min-width: 0; margin-right: 0; background: transparent; }
+  .lp .lp-pros-steps > li span { width: 28px; height: 28px; box-sizing: border-box; border: 1px solid #e5e6ea; background: #fff; color: #000929; }
+  .lp .lp-pros-steps > li.is-last span { border-color: #000929; background: #000929; color: #fff; }
+}
+/* Why throuly, Figma: 374px intro (no paragraph), 40px gap, 2 x 2 cards of 405px with dark icon tiles */
+.lp .lp-reason-icon { background: #000929; color: #fff; }
+.lp .lp-reason:hover { border-color: #000929; }
+.lp .lp-reason:hover .lp-reason-icon { background: #1b2650; color: #fff; }
+@media (min-width: 1200px) {
+  .lp .lp-why { grid-template-columns: 374px 834px; gap: 40px; justify-content: start; }
+  .mkt-root .lp a.lp-why-cta { margin-top: 24px; }
+  .lp .lp-why-cards { grid-template-columns: 405px 405px; gap: 24px; }
+  .lp .lp-reason { padding: 24px 23px; }
+  .mkt-root .lp a.lp-why-cta { padding: 0 16px; height: 48px; }
+  .lp .lp-reason h3 { margin-top: 20px; }
+  .lp .lp-reason p { margin-top: 8px; }
 }
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
 .lp .lp-eco { background: #000929; }
