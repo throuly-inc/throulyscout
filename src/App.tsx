@@ -51,7 +51,7 @@ import { AIChatBot } from "./components/chat/AIChatBot";
 // The waitlist marketing pages (Figma) have no chat bubble; every other page keeps it.
 function ChatBotOffLanding() {
   const { pathname } = useLocation();
-  const marketing = ["/", "/scout", "/list", "/compass", "/professionals", "/cash-back", "/about"];
+  const marketing = ["/", "/scout", "/list", "/compass", "/professionals", "/cash-back", "/equity", "/about"];
   return marketing.includes(pathname) || pathname.startsWith("/resources") ? null : <AIChatBot />;
 }
 import { GuidedTour } from "./components/onboarding/GuidedTour";
@@ -87,6 +87,7 @@ const App = () => (
                 <Route path="/list" element={<ListPage />} />
                 <Route path="/compass" element={<CompassPage />} />
                 <Route path="/professionals" element={<ProfessionalsPage />} />
+                <Route path="/equity" element={<CashBackPage />} />
                 <Route path="/cash-back" element={<CashBackPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/news" element={<News />} />

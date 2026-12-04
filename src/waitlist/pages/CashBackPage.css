@@ -108,3 +108,18 @@
   .cb-calc { margin-top: -60px; padding: 20px; }
   .cb-fee-cards { grid-template-columns: 1fr; }
 }
+
+/* Figma "Equity / Desktop 1440" (Dec 2026) sizes */
+.mkt-root .cashback-page a.mkt-btn.cb-btn-ghost { background: transparent; border-color: transparent; color: #fff; -webkit-text-fill-color: #fff; }
+.mkt-root .cashback-page a.mkt-btn.cb-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.cb-way > div { gap: 16px; padding: 28px; }
+.cb-way p { font-size: 18px; line-height: 28px; }
+.cb-way-stat small { opacity: 1; font-size: 16px; line-height: 24px; }
+.cb-way.is-dark .cb-way-stat small { color: #c5c8d5; }
+.cb-way:not(.is-dark) .cb-way-stat small { color: #5f647c; }
+@media (min-width: 1000px) {
+  .cb-way h3 { font-size: 32px; line-height: 40px; letter-spacing: -0.8px; }
+  .cb-way-stat b { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
+  .cb-hero-visual { max-width: 580px; padding-left: 20px; }
+  .cb-calc { margin: -120px 0 0 -20px; }
+}

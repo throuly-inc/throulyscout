@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 /* The waitlist site only has a few live pages. Links to anything else (Scout,
    List, Compass, pricing, sign-up…) open the "Join the waitlist" popup. */
-const LIVE = ['/', '/scout', '/list', '/compass', '/professionals', '/cash-back', '/about', '/resources', '/analyzer', '/news', '/auth', '/privacy', '/terms']
+const LIVE = ['/', '/scout', '/list', '/compass', '/professionals', '/cash-back', '/equity', '/about', '/resources', '/analyzer', '/news', '/auth', '/privacy', '/terms']
 
 const OPEN_EVENT = 'throuly:open-waitlist'
 

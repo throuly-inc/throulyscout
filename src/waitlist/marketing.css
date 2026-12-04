@@ -1229,7 +1229,8 @@
     flex-direction: column;
     justify-content: center;
   }
-  .mkt-root main section:not(section section):not(.cp-col):not(.lp *):not(.pp-hero):not(.ab-hero) > * {
+  /* Zero specificity, so a page's own container width always wins. */
+  :where(.mkt-root main section:not(section section):not(.cp-col):not(.lp *):not(.pp-hero):not(.ab-hero)) > :where(*) {
     width: 100%;
   }
   /* The first section also sits under the Product / Resources tab bar. */
