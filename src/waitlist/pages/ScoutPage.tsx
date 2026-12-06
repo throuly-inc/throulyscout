@@ -975,7 +975,12 @@ const css = `
   .sc-row2 > :last-child { grid-column: auto; }
   .sc-row2 > :last-child .sc-visual { padding: 24px 8px; }
   .sc-market { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 40px; }
-  .sc-market li > div { flex-wrap: wrap; }
+  .sc-market li > div { flex-wrap: nowrap; }
+  /* Figma Features: alerts sit in a 322px grey panel, row-two pictures are 262 tall, stat cards use 20px padding */
+  .sc-alerts { box-sizing: border-box; height: 322px; padding: 20px; gap: 12px; background: #f7f7fc; border-radius: 16px; }
+  .sc-row2 .sc-visual { height: 262px; min-height: 0; flex: none; box-sizing: border-box; }
+  .sc-market li { padding: 20px; gap: 8px; }
+  .sc-row2 > .sc-feature { box-sizing: border-box; height: 380px; min-height: 0; }
 }
 @media (min-width: 1200px) {
   .sc-nav { width: 272px; }
