@@ -1393,19 +1393,6 @@ export default function Landing() {
                 </figure>
               ))}
             </div>
-            <div className="lp-stories-more">
-              {QUOTES.slice(3).map((quote) => (
-                <figure key={quote.name} className="lp-story-side is-text">
-                  <div>
-                    <blockquote>{quote.quote}</blockquote>
-                    <figcaption>
-                      <span className="lp-ava">{quote.initials}</span>
-                      <span><strong>{quote.name}</strong><em>{quote.meta}</em></span>
-                    </figcaption>
-                  </div>
-                </figure>
-              ))}
-            </div>
           </div>
         </section>
 
