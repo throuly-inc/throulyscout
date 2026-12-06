@@ -1369,7 +1369,7 @@ export default function Landing() {
             <p className="lp-lead">Buyers, sellers and agents in New York on what changed for them.</p>
             <div className="lp-stories-grid">
               <figure className="lp-story-main">
-                <img src="/marketing/quote-keys.jpg" alt="" loading="lazy" />
+                <img src="/marketing/testimonial-featured.webp" alt="" loading="lazy" />
                 <div>
                   <span className="lp-story-mark" aria-hidden="true">“</span>
                   <blockquote>{QUOTES[0].quote}</blockquote>
@@ -1386,7 +1386,7 @@ export default function Landing() {
                   <div>
                     <blockquote>{quote.quote}</blockquote>
                     <figcaption>
-                      <span className="lp-ava">{quote.initials}</span>
+                      <img className="lp-ava lp-ava-photo" src={i === 0 ? '/marketing/avatar-mh.webp' : '/marketing/avatar-pn.webp'} alt="" loading="lazy" />
                       <span><strong>{quote.name}</strong><em>{quote.meta}</em></span>
                     </figcaption>
                   </div>
@@ -2564,6 +2564,37 @@ const css = `
   .lp .lp-selected i { display: none; }
   .lp .lp-map-name { font-size: 12px; font-weight: 600; }
 }
+/* Testimonials, Figma "Testimonials" (1440): #f3f4fa band; 800px featured card (300px photo, light panel,
+   32/40 quote, white stat box) beside two 460 x 344 white cards with 150px photos and photo avatars. */
+.lp-stories { background: #f3f4fa; }
+.lp-ava-photo { object-fit: cover; }
+@media (min-width: 1200px) {
+  .lp .lp-stories { padding: 64px 0; }
+  .lp .lp-stories .lp-lead { margin-top: 12px; font-size: 18px; line-height: 28px; }
+  .lp .lp-stories-grid { grid-template-columns: 800px 460px; grid-template-rows: 344px 344px; gap: 20px; margin-top: 40px; }
+  .lp .lp-story-main { grid-row: 1 / 3; grid-template-columns: 300px 498px; background: #f7f7fc; color: #000929; border: 1px solid #e5e6ea; border-radius: 24px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+  .lp .lp-story-main img { height: 706px; min-height: 0; }
+  .lp .lp-story-main > div { padding: 32px; }
+  .lp .lp-story-mark { color: #5f647c; font-size: 56px; line-height: 64px; letter-spacing: -2px; }
+  .lp .lp-story-main blockquote { margin: 20px 0 0; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; font-weight: 600; }
+  .lp .lp-story-main figcaption { margin-top: auto; align-items: center; gap: 14px; }
+  .lp .lp-story-main .lp-ava { width: 64px; height: 64px; flex: none; background: #edeef2; color: #000929; font-size: 16px; }
+  .lp .lp-story-main figcaption strong { color: #000929; font-size: 16px; line-height: 24px; }
+  .lp .lp-story-main figcaption em { color: #5f647c; font-size: 16px; line-height: 24px; }
+  .lp .lp-story-stat { width: 172px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #e5e6ea; }
+  .lp .lp-story-stat b { color: #000929; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; }
+  .lp .lp-story-stat small { margin-top: 2px; color: #5f647c; font-size: 16px; line-height: 24px; }
+  .lp .lp-story-side { background: #fff; border-radius: 24px; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); }
+  .lp .lp-story-side img:not(.lp-ava) { height: 150px; }
+  .lp .lp-story-side > div { gap: 20px; padding: 20px; }
+  .lp .lp-story-side blockquote { font-size: 18px; line-height: 28px; letter-spacing: -0.1px; }
+  .lp .lp-story-side .lp-ava { width: 48px; height: 48px; border-radius: 50%; }
+  .lp .lp-story-side figcaption { gap: 14px; }
+  .lp .lp-story-side figcaption strong { font-size: 16px; line-height: 24px; }
+  .lp .lp-story-side figcaption em { font-size: 16px; line-height: 24px; color: #5f647c; }
+  .lp .lp-story-side.is-text { background: #fff; }
+}
+
 /* Equity, Figma "Landing / Waitlist" Equity (580px visual, 40px gap, 660px copy) */
 @media (min-width: 1200px) {
   .lp .lp-cash-grid { grid-template-columns: 580px 660px; gap: 40px; justify-content: start; align-items: center; }
