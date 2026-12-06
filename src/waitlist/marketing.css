@@ -1224,3 +1224,13 @@
 
 /* Scaled desktop view (see MarketingLayout): lay out at Figma's 1440 width, then zoom to the window. */
 .mkt-root.is-scaled { width: 1440px; zoom: var(--mkt-zoom, 1); }
+
+/* Site footer, Figma "Site footer" (361 tall at 1440): 44 / 28 padding, 320px brand + four 196px
+   columns 44px apart, a divider 32px below, then the legal row 32px below that. */
+@media (min-width: 1200px) {
+  .mkt-root .mkt-footer { padding: 44px 0 28px; }
+  .mkt-root .mkt-footer-grid { grid-template-columns: 320px repeat(4, 196px); column-gap: 44px; row-gap: 0; }
+  .mkt-root .mkt-footer-legal { margin-top: 32px; padding-top: 32px; column-gap: 24px; }
+  .mkt-root .mkt-footer-legal p, .mkt-root .mkt-footer-legal a, .mkt-root .mkt-footer-legal span { font-size: 14px; line-height: 20px; }
+  .mkt-root .mkt-footer-legal-links { column-gap: 20px; }
+}
