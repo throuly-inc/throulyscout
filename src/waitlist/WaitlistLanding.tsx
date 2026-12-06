@@ -1586,7 +1586,7 @@ const css = `
 }
 
 /* Compare */
-.lp-compare { background: #f7f7fc; padding: 96px 0; }
+.lp-compare { background: #fff; padding: 96px 0; }
 .lp .lp-center { text-align: center; }
 .lp-compare-card { margin-top: 48px; padding: 16px; border-radius: 24px; background: #fff; overflow-x: auto; }
 .lp-compare-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; }
