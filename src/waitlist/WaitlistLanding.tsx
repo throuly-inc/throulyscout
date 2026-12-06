@@ -2518,7 +2518,7 @@ const css = `
   .lp .lp-news-section { padding-top: 0; }
 }
 /* Equity, Figma "Landing / Waitlist" Equity (580px visual, 40px gap, 660px copy) */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-cash-grid { grid-template-columns: 580px 660px; gap: 40px; justify-content: start; align-items: center; }
   .lp .lp-cash-visual { position: relative; width: 580px; height: 712px; margin: 0; }
   .lp .lp-cash-photo { position: absolute; left: 20px; top: 0; right: auto; bottom: auto; width: 560px; height: 420px; object-fit: cover; border-radius: 24px; }
@@ -2537,7 +2537,7 @@ const css = `
   .lp .lp-cash-facts span { font-size: 16px; line-height: 24px; color: #5f647c; }
 }
 /* Professionals, Figma bento: 631px cards, side cards with a 230px photo on the left */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-pros-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
   .lp .lp-pros-head > div:first-child { max-width: 996px; display: flex; flex-direction: column; gap: 14px; }
   .lp .lp-pros-head > div:first-child > * { margin: 0; }
@@ -2556,7 +2556,7 @@ const css = `
   .lp .lp-pro-side .lp-pro-body p { font-size: 14px; line-height: 20px; margin: 6px 0 0; }
   .lp .lp-pros-steps { margin-top: 28px; height: 62px; box-sizing: border-box; padding: 16px 28px; border: 1px solid #e5e6ea; border-radius: 20px; background: #fff; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-pros-head { flex-wrap: nowrap; }
   .lp .lp-pros-head > div:first-child { flex: 1 1 auto; min-width: 0; }
   .lp .lp-pros-head .lp-pros-kicker { margin: 0 !important; font-size: 14px; line-height: 20px; }
@@ -2564,7 +2564,7 @@ const css = `
   .lp .lp-cash-facts span { margin: 0; }
   .lp .lp-cash-versus { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-cash-copy .lp-lead { margin-top: 16px !important; }
   .lp .lp-cash-copy .lp-cash-facts, .lp .lp-cash-copy .lp-cash-versus, .lp .lp-cash-copy .lp-cash-actions { margin-top: 24px !important; margin-bottom: 0 !important; }
   .lp .lp-pro-main .lp-pro-stat.is-boxed { align-self: flex-end; padding: 14px 16px; border-radius: 16px; }
@@ -2579,7 +2579,7 @@ const css = `
 .lp .lp-reason-icon { background: #000929; color: #fff; }
 .lp .lp-reason:hover { border-color: #000929; }
 .lp .lp-reason:hover .lp-reason-icon { background: #1b2650; color: #fff; }
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-why { grid-template-columns: 374px 834px; gap: 40px; justify-content: start; }
   .mkt-root .lp a.lp-why-cta { margin-top: 24px; }
   .lp .lp-why-cards { grid-template-columns: 405px 405px; gap: 24px; }
@@ -2589,7 +2589,7 @@ const css = `
   .lp .lp-reason p { margin-top: 8px; }
 }
 /* Compare, Figma table card: 432 / 200 / 4 x 150 columns, 88px header, 74px rows */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-compare .lp-lead { margin-top: 16px; }
   .lp .lp-compare-card { margin-top: 32px; padding: 20px 24px; }
   .lp .lp-compare-table { table-layout: fixed; }
@@ -2607,7 +2607,7 @@ const css = `
   .lp .lp-compare-note { margin-top: 32px !important; }
 }
 /* Qualify, Figma: 600px copy centred beside a 616 x 520 map card, 40px gap */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-qualify-split { grid-template-columns: 600px 616px; gap: 40px; align-items: center; justify-content: start; }
   .lp .lp-qualify-split .lp-lead { margin-top: 16px; }
   .lp .lp-qualify { margin: 28px 0; gap: 20px; }
@@ -2617,7 +2617,7 @@ const css = `
   .lp .lp-map-card .lp-or-card { left: 324px; top: 402px; right: auto; bottom: auto; width: 268px; }
 }
 /* How it works, Figma: 393 x 58 tabs, 460px steps + 44px gap + 774 x 560 preview */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-how .lp-lead { margin-top: 16px; }
   .lp .lp-how-tabs { width: 393px; height: 58px; box-sizing: border-box; margin: 72px 0 0 427px; padding: 6px; gap: 4px; justify-self: start; align-self: start; }
   .lp .lp-how-tabs button { height: 44px; padding: 10px 16px; font-size: 16px; line-height: 24px; }
@@ -2625,7 +2625,7 @@ const css = `
   .lp .lp-how-preview { width: 774px; height: 560px; }
 }
 /* Numbers, Figma: 718px copy centred beside a 520 x 646 home card, 40px gap */
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-numbers-split { grid-template-columns: 718px 520px; gap: 40px; align-items: center; justify-content: start; }
   .lp .lp-numbers-kicker { margin: 0; font-size: 16px; line-height: 24px; }
   .lp .lp-numbers .lp-h2, .lp .lp-numbers .lp-lead { margin-top: 16px; }
@@ -2639,7 +2639,7 @@ const css = `
 /* How it works steps, Figma: 16px padding, 36px dots (white when not selected), 20/28 titles, 16/24 detail */
 .lp .lp-how-steps .lp-how-num { background: #fff; color: #000929; font-size: 16px; }
 .lp .lp-how-steps button.on .lp-how-num { background: #000929; color: #fff; }
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-how-steps button { padding: 16px; border-radius: 16px; }
   .lp .lp-how-steps b { font-size: 20px; line-height: 28px; letter-spacing: 0; }
   .lp .lp-how-steps small { margin-top: 4px; font-size: 16px; line-height: 24px; }
@@ -2651,6 +2651,31 @@ const css = `
   .lp .lp-how-steps b { letter-spacing: -0.3px; }
   .mkt-root .lp .lp-how-copy > .lp-btn { padding: 0 16px; margin-top: 24px; }
 }
+/* Resources carousel, FAQ and newsletter, Figma values */
+@media (min-width: 1440px) {
+  .lp .lp-carousel-head { margin-bottom: 28px; }
+  .lp .lp-carousel-head .lp-lead { margin-top: 12px; }
+  .lp .lp-carousel-tools { gap: 16px; }
+  .lp .lp-tag { padding: 0; background: none; font-size: 12px; line-height: 16px; }
+  .lp .lp-article-meta { font-size: 14px; line-height: 20px; color: #6e7698; }
+  .lp .lp-read { font-size: 14px; line-height: 20px; color: #000929; gap: 4px; }
+  .lp .lp-dots.lp-dots-carousel { margin-top: 52px; }
+  .lp .lp-dots button.is-on { background: #2e3a66; }
+
+  .lp .lp-faq { grid-template-columns: 400px 838px; gap: 40px; justify-content: start; }
+  .lp .lp-faq .lp-lead { margin-top: 16px; }
+  .mkt-root .lp .lp-faq-cta { margin-top: 24px; padding: 0 16px; }
+  .lp .lp-accordion { display: flex; flex-direction: column; gap: 16px; }
+  .lp .lp-faq-q { min-height: 32px; font-size: 18px; line-height: 28px; padding: 16px 0 !important; }
+  .lp .lp-accordion > .is-open .lp-faq-q { padding-bottom: 12px !important; }
+  .lp .lp-accordion > .is-open .lp-answer-wrap { padding-bottom: 16px; }
+  .lp .lp-faq .lp-helpful { margin: 12px 0 0; }
+  .lp .lp-article-meta { min-height: 24px; }
+
+  .lp .lp-news { padding: 48px 120px; min-height: 408px; box-sizing: border-box; }
+  .lp .lp-news .lp-h2 { max-width: 860px; margin: 0 auto; }
+  .lp .lp-news > p, .lp .lp-news .lp-news-form { margin-top: 20px; }
+}
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
 .lp .lp-eco { background: #000929; }
 .lp .lp-eco-figure { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
@@ -2661,7 +2686,7 @@ const css = `
 .lp .lp-eco-stats dt { font-size: 40px; line-height: 56px; letter-spacing: 0; font-weight: 600; color: #000929; }
 .lp .lp-eco-stats dd { margin: 0; color: #000; font-size: 14px; line-height: 24px; }
 .mkt-root .lp .lp-eco .lp-btn { height: 48px; padding: 0 16px; font-size: 16px; line-height: 24px; }
-@media (min-width: 1200px) {
+@media (min-width: 1440px) {
   .lp .lp-eco-grid { grid-template-columns: 440px 760px; gap: 40px; justify-content: start; }
 }
 `
