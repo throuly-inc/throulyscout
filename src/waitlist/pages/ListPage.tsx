@@ -297,6 +297,20 @@ const css = `
   .lst .lst-h1 { font-size: 64px; line-height: 72px; letter-spacing: -2.5px; }
   .lst .lst-h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
 }
+/* Exact Figma "List / Desktop 1440" from 1200px up */
+@media (min-width: 1200px) {
+  /* the dashboard stage is 662 tall; the accepted-offer card hangs over its bottom edge */
+  .lst-stage { position: relative; height: 662px; }
+  .lst-stage img { position: absolute; left: 0; top: 0; }
+  /* Tools: two 708px tiles edge to edge, 24px apart, no section padding (Figma "Tools" row) */
+  .lst-tools { padding: 0; }
+  .lst-tools .mkt-container.lst-tools-grid { width: 100%; max-width: none; padding: 0; grid-template-columns: 708px 708px; gap: 24px; align-items: start; }
+  .lst-tile { padding: 24px; gap: 8px; }
+  .lst-tile:first-child { height: 552px; }
+  .lst-tile:last-child { height: 520px; margin-top: 16px; }
+  .lst-tile:first-child img { width: 658px; height: 434px; }
+  .lst-tile:last-child img { width: 486px; height: 402px; }
+}
 @media (max-width: 759px) {
   .lst-ctas { flex-direction: column; align-self: stretch; }
   .mkt-root .lst .lst-ctas .mkt-btn { width: 100%; }
