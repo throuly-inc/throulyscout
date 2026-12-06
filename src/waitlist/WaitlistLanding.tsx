@@ -109,22 +109,6 @@ const ARTICLES = [
     to: '/resources',
     image: '/marketing/house-exterior.jpg',
   },
-  {
-    tag: 'Investing',
-    minutes: '8 min read',
-    title: 'How to read a cap rate in five minutes',
-    body: 'One number tells you how hard a rental works. Here is how to find it.',
-    to: '/resources/how-to-read-a-cap-rate-in-five-minutes',
-    image: '/marketing/house-exterior.jpg',
-  },
-  {
-    tag: 'Investing',
-    minutes: '9 min read',
-    title: 'Atlanta rentals: where yields still hold',
-    body: 'Five zip codes that beat the city average.',
-    to: '/resources/atlanta-rentals-where-yields-still-hold',
-    image: '/marketing/guide-atlanta.jpg',
-  },
 ]
 
 const FAQS = [
@@ -744,8 +728,8 @@ const HOW_TABS = [
 ] as const
 
 const HERO_HOMES = [
-  { cls: 'h1', price: '$545,000', meta: '3 bd · 2 ba · Sunnyside', img: '/marketing/scout-house-1.jpg' },
-  { cls: 'h2', price: '$575,000', meta: '3 bd · 2.5 ba · Crown Heights', img: '/marketing/scout-house-2.jpg' },
+  { cls: 'h1', price: '$545,000', meta: '3 bd · 2 ba · Sunnyside', img: '/marketing/scout-house-2.jpg' },
+  { cls: 'h2', price: '$575,000', meta: '3 bd · 2.5 ba · Crown Heights', img: '/marketing/scout-house-1.jpg' },
   { cls: 'h3', price: '$530,000', meta: '3 bd · 2 ba · Astoria', img: '/marketing/bedroom.jpg' },
 ] as const
 
@@ -1158,9 +1142,7 @@ export default function Landing() {
               <div className="lp-how-preview">
                 {howTab === 0 ? (
                   <SiteLink to="/scout" className="lp-how-video" aria-label="See how throuly works: a walkthrough of Scout, from search to keys">
-                    <img src="/marketing/how-scout-preview.png" alt="" />
-                    <span className="lp-how-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-                    <span className="lp-how-caption"><b>See how throuly works</b><small>A walkthrough, from search to keys</small></span>
+                    <img src="/marketing/landing-how-preview.webp" alt="" width={774} height={560} />
                   </SiteLink>
                 ) : house ? (
                   <img className="lp-how-photo" src="/marketing/house-exterior.jpg" alt="A modern two-story house" />
@@ -2522,10 +2504,18 @@ const css = `
   .lp .lp-hero-visual { height: 880px; }
   .lp .lp-alias { left: 960px; top: 120px; }
   .lp .lp-ptr-tag { left: 1060px; top: 164px; height: 40px; }
-  .lp .lp-ptr-dot { left: 928px; top: 509px; width: 16px; height: 16px; }
-  .lp .lp-hero-home.h1 { left: 702px; top: 397px; }
-  .lp .lp-hero-home.h2 { left: 674px; top: 482px; }
-  .lp .lp-hero-home.h3 { left: 683px; top: 570px; }
+  .lp .lp-ptr-dot { left: 928px; top: 509px; width: 16px; height: 16px; z-index: 3; background: #2e3a66; }
+  /* Price cards: Figma "Home pop" (hug width, 88 tall, 10px padding, 76 x 64 photo), placed by Figma's
+     own corner and rotation (Figma rotates around the top-left corner). */
+  .lp .lp-hero-home { width: auto; height: 88px; box-sizing: border-box; padding: 10px; gap: 12px; border-radius: 14px; transform-origin: top left; }
+  .lp .lp-hero-home img { width: 76px; height: 64px; border-radius: 10px; }
+  .lp .lp-hero-home strong { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .lp .lp-hero-home small { font-size: 12px; line-height: 16px; }
+  .lp .lp-hero-home em { margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: #edeef2; color: #2e3a66; font-size: 12px; line-height: 16px; }
+  .lp .lp-hero-home em i { display: none; }
+  .lp .lp-hero-home.h1 { left: 705px; top: 388px; }
+  .lp .lp-hero-home.h2 { left: 672px; top: 489px; }
+  .lp .lp-hero-home.h3 { left: 684px; top: 566px; }
 }
 /* Screens wider than the 1440 frame: the hero art stays on the Figma frame, centred,
    so the photo, tag and price cards sit where Figma puts them; the photo's right
@@ -2534,11 +2524,31 @@ const css = `
   .lp .lp-hero-visual { left: calc(50% - 720px); }
   .lp .lp-hero-photo { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 88%, transparent); }
 }
+/* Figma letter spacing: -2.5px on the 76px headline, -1.5px on 48px headings */
+@media (min-width: 1200px) {
+  .lp .lp-hero .lp-h1 { letter-spacing: -2.5px; }
+  .lp .lp-h2 { letter-spacing: -1.5px; }
+  /* Figma breaks the newsletter title after "Be the first to"; the browser draws Geist a touch narrower */
+  .lp .lp-news .lp-h2 { max-width: 800px; }
+}
+/* How it works, Figma tabs: white pill, tabs sized to their labels; Figma's video poster */
+.lp .lp-how-tabs { background: #fff; border: 1px solid #e5e6ea; }
+.lp .lp-how-tabs button { flex: none; white-space: nowrap; color: #5f647c; font-size: 16px; line-height: 24px; }
+.lp .lp-how-tabs button:hover:not(.on) { background: #f6f7fa; }
+.lp .lp-how-tabs button.on { background: #000929; color: #fff; }
+.lp .lp-how-preview { background: transparent; }
+.lp .lp-how-video::after { display: none; }
+/* Resources carousel, Figma: five 410px cards, 20px apart */
+@media (min-width: 1200px) {
+  .lp .lp-numbers + section .lp-window { --gap: 20px; max-width: 1270px; }
+  .lp .lp-dots.lp-dots-carousel { margin-top: 28px; }
+  .mkt-root .lp .lp-see-desk { height: 40px; padding: 0 16px; box-sizing: border-box; }
+}
 /* Equity, Figma "Landing / Waitlist" Equity (580px visual, 40px gap, 660px copy) */
 @media (min-width: 1200px) {
   .lp .lp-cash-grid { grid-template-columns: 580px 660px; gap: 40px; justify-content: start; align-items: center; }
   .lp .lp-cash-visual { position: relative; width: 580px; height: 712px; margin: 0; }
-  .lp .lp-cash-photo { position: absolute; left: 20px; top: 0; right: auto; bottom: auto; width: 560px; height: 420px; object-fit: cover; border-radius: 24px; }
+  .lp .lp-cash-photo { position: absolute; left: 20px; top: 0; right: auto; bottom: auto; margin: 0; width: 560px; height: 420px; object-fit: cover; border-radius: 24px; }
   .lp .lp-cash-chip { position: absolute; left: 361px; top: 28px; right: auto; bottom: auto; width: 217px; height: 68px; box-sizing: border-box; padding: 12px 14px 12px 16px; gap: 10px; border-radius: 14px; }
   .lp .lp-cash-calc { position: absolute; left: 0; top: 300px; right: auto; bottom: auto; width: 470px; box-sizing: border-box; margin: 0; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-radius: 24px; }
   .lp .lp-cash-calc > * { margin: 0; }
@@ -2554,6 +2564,8 @@ const css = `
   .lp .lp-cash-facts span { font-size: 16px; line-height: 24px; color: #5f647c; }
 }
 /* Professionals, Figma bento: 631px cards, side cards with a 230px photo on the left */
+.lp .lp-pros { background: #f7f7fc; }
+.lp .lp-pro-stat b { color: #000929; }
 @media (min-width: 1200px) {
   .lp .lp-pros-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
   .lp .lp-pros-head > div:first-child { max-width: 996px; display: flex; flex-direction: column; gap: 14px; }
@@ -2676,7 +2688,7 @@ const css = `
   .lp .lp-tag { padding: 0; background: none; font-size: 12px; line-height: 16px; }
   .lp .lp-article-meta { font-size: 14px; line-height: 20px; color: #6e7698; }
   .lp .lp-read { font-size: 14px; line-height: 20px; color: #000929; gap: 4px; }
-  .lp .lp-dots.lp-dots-carousel { margin-top: 52px; }
+  .lp .lp-dots.lp-dots-carousel { margin-top: 28px; }
   .lp .lp-dots button.is-on { background: #2e3a66; }
 
   .lp .lp-faq { grid-template-columns: 400px 838px; gap: 40px; justify-content: start; }
@@ -2690,7 +2702,7 @@ const css = `
   .lp .lp-article-meta { min-height: 24px; }
 
   .lp .lp-news { padding: 48px 120px; min-height: 408px; box-sizing: border-box; }
-  .lp .lp-news .lp-h2 { max-width: 860px; margin: 0 auto; }
+  .lp .lp-news .lp-h2 { max-width: 800px; margin: 0 auto; }
   .lp .lp-news > p, .lp .lp-news .lp-news-form { margin-top: 20px; }
 }
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
