@@ -118,8 +118,8 @@ export default function GlossaryPage() {
               <h2>Still need help?</h2>
               <p>Talk to a real person. We usually reply within one business day.</p>
               <div className="gl-help-actions">
-                <a className="mkt-btn mkt-btn-primary" href="mailto:info@throuly.com">Email support</a>
-                <a className="mkt-btn mkt-btn-secondary" href="mailto:info@throuly.com?subject=Question%20about%20a%20term">Message us</a>
+                <a className="mkt-btn mkt-btn-primary" href="mailto:info@throuly.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4 7l8 6 8-6" strokeLinejoin="round" /></svg> Email support</a>
+                <a className="mkt-btn mkt-btn-secondary" href="mailto:info@throuly.com?subject=Question%20about%20a%20term"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 16.5 4 19.5V7.2A1.7 1.7 0 0 1 5.7 5.5h12.6A1.7 1.7 0 0 1 20 7.2v7.1a1.7 1.7 0 0 1-1.7 1.7H8.2L6 16.5z" strokeLinejoin="round" /></svg> Message us</a>
               </div>
             </aside>
           </div>
@@ -202,5 +202,17 @@ const css = `
 @media (max-width: 759px) {
   .gl-cta-actions, .gl-help-actions { flex-direction: column; align-self: stretch; }
   .mkt-root .gl .gl-cta-actions .mkt-btn, .mkt-root .gl .gl-help-actions .mkt-btn { width: 100%; }
+}
+/* Exact Figma "Glossary / Desktop 1440" CTA and help from 1200px up */
+@media (min-width: 1200px) {
+  .mkt-root .gl-cta { padding: 64px 0; }
+  .mkt-root .gl-cta-card { min-height: 208px; box-sizing: border-box; padding: 40px 56px; gap: 28px; }
+  .mkt-root .gl-cta h2 { font-size: 36px; line-height: 44px; letter-spacing: -1px; }
+  .mkt-root .gl-cta p { max-width: 747px; color: #c7cce0; font-size: 16px; line-height: 24px; }
+  .mkt-root .gl .gl-cta-actions .mkt-btn { height: auto; min-height: 45px; padding: 12px 16px; border-radius: 10px; font-size: 15px; line-height: 21px; }
+  .mkt-root .gl-help { padding: 0 0 64px; }
+  .mkt-root .gl-help-box { padding: 44px 64px; gap: 16px; }
+  .mkt-root .gl-help-actions { margin-top: 0; gap: 16px; }
+  .mkt-root .gl .gl-help-actions .mkt-btn { gap: 8px; }
 }
 `
