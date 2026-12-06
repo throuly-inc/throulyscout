@@ -263,6 +263,7 @@ const css = `
   .pp-facts dd { font-size: 14px; line-height: 20px; }
   .pp-facts div { padding: 0 20px; }
   .pp-kind { grid-template-columns: minmax(0, 560fr) minmax(0, 720fr); }
+  .pp-kind.is-flip { grid-template-columns: minmax(0, 720fr) minmax(0, 560fr); }
   .pp-kind.is-flip img { order: 2; }
   .pp-kind img { height: 294px; }
   .pp-kind-body { padding: 32px; }
@@ -281,6 +282,19 @@ const css = `
 }
 @media (min-width: 1200px) {
   .pp-hero h1 { font-size: 56px; line-height: 64px; }
+}
+/* Hero at desktop, Figma: 800px copy column (48px side padding, 44px top/bottom) + 640px photo, 468 tall */
+@media (min-width: 1200px) {
+  .pp-hero { grid-template-columns: 800px minmax(0, 1fr); }
+  .pp-hero-copy { justify-content: flex-start; gap: 0; height: 468px; padding: 44px 48px; }
+  .pp-hero-top { gap: 20px; }
+  .pp-hero h1 { font-size: 56px; line-height: 64px; letter-spacing: -1.5px; }
+  .pp-hero-lead { max-width: none; font-size: 18px; line-height: 28px; white-space: nowrap; }
+  .pp-hero-top > * { max-width: none; }
+  .pp-facts { padding-top: 32px; }
+  .pp-facts dt { font-size: 32px; line-height: 40px; }
+  .pp-facts dd { font-size: 14px; line-height: 20px; }
+  .pp-hero-photo { height: 468px; min-height: 0; }
 }
 @media (max-width: 759px) {
   .pp-actions { flex-direction: column; align-self: stretch; }
