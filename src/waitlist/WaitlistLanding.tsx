@@ -2556,8 +2556,9 @@ const css = `
   .lp .lp-map-name { bottom: auto; line-height: 24px; }
   .lp .lp-map-ak { left: 70px; top: 486px; }
   .lp .lp-map-hi { left: 206px; top: 484px; }
-  .lp .lp-or-card .lp-or-price { display: none; }
-  .lp .lp-or-card { height: 84px; box-sizing: border-box; padding: 16px; }
+  .lp .lp-or-card { box-sizing: border-box; padding: 16px; }
+  .lp .lp-or-card .lp-or-price { margin-top: 8px; }
+  .lp .lp-or-card .lp-or-price + p { margin-top: 4px; }
   .lp .lp-or-card p { margin-top: 12px; font-size: 12px; line-height: 16px; color: #6e7698; }
   .lp .lp-selected { padding: 0; background: none; }
   .lp .lp-selected i { display: none; }
@@ -2662,7 +2663,7 @@ const css = `
   .lp .lp-qualify strong { line-height: 26px; }
   .lp .lp-qualify p { margin-top: 4px; }
   .lp .lp-map-card { width: 616px; height: 520px; box-sizing: border-box; padding: 22px 24px; }
-  .lp .lp-map-card .lp-or-card { left: 324px; top: 402px; right: auto; bottom: auto; width: 268px; }
+  .lp .lp-map-card .lp-or-card { left: 324px; top: auto; right: auto; bottom: 34px; width: 268px; }
 }
 /* How it works, Figma: 393 x 58 tabs, 460px steps + 44px gap + 774 x 560 preview */
 @media (min-width: 1200px) {
