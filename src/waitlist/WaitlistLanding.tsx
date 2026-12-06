@@ -2247,13 +2247,6 @@ const css = `
 }
 /* Wider than the design: the scrim follows the photo stage instead of the
    viewport, and the photo's left edge fades into the white page. */
-@media (min-width: 1441px) {
-  .lp-hero-scrim { background-size: 1440px 100%; background-position: right; background-repeat: no-repeat; }
-  .lp-hero-photo {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 24%);
-    mask-image: linear-gradient(to right, transparent, #000 24%);
-  }
-}
 @media (min-width: 1100px) {
   .lp-section { padding: 120px 0; }
   .lp-how { padding-bottom: 64px; }
@@ -2425,7 +2418,7 @@ const css = `
   .lp-cash-grid { grid-template-columns: 580px minmax(0, 1fr); gap: 96px; }
 }
 /* Laptop widths: share the row evenly so the three fact cards keep their numbers inside. */
-@media (min-width: 1000px) and (max-width: 1279px) {
+@media (min-width: 1000px) and (max-width: 1199px) {
   .lp-cash-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
   .lp-cash-facts { gap: 12px; }
   .lp-cash-facts div { padding: 16px; }
@@ -2517,8 +2510,25 @@ const css = `
   .lp .lp-section, .lp .lp-pros, .lp .lp-compare, .lp .lp-eco, .lp .lp-cash { padding-top: 64px; padding-bottom: 64px; }
   .lp .lp-news-section { padding-top: 0; }
 }
+/* Hero, Figma "Landing / Waitlist" Hero at 1440: photo 880 tall from y44 (behind the header),
+   copy 600px at y156 (76/80 headline, 24px gaps), role links at y688, band ends at y924. */
+@media (min-width: 1200px) {
+  .lp .lp-hero { min-height: 0; align-content: start; padding: 84px 0 131px; }
+  .lp .lp-hero-grid { grid-template-columns: 600px; row-gap: 84px; }
+  .lp .lp-hero .lp-h1 { max-width: 600px; font-size: 76px; line-height: 80px; }
+  .lp .lp-hero-copy .lp-subhead { margin-top: 24px; }
+  .lp .lp-hero .lp-lead { margin-top: 24px; }
+  .lp .lp-hero .lp-actions { margin-top: 24px; }
+  .lp .lp-hero-visual { height: 880px; }
+  .lp .lp-alias { left: 960px; top: 120px; }
+  .lp .lp-ptr-tag { left: 1060px; top: 164px; height: 40px; }
+  .lp .lp-ptr-dot { left: 928px; top: 509px; width: 16px; height: 16px; }
+  .lp .lp-hero-home.h1 { left: 702px; top: 397px; }
+  .lp .lp-hero-home.h2 { left: 674px; top: 482px; }
+  .lp .lp-hero-home.h3 { left: 683px; top: 570px; }
+}
 /* Equity, Figma "Landing / Waitlist" Equity (580px visual, 40px gap, 660px copy) */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-cash-grid { grid-template-columns: 580px 660px; gap: 40px; justify-content: start; align-items: center; }
   .lp .lp-cash-visual { position: relative; width: 580px; height: 712px; margin: 0; }
   .lp .lp-cash-photo { position: absolute; left: 20px; top: 0; right: auto; bottom: auto; width: 560px; height: 420px; object-fit: cover; border-radius: 24px; }
@@ -2537,7 +2547,7 @@ const css = `
   .lp .lp-cash-facts span { font-size: 16px; line-height: 24px; color: #5f647c; }
 }
 /* Professionals, Figma bento: 631px cards, side cards with a 230px photo on the left */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-pros-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
   .lp .lp-pros-head > div:first-child { max-width: 996px; display: flex; flex-direction: column; gap: 14px; }
   .lp .lp-pros-head > div:first-child > * { margin: 0; }
@@ -2556,7 +2566,7 @@ const css = `
   .lp .lp-pro-side .lp-pro-body p { font-size: 14px; line-height: 20px; margin: 6px 0 0; }
   .lp .lp-pros-steps { margin-top: 28px; height: 62px; box-sizing: border-box; padding: 16px 28px; border: 1px solid #e5e6ea; border-radius: 20px; background: #fff; }
 }
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-pros-head { flex-wrap: nowrap; }
   .lp .lp-pros-head > div:first-child { flex: 1 1 auto; min-width: 0; }
   .lp .lp-pros-head .lp-pros-kicker { margin: 0 !important; font-size: 14px; line-height: 20px; }
@@ -2564,7 +2574,7 @@ const css = `
   .lp .lp-cash-facts span { margin: 0; }
   .lp .lp-cash-versus { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; }
 }
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-cash-copy .lp-lead { margin-top: 16px !important; }
   .lp .lp-cash-copy .lp-cash-facts, .lp .lp-cash-copy .lp-cash-versus, .lp .lp-cash-copy .lp-cash-actions { margin-top: 24px !important; margin-bottom: 0 !important; }
   .lp .lp-pro-main .lp-pro-stat.is-boxed { align-self: flex-end; padding: 14px 16px; border-radius: 16px; }
@@ -2579,7 +2589,7 @@ const css = `
 .lp .lp-reason-icon { background: #000929; color: #fff; }
 .lp .lp-reason:hover { border-color: #000929; }
 .lp .lp-reason:hover .lp-reason-icon { background: #1b2650; color: #fff; }
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-why { grid-template-columns: 374px 834px; gap: 40px; justify-content: start; }
   .mkt-root .lp a.lp-why-cta { margin-top: 24px; }
   .lp .lp-why-cards { grid-template-columns: 405px 405px; gap: 24px; }
@@ -2589,7 +2599,7 @@ const css = `
   .lp .lp-reason p { margin-top: 8px; }
 }
 /* Compare, Figma table card: 432 / 200 / 4 x 150 columns, 88px header, 74px rows */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-compare .lp-lead { margin-top: 16px; }
   .lp .lp-compare-card { margin-top: 32px; padding: 20px 24px; }
   .lp .lp-compare-table { table-layout: fixed; }
@@ -2607,7 +2617,7 @@ const css = `
   .lp .lp-compare-note { margin-top: 32px !important; }
 }
 /* Qualify, Figma: 600px copy centred beside a 616 x 520 map card, 40px gap */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-qualify-split { grid-template-columns: 600px 616px; gap: 40px; align-items: center; justify-content: start; }
   .lp .lp-qualify-split .lp-lead { margin-top: 16px; }
   .lp .lp-qualify { margin: 28px 0; gap: 20px; }
@@ -2617,7 +2627,7 @@ const css = `
   .lp .lp-map-card .lp-or-card { left: 324px; top: 402px; right: auto; bottom: auto; width: 268px; }
 }
 /* How it works, Figma: 393 x 58 tabs, 460px steps + 44px gap + 774 x 560 preview */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-how .lp-lead { margin-top: 16px; }
   .lp .lp-how-tabs { width: 393px; height: 58px; box-sizing: border-box; margin: 72px 0 0 427px; padding: 6px; gap: 4px; justify-self: start; align-self: start; }
   .lp .lp-how-tabs button { height: 44px; padding: 10px 16px; font-size: 16px; line-height: 24px; }
@@ -2625,7 +2635,7 @@ const css = `
   .lp .lp-how-preview { width: 774px; height: 560px; }
 }
 /* Numbers, Figma: 718px copy centred beside a 520 x 646 home card, 40px gap */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-numbers-split { grid-template-columns: 718px 520px; gap: 40px; align-items: center; justify-content: start; }
   .lp .lp-numbers-kicker { margin: 0; font-size: 16px; line-height: 24px; }
   .lp .lp-numbers .lp-h2, .lp .lp-numbers .lp-lead { margin-top: 16px; }
@@ -2639,7 +2649,7 @@ const css = `
 /* How it works steps, Figma: 16px padding, 36px dots (white when not selected), 20/28 titles, 16/24 detail */
 .lp .lp-how-steps .lp-how-num { background: #fff; color: #000929; font-size: 16px; }
 .lp .lp-how-steps button.on .lp-how-num { background: #000929; color: #fff; }
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-how-steps button { padding: 16px; border-radius: 16px; }
   .lp .lp-how-steps b { font-size: 20px; line-height: 28px; letter-spacing: 0; }
   .lp .lp-how-steps small { margin-top: 4px; font-size: 16px; line-height: 24px; }
@@ -2652,7 +2662,7 @@ const css = `
   .mkt-root .lp .lp-how-copy > .lp-btn { padding: 0 16px; margin-top: 24px; }
 }
 /* Resources carousel, FAQ and newsletter, Figma values */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-carousel-head { margin-bottom: 28px; }
   .lp .lp-carousel-head .lp-lead { margin-top: 12px; }
   .lp .lp-carousel-tools { gap: 16px; }
@@ -2686,7 +2696,7 @@ const css = `
 .lp .lp-eco-stats dt { font-size: 40px; line-height: 56px; letter-spacing: 0; font-weight: 600; color: #000929; }
 .lp .lp-eco-stats dd { margin: 0; color: #000; font-size: 14px; line-height: 24px; }
 .mkt-root .lp .lp-eco .lp-btn { height: 48px; padding: 0 16px; font-size: 16px; line-height: 24px; }
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .lp .lp-eco-grid { grid-template-columns: 440px 760px; gap: 40px; justify-content: start; }
 }
 `

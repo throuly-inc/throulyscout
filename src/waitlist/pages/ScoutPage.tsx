@@ -977,11 +977,11 @@ const css = `
   .sc-market { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 40px; }
   .sc-market li > div { flex-wrap: wrap; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   .sc-nav { width: 272px; }
 }
 /* The filter row only fits the count and sort at the full frame width */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .sc-filters-end { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {

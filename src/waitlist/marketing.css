@@ -1221,3 +1221,6 @@
    element. The marketing pages use the Figma weights: regular unless a rule
    says otherwise. */
 .mkt-root { font-weight: 400; letter-spacing: normal; }
+
+/* Scaled desktop view (see MarketingLayout): lay out at Figma's 1440 width, then zoom to the window. */
+.mkt-root.is-scaled { width: 1440px; zoom: var(--mkt-zoom, 1); }
