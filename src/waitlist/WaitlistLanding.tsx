@@ -2527,6 +2527,13 @@ const css = `
   .lp .lp-hero-home.h2 { left: 674px; top: 482px; }
   .lp .lp-hero-home.h3 { left: 683px; top: 570px; }
 }
+/* Screens wider than the 1440 frame: the hero art stays on the Figma frame, centred,
+   so the photo, tag and price cards sit where Figma puts them; the photo's right
+   edge fades into the page instead of stopping in a hard line. */
+@media (min-width: 1441px) {
+  .lp .lp-hero-visual { left: calc(50% - 720px); }
+  .lp .lp-hero-photo { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 88%, transparent); }
+}
 /* Equity, Figma "Landing / Waitlist" Equity (580px visual, 40px gap, 660px copy) */
 @media (min-width: 1200px) {
   .lp .lp-cash-grid { grid-template-columns: 580px 660px; gap: 40px; justify-content: start; align-items: center; }
