@@ -2614,6 +2614,42 @@ const css = `
   .lp .lp-qualify strong { line-height: 26px; }
   .lp .lp-qualify p { margin-top: 4px; }
   .lp .lp-map-card { width: 616px; height: 520px; box-sizing: border-box; padding: 22px 24px; }
+  .lp .lp-map-card .lp-or-card { left: 324px; top: 402px; right: auto; bottom: auto; width: 268px; }
+}
+/* How it works, Figma: 393 x 58 tabs, 460px steps + 44px gap + 774 x 560 preview */
+@media (min-width: 1200px) {
+  .lp .lp-how .lp-lead { margin-top: 16px; }
+  .lp .lp-how-tabs { width: 393px; height: 58px; box-sizing: border-box; margin: 72px 0 0 427px; padding: 6px; gap: 4px; justify-self: start; align-self: start; }
+  .lp .lp-how-tabs button { height: 44px; padding: 10px 16px; font-size: 16px; line-height: 24px; }
+  .lp .lp-how-grid { grid-template-columns: 460px 774px; gap: 44px; margin-top: 48px; align-items: center; justify-content: start; }
+  .lp .lp-how-preview { width: 774px; height: 560px; }
+}
+/* Numbers, Figma: 718px copy centred beside a 520 x 646 home card, 40px gap */
+@media (min-width: 1200px) {
+  .lp .lp-numbers-split { grid-template-columns: 718px 520px; gap: 40px; align-items: center; justify-content: start; }
+  .lp .lp-numbers-kicker { margin: 0; font-size: 16px; line-height: 24px; }
+  .lp .lp-numbers .lp-h2, .lp .lp-numbers .lp-lead { margin-top: 16px; }
+  .lp .lp-tools { margin-top: 24px; grid-template-columns: repeat(3, 231px); gap: 12px; }
+  .lp .lp-tool { height: 90px; box-sizing: border-box; padding: 16px; gap: 4px; }
+  .lp .lp-sample { width: 520px; height: 646px; box-sizing: border-box; }
+  .lp .lp-sample-photo { height: 220px; }
+  .lp .lp-sample-body { padding: 20px; gap: 16px; }
+  .lp .lp-rent-box { height: 204px; box-sizing: border-box; padding: 16px; gap: 12px; }
+}
+/* How it works steps, Figma: 16px padding, 36px dots (white when not selected), 20/28 titles, 16/24 detail */
+.lp .lp-how-steps .lp-how-num { background: #fff; color: #000929; font-size: 16px; }
+.lp .lp-how-steps button.on .lp-how-num { background: #000929; color: #fff; }
+@media (min-width: 1200px) {
+  .lp .lp-how-steps button { padding: 16px; border-radius: 16px; }
+  .lp .lp-how-steps b { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+  .lp .lp-how-steps small { margin-top: 4px; font-size: 16px; line-height: 24px; }
+  .lp .lp-section.lp-how { padding-bottom: 97px; }
+  /* Figma's Numbers band has no "all tools" link under the three tools */
+  .mkt-root .lp a.lp-tools-all { display: none; }
+  .lp .lp-numbers .lp-actions { display: none; }
+  .lp .lp-numbers-kicker { margin-bottom: 0 !important; }
+  .lp .lp-how-steps b { letter-spacing: -0.3px; }
+  .mkt-root .lp .lp-how-copy > .lp-btn { padding: 0 16px; margin-top: 24px; }
 }
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
 .lp .lp-eco { background: #000929; }
