@@ -4,12 +4,13 @@ import { MarketingFooter } from './MarketingFooter'
 import { MarketingHeader } from './MarketingHeader'
 import { WaitlistModal } from './WaitlistModal'
 
-/* Laptops narrower than the 1440 Figma frame (1200-1439px) show the design scaled
-   down to fit, so every gap and position matches. Wider screens show it at Figma's
-   real size, centred, with section colours running edge to edge. Tablets and
-   phones (under 1200px) keep their own layouts. */
+/* From 1200px up the 1440 Figma frame is scaled to fill the screen, like the Figma
+   prototype, so every gap and position matches at any width with no empty sides.
+   Growth stops at 1.6x (2304px); wider screens centre it. Tablets and phones
+   (under 1200px) keep their own layouts. */
 const DESIGN_WIDTH = 1440
 const SCALE_FROM = 1200
+const MAX_ZOOM = 1.6
 
 function useDesignScale() {
   const ref = useRef<HTMLDivElement>(null)
@@ -18,8 +19,8 @@ function useDesignScale() {
     if (!el) return
     const apply = () => {
       const w = document.documentElement.clientWidth
-      if (w >= SCALE_FROM && w < DESIGN_WIDTH) {
-        el.style.setProperty('--mkt-zoom', String(w / DESIGN_WIDTH))
+      if (w >= SCALE_FROM) {
+        el.style.setProperty('--mkt-zoom', String(Math.min(w / DESIGN_WIDTH, MAX_ZOOM)))
         el.classList.add('is-scaled')
       } else {
         el.style.removeProperty('--mkt-zoom')

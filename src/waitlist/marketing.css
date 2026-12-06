@@ -1223,7 +1223,7 @@
 .mkt-root { font-weight: 400; letter-spacing: normal; }
 
 /* Scaled desktop view (see MarketingLayout): lay out at Figma's 1440 width, then zoom to the window. */
-.mkt-root.is-scaled { width: 1440px; zoom: var(--mkt-zoom, 1); }
+.mkt-root.is-scaled { width: 1440px; margin: 0 auto; zoom: var(--mkt-zoom, 1); }
 
 /* Site footer, Figma "Site footer" (361 tall at 1440): 44 / 28 padding, 320px brand + four 196px
    columns 44px apart, a divider 32px below, then the legal row 32px below that. */
