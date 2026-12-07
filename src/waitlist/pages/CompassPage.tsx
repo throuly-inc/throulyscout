@@ -4,6 +4,7 @@ import { MarketingLayout } from '../MarketingLayout'
 import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { QuoteBand, ReadyBand } from './MarketingBands'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 /* Compass, for agents: Figma "Compass / Desktop 1440" (Dec 2026). The agent
    dashboard, the two client views and the tool panels are exported from
@@ -45,16 +46,16 @@ function scrollToHow() {
   if (!target) return
   const header = document.querySelector('.mkt-header')
   const offset = header ? header.getBoundingClientRect().height : 0
-  const from = window.scrollY
+  const from = pageScrollY()
   const to = from + target.getBoundingClientRect().top - offset
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.scrollTo(0, to)
+    pageScrollTo(to)
     return
   }
   const start = performance.now()
   const step = (now: number) => {
     const t = Math.min(1, (now - start) / 600)
-    window.scrollTo(0, from + (to - from) * easeInOut(t))
+    pageScrollTo(from + (to - from) * easeInOut(t))
     if (t < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)

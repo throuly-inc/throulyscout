@@ -7,6 +7,7 @@ import { MarketingLayout } from '../MarketingLayout'
 import { AnalyzerTabs } from '../MarketingTabs'
 import { AnalyzerPlaceField } from './AnalyzerPlaceField'
 import { rentBuySeed } from './placeMarkets'
+import { pageScrollTo } from '../pageScroll'
 
 const DEFAULTS = {
   income: 96000,
@@ -205,7 +206,7 @@ export default function RentVsBuyPage() {
   const [probe, setProbe] = useState<number | null>(null)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    pageScrollTo(0)
   }, [])
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { QuoteBand, ReadyBand } from './MarketingBands'
 import { Shot } from './shots'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 const HOUSE_1 = '/marketing/scout-house-1.jpg'
 const HOUSE_2 = '/marketing/scout-house-2.jpg'
@@ -34,16 +35,16 @@ function scrollToFeatures() {
   if (!el) return
   const header = document.querySelector('.mkt-header')
   const offset = header ? header.getBoundingClientRect().height : 0
-  const from = window.scrollY
+  const from = pageScrollY()
   const to = from + el.getBoundingClientRect().top - offset
   if (prefersReducedMotion()) {
-    window.scrollTo(0, to)
+    pageScrollTo(to)
     return
   }
   const start = performance.now()
   const step = (now: number) => {
     const p = Math.min(1, (now - start) / 600)
-    window.scrollTo(0, from + (to - from) * easeInOut(p))
+    pageScrollTo(from + (to - from) * easeInOut(p))
     if (p < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)

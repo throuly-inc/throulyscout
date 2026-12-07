@@ -4,6 +4,7 @@ import { MarketingLayout } from '../MarketingLayout'
 import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { QuoteBand, ReadyBand } from './MarketingBands'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 /* List, for sellers: Figma "List / Desktop 1440" (Dec 2026). The product
    pictures (seller dashboard, offer cards, vault, scheduler) are exported
@@ -36,16 +37,16 @@ function scrollToHow() {
   const el = document.getElementById('how-list')
   if (!el) return
   const header = document.querySelector<HTMLElement>('.mkt-header')
-  const target = el.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0)
+  const target = el.getBoundingClientRect().top + pageScrollY() - (header?.offsetHeight ?? 0)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.scrollTo(0, target)
+    pageScrollTo(target)
     return
   }
-  const start = window.scrollY
+  const start = pageScrollY()
   const t0 = performance.now()
   const step = (now: number) => {
     const p = Math.min(1, (now - t0) / 600)
-    window.scrollTo(0, start + (target - start) * easeInOut(p))
+    pageScrollTo(start + (target - start) * easeInOut(p))
     if (p < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)

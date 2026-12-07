@@ -4,6 +4,7 @@ import { MarketingLayout } from '../MarketingLayout'
 import { ResourceTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { GLOSSARY_NOTE, STAGES } from './glossaryData'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 // Figma "Glossary / Desktop 1440" (1108:6): 132 terms, grouped by the stage you meet them.
 
@@ -35,7 +36,7 @@ export default function GlossaryPage() {
     const el = document.getElementById(id)
     if (!el) return
     const header = document.querySelector<HTMLElement>('.mkt-header')
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0), behavior: 'smooth' })
+    pageScrollTo(el.getBoundingClientRect().top + pageScrollY() - (header?.offsetHeight ?? 0), true)
   }
 
   return (
