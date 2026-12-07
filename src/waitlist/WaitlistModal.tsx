@@ -90,7 +90,7 @@ export function WaitlistModal() {
         ) : (
           <form onSubmit={submit} noValidate={false}>
             <h2 id="wl-title">We’re changing the way the world moves through real estate.</h2>
-            <p className="wl-sub">From buying and selling to finding agents, inspections, and trusted home professionals, we’re bringing the entire real estate journey together in one place. This is bigger than a transaction. It’s a new way to experience real estate.</p>
+            <p className="wl-sub">From buying and selling to finding agents, inspections, and trusted home professionals, we’re bringing the entire real estate journey together in one place. It’s a new way to experience real estate.</p>
             <fieldset className="wl-roles">
               <legend>I’m</legend>
               <div>
