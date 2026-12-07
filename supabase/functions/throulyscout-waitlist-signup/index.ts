@@ -177,7 +177,7 @@ async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to:
     ...c.before.flatMap((l) => [l, ""]),
     ...(c.points.length ? [lead, ...c.points.map((p) => `- ${p}`), ""] : []),
     ...c.after.flatMap((l) => [l, ""]),
-    "The throuly Team", "Real estate, on your terms.", "", "throuly.com", "", footer,
+    "The throuly Team", "Real estate on your terms", "", "throuly.com", "", footer,
   ].join("\n");
   const para = (l: string) => `<p style="font-size:15px;line-height:1.6;margin:0 0 16px">${esc(l)}</p>`;
   const list = c.points.length
@@ -186,7 +186,7 @@ async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to:
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#000929;max-width:520px;margin:0 auto;padding:24px">
 ${para(greeting)}${c.before.map(para).join("")}${list}${c.after.map(para).join("")}
 <p style="font-size:15px;line-height:1.6;margin:8px 0 4px;font-weight:600">The throuly Team</p>
-<p style="font-size:15px;line-height:1.6;margin:0 0 16px;color:#5f647c">Real estate, on your terms.</p>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px;color:#5f647c">Real estate on your terms</p>
 <p style="font-size:15px;line-height:1.6;margin:0 0 24px"><a href="https://throuly.com" style="color:#2a2470;font-weight:600">throuly.com</a></p>
 <p style="font-size:12px;line-height:1.5;color:#5f647c;margin:0">${esc(footer)}</p></div>`;
   const { error } = await svc.rpc("enqueue_email", {
