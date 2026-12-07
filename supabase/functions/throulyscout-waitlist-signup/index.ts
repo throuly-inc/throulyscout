@@ -155,6 +155,13 @@ const COPY: Record<string, Copy> = {
 const NAME_RE = /^\p{L}[\p{L}\p{M}]*\.?(?:[ '\u2019-]\p{L}[\p{L}\p{M}]*\.?)*$/u;
 const SAFE_NAME = { test: (n: string) => n.length <= 40 && NAME_RE.test(n) };
 
+// Share code: 8 characters, no look-alikes (0/O, 1/I/L).
+const REF_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+function newRefCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => REF_ALPHABET[b % REF_ALPHABET.length]).join("");
+}
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Queues the welcome email; the email-queue function sends it via Resend.
@@ -212,8 +219,11 @@ serve(async (req) => {
     const turnstileToken = body.turnstile_token ? String(body.turnstile_token) : null;
 
     // Always return the same generic response, regardless of failure mode below.
+    // A code is always returned (a fresh one when nothing was stored), so the reply never
+    // reveals whether an email was already on the list.
+    let refCode = newRefCode();
     const generic = () =>
-      new Response(JSON.stringify({ ok: true, message: "Thanks — you're on the list." }), {
+      new Response(JSON.stringify({ ok: true, message: "Thanks — you're on the list.", ref: refCode }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -235,8 +245,15 @@ serve(async (req) => {
       // ON CONFLICT silently collapses duplicates via unique normalized_email index
       const { data: inserted } = await svc
         .from("waitlist")
-        .upsert({ email: rawEmail, source, role, first_name: firstName, last_name: lastName } as never, { onConflict: "normalized_email", ignoreDuplicates: true })
+        .upsert({ email: rawEmail, source, role, first_name: firstName, last_name: lastName, ref_code: refCode } as never, { onConflict: "normalized_email", ignoreDuplicates: true })
         .select("id");
+      if (!Array.isArray(inserted) || inserted.length === 0) {
+        // Already on the list: hand back their existing code.
+        const { data: existing } = await svc.from("waitlist").select("ref_code").eq("normalized_email", rawEmail.toLowerCase()).maybeSingle();
+        const code = (existing as { ref_code: string | null } | null)?.ref_code;
+        if (code) refCode = code;
+        else await svc.from("waitlist").update({ ref_code: refCode } as never).eq("normalized_email", rawEmail.toLowerCase());
+      }
       // Only first-time signups get the confirmation email.
       if (Array.isArray(inserted) && inserted.length > 0) await sendConfirmation(svc, rawEmail, (inserted[0] as { id: string }).id, role, firstName);
     } else {

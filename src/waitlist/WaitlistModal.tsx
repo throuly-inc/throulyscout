@@ -4,6 +4,7 @@ import { joinWaitlist } from './joinWaitlist'
 
 /* Figma "Waitlist popup / Join" (1384:40575) and "/ You're on the list" (1384:40601). */
 export const SHARE_URL = 'https://throuly.com/?ref=share'
+const shareUrl = (code: string | null) => (code ? `https://throuly.com/?ref=${code}` : SHARE_URL)
 const ROLES = [
   { id: 'buyer', label: 'Buying' },
   { id: 'seller', label: 'Selling' },
@@ -21,6 +22,7 @@ export function WaitlistModal() {
   const [state, setState] = useState<'form' | 'sending' | 'done'>('form')
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [refCode, setRefCode] = useState<string | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
 
@@ -51,7 +53,7 @@ export function WaitlistModal() {
     setError('')
     setState('sending')
     try {
-      await joinWaitlist({ email: email.trim(), role, source, firstName: firstName.trim(), lastName: lastName.trim() })
+      setRefCode(await joinWaitlist({ email: email.trim(), role, source, firstName: firstName.trim(), lastName: lastName.trim() }))
       setState('done')
     } catch {
       setState('form')
@@ -60,7 +62,7 @@ export function WaitlistModal() {
   }
 
   async function copy() {
-    try { await navigator.clipboard.writeText(SHARE_URL); setCopied(true) } catch { setCopied(false) }
+    try { await navigator.clipboard.writeText(shareUrl(refCode)); setCopied(true) } catch { setCopied(false) }
   }
 
   if (!open) return null
@@ -81,7 +83,7 @@ export function WaitlistModal() {
             <div className="wl-share">
               <p>Know someone buying or selling? Share the waitlist.</p>
               <div className="wl-share-row">
-                <input readOnly value={SHARE_URL} aria-label="Waitlist link" onFocus={(e) => e.currentTarget.select()} />
+                <input readOnly value={shareUrl(refCode)} aria-label="Waitlist link" onFocus={(e) => e.currentTarget.select()} />
                 <button type="button" className="wl-copy" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
               </div>
             </div>

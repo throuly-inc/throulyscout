@@ -7,6 +7,8 @@ export async function joinWaitlist({ email, role, source, firstName, lastName }:
   let ref: string | null = null
   try { ref = new URLSearchParams(window.location.search).get('ref') } catch { /* no URL */ }
   const tag = ref ? `${source}:ref-${ref}`.slice(0, 64) : source.slice(0, 64)
-  const { error } = await supabase.functions.invoke('throulyscout-waitlist-signup', { body: { email, role, source: tag, list: 'waitlist', first_name: firstName, last_name: lastName } })
+  const { data, error } = await supabase.functions.invoke('throulyscout-waitlist-signup', { body: { email, role, source: tag, list: 'waitlist', first_name: firstName, last_name: lastName } })
   if (error) throw error
+  const code = (data as { ref?: unknown } | null)?.ref
+  return typeof code === 'string' && /^[A-Z0-9]{4,16}$/.test(code) ? code : null
 }
