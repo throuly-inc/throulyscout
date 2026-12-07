@@ -58,7 +58,6 @@ const REPLY_TO = "throuly <info@throuly.com>";
 
 // The welcome email, written for what the person picked in the popup.
 // No role (the newsletter form) gets the general version.
-// The popup only asks for an email, so the greeting is "Hi there".
 type Copy = { subject: string; before: string[]; points: string[]; after: string[] };
 const COPY: Record<string, Copy> = {
   buyer: {
@@ -154,9 +153,9 @@ const COPY: Record<string, Copy> = {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Queues the welcome email; the email-queue function sends it via Resend.
-async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string, role: string | null) {
+async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string, role: string | null, firstName: string | null) {
   const c = COPY[role ?? ""] ?? COPY.default;
-  const greeting = "Hi there,";
+  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
   const lead = "With throuly, you’ll be able to:";
   const footer = "You’re getting this because you joined the throuly waitlist. Reply to this email with any questions, or to leave the list.";
   const text = [
@@ -197,6 +196,12 @@ serve(async (req) => {
     const source = body.source ? String(body.source).slice(0, 64) : null;
     const desiredTier = body.desired_tier ? String(body.desired_tier) : null;
     const role = ALLOWED_ROLES.has(String(body.role)) ? String(body.role) : null;
+    const cleanName = (v: unknown) => {
+      const n = String(v ?? "").replace(/[\r\n\t<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+      return n || null;
+    };
+    const firstName = cleanName(body.first_name);
+    const lastName = cleanName(body.last_name);
     const turnstileToken = body.turnstile_token ? String(body.turnstile_token) : null;
 
     // Always return the same generic response, regardless of failure mode below.
@@ -223,10 +228,10 @@ serve(async (req) => {
       // ON CONFLICT silently collapses duplicates via unique normalized_email index
       const { data: inserted } = await svc
         .from("waitlist")
-        .upsert({ email: rawEmail, source, role } as never, { onConflict: "normalized_email", ignoreDuplicates: true })
+        .upsert({ email: rawEmail, source, role, first_name: firstName, last_name: lastName } as never, { onConflict: "normalized_email", ignoreDuplicates: true })
         .select("id");
       // Only first-time signups get the confirmation email.
-      if (Array.isArray(inserted) && inserted.length > 0) await sendConfirmation(svc, rawEmail, (inserted[0] as { id: string }).id, role);
+      if (Array.isArray(inserted) && inserted.length > 0) await sendConfirmation(svc, rawEmail, (inserted[0] as { id: string }).id, role, firstName);
     } else {
       await svc
         .from("pricing_waitlist")

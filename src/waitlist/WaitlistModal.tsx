@@ -15,6 +15,8 @@ export function WaitlistModal() {
   const [open, setOpen] = useState(false)
   const [source, setSource] = useState('landing')
   const [role, setRole] = useState<(typeof ROLES)[number]['id']>('buyer')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'form' | 'sending' | 'done'>('form')
   const [error, setError] = useState('')
@@ -35,7 +37,7 @@ export function WaitlistModal() {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
-    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(state === 'done' ? 'button.wl-primary' : 'input')?.focus())
+    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(state === 'done' ? 'button.wl-primary' : '.wl-field input')?.focus())
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
   }, [open, state])
 
@@ -49,7 +51,7 @@ export function WaitlistModal() {
     setError('')
     setState('sending')
     try {
-      await joinWaitlist({ email: email.trim(), role, source })
+      await joinWaitlist({ email: email.trim(), role, source, firstName: firstName.trim(), lastName: lastName.trim() })
       setState('done')
     } catch {
       setState('form')
@@ -87,8 +89,8 @@ export function WaitlistModal() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate={false}>
-            <h2 id="wl-title">A better way to real estate starts here.</h2>
-            <p className="wl-sub">Be among the first to experience throuly. Join our waitlist for early access as we launch in New York City.</p>
+            <h2 id="wl-title">We’re changing the way the world moves through real estate.</h2>
+            <p className="wl-sub">From buying and selling to finding agents, inspections, and trusted home professionals, we’re bringing the entire real estate journey together in one place. This is bigger than a transaction. It’s a new way to experience real estate.</p>
             <fieldset className="wl-roles">
               <legend>I’m</legend>
               <div>
@@ -97,13 +99,23 @@ export function WaitlistModal() {
                 ))}
               </div>
             </fieldset>
+            <div className="wl-names">
+              <label className="wl-field">
+                <span>First name</span>
+                <input type="text" required autoComplete="given-name" maxLength={80} placeholder="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+              </label>
+              <label className="wl-field">
+                <span>Last name</span>
+                <input type="text" required autoComplete="family-name" maxLength={80} placeholder="Last name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+              </label>
+            </div>
             <label className="wl-field">
               <span>Email</span>
               <input type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
             </label>
             {error && <p className="wl-error" role="alert">{error}</p>}
             <button type="submit" className="wl-primary" disabled={state === 'sending'}>{state === 'sending' ? 'Joining…' : 'Join the waitlist'}</button>
-            <p className="wl-note">Enter your email address to get early access.</p>
+            <p className="wl-note">Enter your email address</p>
           </form>
         )}
       </div>
@@ -123,6 +135,8 @@ const css = `
 .wl-roles div { display: flex; flex-wrap: wrap; gap: 8px; }
 .wl-roles button { height: 36px; padding: 0 16px; border: 1px solid #e3e5ee; border-radius: 999px; background: #fff; color: #000929; font: 500 14px/1 inherit; font-family: inherit; cursor: pointer; }
 .wl-roles button.is-on { background: #000929; border-color: #000929; color: #fff; }
+.wl-names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 380px) { .wl-names { grid-template-columns: 1fr; gap: 0; } }
 .wl-field { display: grid; gap: 8px; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
 .wl-field input, .wl-share input { height: 48px; padding: 0 14px; border: 1px solid #e3e5ee; border-radius: 10px; font: 400 15px inherit; font-family: inherit; color: #000929; background: #fff; width: 100%; box-sizing: border-box; }
 .wl-field input:focus, .wl-share input:focus { outline: 2px solid #2a2470; outline-offset: 1px; }
