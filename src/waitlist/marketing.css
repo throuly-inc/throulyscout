@@ -1234,3 +1234,6 @@
   .mkt-root .mkt-footer-legal p, .mkt-root .mkt-footer-legal a, .mkt-root .mkt-footer-legal span { font-size: 14px; line-height: 20px; }
   .mkt-root .mkt-footer-legal-links { column-gap: 20px; }
 }
+
+/* iPhone: the header reaches up behind the status bar (viewport-fit=cover), so page content never shows above it while scrolling */
+.mkt-root .mkt-header { padding-top: env(safe-area-inset-top, 0px); }

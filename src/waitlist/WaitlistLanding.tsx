@@ -1365,7 +1365,7 @@ export default function Landing() {
             <p className="lp-lead">Buyers, sellers and agents in New York on what changed for them.</p>
             <div className="lp-stories-grid">
               <figure className="lp-story-main">
-                <img src="/marketing/testimonial-featured.webp" alt="" loading="lazy" />
+                <picture><source media="(max-width: 1199px)" srcSet="/marketing/testimonial-featured-wide.webp" /><img src="/marketing/testimonial-featured.webp" alt="" loading="lazy" /></picture>
                 <div>
                   <span className="lp-story-mark" aria-hidden="true">“</span>
                   <blockquote>{QUOTES[0].quote}</blockquote>
@@ -2302,6 +2302,7 @@ const css = `
 .lp-stories-more { display: grid; gap: 16px; margin-top: 16px; }
 .lp-story-main, .lp-story-side { margin: 0; overflow: hidden; border-radius: 20px; }
 .lp-story-main { display: grid; background: #000929; color: #fff; }
+.lp-story-main picture { display: contents; }
 .lp-story-main img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
 .lp-story-main > div { display: flex; flex-direction: column; padding: 32px; }
 .lp-story-mark { color: #c5c8d5; font-size: 32px; line-height: 1; font-weight: 600; }
@@ -2791,8 +2792,13 @@ const css = `
   .lp-cash-facts span { font-size: 12px; line-height: 16px; }
   .lp .lp-pro-side { flex-direction: row; }
   .lp .lp-pro-side img { width: 40%; aspect-ratio: auto; min-height: 0; object-fit: cover; flex: none; }
-  .lp .lp-story-main img { height: 240px; min-height: 0; }
+  .lp .lp-story-main img { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
+  .lp .lp-helpful button { flex: none; width: 36px; height: 36px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; }
+  .lp .lp-map-card .lp-or-card { height: 72px; box-sizing: border-box; }
+  .lp .lp-map-name { bottom: 100px; }
   .lp-carousel-head { flex-wrap: wrap; gap: 16px; }
+  /* the state card sits under the map on phones so it never covers Alaska or Hawaii */
+  .lp .lp-map-card .lp-or-card { position: static; margin: 12px 0 0; min-width: 0; width: auto; }
 }
 
 `
