@@ -54,82 +54,127 @@ async function verifyTurnstile(token: string | null, ip: string | null): Promise
   }
 }
 
-const SHARE_URL = "https://throuly.com/?ref=share";
 const REPLY_TO = "throuly <info@throuly.com>";
 
-// The confirmation email, written for what the person picked in the popup.
+// The welcome email, written for what the person picked in the popup.
 // No role (the newsletter form) gets the general version.
-const COPY: Record<string, { subject: string; intro: string; points: string[]; next: string }> = {
+// The popup only asks for an email, so the greeting is "Hi there".
+type Copy = { subject: string; before: string[]; points: string[]; after: string[] };
+const COPY: Record<string, Copy> = {
   buyer: {
-    subject: "You're on the list. Your home search starts here.",
-    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be one of the first in.",
-    points: [
-      "Search homes with your real numbers: monthly cost, cash to close and loan type on every listing.",
-      "Stay private. Sellers see an alias like Buyer 7Q4K, not your name, phone or email.",
-      "Tour, offer and close in one place, with an agent only when you want one.",
+    subject: "Welcome to throuly",
+    before: [
+      "Welcome to throuly! We’re excited to have you here.",
+      "Buying a home should be exciting, not overwhelming. You should be able to explore your options, understand what you can afford and make confident decisions without sacrificing your privacy.",
+      "That’s why we’re building throuly.",
     ],
-    next: "We'll email you the day we open so you can set up your search before everyone else.",
+    points: [
+      "Search for homes based on what you can actually afford.",
+      "Understand your monthly payments and upfront costs before making an offer.",
+      "Explore homes without having your personal information shared or sold.",
+      "Manage your homebuying journey in one place and connect with an agent when you choose.",
+    ],
+    after: [
+      "We’re launching soon in New York City, and as a member of our waitlist, you’ll be among the first to experience throuly.",
+      "Until then, your information stays yours.",
+      "We can’t wait to welcome you in.",
+    ],
   },
   seller: {
-    subject: "You're on the list. Let's get your home sold.",
-    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be one of the first sellers in.",
-    points: [
-      "List your home and reach serious buyers who already know what they can afford.",
-      "Compare every offer side by side, with your net proceeds for each.",
-      "One flat fee, not a percentage of your sale price.",
+    subject: "Welcome to throuly",
+    before: [
+      "Welcome to throuly! We’re excited to have you on board.",
+      "Selling your home is a big decision, but the process shouldn’t be complicated, expensive or filled with uncertainty.",
+      "We’re building throuly to give you greater control over how you sell your home.",
     ],
-    next: "We'll email you the day we open so you can get your listing ready early.",
+    points: [
+      "List your home and connect with serious, financially prepared buyers.",
+      "Compare offers and understand how much you could walk away with.",
+      "Manage your entire selling journey in one place.",
+      "Access transparent pricing and connect with real estate professionals when you need them.",
+    ],
+    after: [
+      "We’re launching soon in New York City, and you’ll be among the first to experience a new way to sell your home.",
+      "Your home. Your decisions. Your terms.",
+      "We’re excited to be part of your journey.",
+    ],
   },
   agent: {
-    subject: "You're on the list. Compass is coming for agents.",
-    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be among the first agents on Compass.",
-    points: [
-      "Run every deal in one place: clients, showings, offers and closing on one timeline.",
-      "Your clients follow along themselves, so fewer \"any update?\" texts.",
-      "Get matched with buyers and sellers in the areas you know.",
+    subject: "Welcome to throuly",
+    before: [
+      "Welcome to throuly! We’re excited to have you join us.",
+      "As a real estate professional, your time should be spent building relationships, guiding clients and closing deals, not juggling multiple platforms or chasing paperwork.",
+      "We’re building throuly to simplify the way you work.",
     ],
-    next: "Before launch we'll reach out to set up your account and check your license.",
+    points: [
+      "Manage clients, listings, showings, offers and transactions in one place.",
+      "Give your clients greater visibility into their real estate journey.",
+      "Connect with buyers and sellers who are ready to take the next step.",
+      "Reduce administrative work and focus on what you do best.",
+    ],
+    after: [
+      "We’re launching soon in New York City, and you’ll be among the first real estate agents to experience throuly.",
+      "As we get closer to launch, we’ll reach out with more information about onboarding and verification.",
+      "Together, we can build a better real estate experience.",
+    ],
   },
   pro: {
-    subject: "You're on the list. Get booked inside real deals.",
-    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City, and you'll be among the first throuly Professionals.",
-    points: [
-      "Get booked for inspections and repairs on homes that are under contract.",
-      "Send quotes and share reports right inside the deal.",
-      "Get paid through throuly when the work is done.",
+    subject: "Welcome to throuly",
+    before: [
+      "Welcome to throuly! We’re excited to have you here.",
+      "Real estate transactions rely on skilled professionals like you. Finding new clients, coordinating services and managing payments should be simpler.",
+      "We’re building throuly to bring these opportunities directly to you.",
     ],
-    next: "Before launch we'll be in touch to check your license and insurance.",
+    points: [
+      "Connect with clients who need your professional services during real estate transactions.",
+      "Receive bookings for inspections, repairs and other home services.",
+      "Manage quotes, reports and client communication in one place.",
+      "Receive payments through a streamlined process.",
+    ],
+    after: [
+      "We’re launching soon in New York City, and you’ll be among the first professionals invited to join our platform.",
+      "As we approach launch, we’ll reach out with more information about onboarding and professional verification.",
+      "We look forward to growing with you.",
+    ],
   },
   default: {
-    subject: "You're on the throuly waitlist",
-    intro: "Thanks for joining the throuly waitlist. We launch soon in New York City.",
-    points: [
-      "Search, sell or represent from one place, without handing out your information.",
-      "One platform for every step, from the first search to the keys.",
+    subject: "Welcome to throuly",
+    before: [
+      "Welcome to throuly! We’re excited to have you here.",
+      "We’re building throuly so you can search, sell or represent from one place, without handing out your information.",
     ],
-    next: "We'll email you the day we open.",
+    points: [],
+    after: [
+      "We’re launching soon in New York City, and you’ll be among the first to experience throuly.",
+      "We can’t wait to welcome you in.",
+    ],
   },
 };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Queues the confirmation email; the email-queue function sends it via Resend.
+// Queues the welcome email; the email-queue function sends it via Resend.
 async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string, role: string | null) {
   const c = COPY[role ?? ""] ?? COPY.default;
-  const share = "Know someone buying or selling in New York City? Share the waitlist:";
-  const footer = "You're getting this because you joined the throuly waitlist. Reply to this email with any questions, or to leave the list.";
+  const greeting = "Hi there,";
+  const lead = "With throuly, you’ll be able to:";
+  const footer = "You’re getting this because you joined the throuly waitlist. Reply to this email with any questions, or to leave the list.";
   const text = [
-    "You're on the list.", "", c.intro, "", ...c.points.map((p) => `- ${p}`), "", c.next, "",
-    `${share} ${SHARE_URL}`, "", "Thanks,", "The throuly team", "", footer,
+    greeting, "",
+    ...c.before.flatMap((l) => [l, ""]),
+    ...(c.points.length ? [lead, ...c.points.map((p) => `- ${p}`), ""] : []),
+    ...c.after.flatMap((l) => [l, ""]),
+    "The throuly Team", "Real estate, on your terms.", "", "throuly.com", "", footer,
   ].join("\n");
-  const li = c.points.map((p) => `<li style="margin:0 0 8px">${esc(p)}</li>`).join("");
+  const para = (l: string) => `<p style="font-size:15px;line-height:1.6;margin:0 0 16px">${esc(l)}</p>`;
+  const list = c.points.length
+    ? `${para(lead)}<ul style="font-size:15px;line-height:1.6;margin:0 0 16px;padding-left:20px">${c.points.map((p) => `<li style="margin:0 0 6px">${esc(p)}</li>`).join("")}</ul>`
+    : "";
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#000929;max-width:520px;margin:0 auto;padding:24px">
-<p style="font-size:24px;font-weight:600;margin:0 0 12px">You're on the list.</p>
-<p style="font-size:15px;line-height:1.55;margin:0 0 16px">${esc(c.intro)}</p>
-<ul style="font-size:15px;line-height:1.5;margin:0 0 16px;padding-left:20px">${li}</ul>
-<p style="font-size:15px;line-height:1.55;margin:0 0 20px">${esc(c.next)}</p>
-<div style="background:#f5f6fa;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px;line-height:1.5">${esc(share)}<br><a href="${SHARE_URL}" style="color:#2a2470;font-weight:600">throuly.com</a></div>
-<p style="font-size:15px;line-height:1.55;margin:0 0 24px">Thanks,<br>The throuly team</p>
+${para(greeting)}${c.before.map(para).join("")}${list}${c.after.map(para).join("")}
+<p style="font-size:15px;line-height:1.6;margin:8px 0 4px;font-weight:600">The throuly Team</p>
+<p style="font-size:15px;line-height:1.6;margin:0 0 16px;color:#5f647c">Real estate, on your terms.</p>
+<p style="font-size:15px;line-height:1.6;margin:0 0 24px"><a href="https://throuly.com" style="color:#2a2470;font-weight:600">throuly.com</a></p>
 <p style="font-size:12px;line-height:1.5;color:#5f647c;margin:0">${esc(footer)}</p></div>`;
   const { error } = await svc.rpc("enqueue_email", {
     queue_name: "transactional_emails",

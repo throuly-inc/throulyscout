@@ -87,8 +87,8 @@ export function WaitlistModal() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate={false}>
-            <h2 id="wl-title">Join the waitlist</h2>
-            <p className="wl-sub">throuly opens in New York City first. We’ll email you when it’s your turn.</p>
+            <h2 id="wl-title">A better way to real estate starts here.</h2>
+            <p className="wl-sub">Be among the first to experience throuly. Join our waitlist for early access as we launch in New York City.</p>
             <fieldset className="wl-roles">
               <legend>I’m</legend>
               <div>
@@ -103,7 +103,7 @@ export function WaitlistModal() {
             </label>
             {error && <p className="wl-error" role="alert">{error}</p>}
             <button type="submit" className="wl-primary" disabled={state === 'sending'}>{state === 'sending' ? 'Joining…' : 'Join the waitlist'}</button>
-            <p className="wl-note">No spam. One email when we open. Leave the list any time.</p>
+            <p className="wl-note">Enter your email address to get early access.</p>
           </form>
         )}
       </div>
@@ -114,7 +114,7 @@ export function WaitlistModal() {
 const css = `
 .wl-bg { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0, 9, 41, 0.86); font-family: var(--mkt-sans, 'DM Sans', system-ui, sans-serif); }
 .wl-card { position: relative; width: min(480px, 100%); max-height: calc(100svh - 32px); overflow-y: auto; background: #fff; color: #000929; border-radius: 16px; padding: 32px; box-shadow: 0 24px 64px rgba(0, 9, 41, 0.3); animation: wl-in 200ms ease-out both; }
-.wl-card h2 { font-family: inherit; margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.wl-card h2 { font-family: inherit; margin: 0 40px 8px 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
 .wl-sub { margin: 0 0 20px; color: #5f647c; font-size: 14px; line-height: 20px; }
 .wl-x { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f3f4f8; color: #000929; cursor: pointer; }
 .wl-card form { margin-top: 24px; }
@@ -132,7 +132,7 @@ const css = `
 .wl-error { margin: 0 0 12px; color: #b42318; font-size: 13px; }
 .wl-done { display: grid; justify-items: center; text-align: center; padding-top: 8px; }
 .wl-check { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #16803c; margin-bottom: 16px; }
-.wl-done h2 { font-size: 28px; line-height: 36px; }
+.wl-done h2 { margin: 0 0 8px; font-size: 28px; line-height: 36px; }
 .wl-share { width: 100%; box-sizing: border-box; text-align: left; background: #f5f6fa; border-radius: 12px; padding: 14px 14px 16px; margin-bottom: 20px; }
 .wl-share p { margin: 0 0 10px; font-size: 13px; font-weight: 500; }
 .wl-share-row { display: flex; gap: 8px; }
