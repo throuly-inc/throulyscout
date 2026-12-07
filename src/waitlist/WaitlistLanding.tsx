@@ -2784,7 +2784,7 @@ const css = `
   .lp .lp-hero .lp-actions { flex-direction: row !important; flex-wrap: nowrap; gap: 8px; }
   .mkt-root .lp .lp-hero .lp-actions > * { width: auto !important; min-width: 0; flex: 1 1 0; padding-left: 10px; padding-right: 10px; font-size: 15px; white-space: nowrap; }
   .lp .lp-how-tabs { display: flex; width: 100%; box-sizing: border-box; }
-  .lp .lp-how-tabs > * { flex: 1 1 auto; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; white-space: nowrap; }
+  .mkt-root .lp .lp-how-tabs > button { flex: 1 1 auto !important; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 14px; white-space: nowrap; justify-content: center; text-align: center; }
   .mkt-root .lp .lp-qualify a.lp-from-desk-flex { margin-top: 24px; }
   .lp-cash-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .lp-cash-facts > div { padding: 12px; }
@@ -2799,6 +2799,10 @@ const css = `
   .lp-carousel-head { flex-wrap: wrap; gap: 16px; }
   /* the state card sits under the map on phones so it never covers Alaska or Hawaii */
   .lp .lp-map-card .lp-or-card { position: static; margin: 12px 0 0; min-width: 0; width: auto; }
+}
+
+@media (min-width: 760px) and (max-width: 1199px) {
+  .mkt-root .lp .lp-how-tabs { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
 }
 
 `
