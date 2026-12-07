@@ -2785,7 +2785,7 @@ const css = `
   .mkt-root .lp .lp-hero .lp-actions > * { width: auto !important; min-width: 0; flex: 1 1 0; padding-left: 10px; padding-right: 10px; font-size: 15px; white-space: nowrap; }
   .lp .lp-how-tabs { display: flex; width: 100%; box-sizing: border-box; }
   .mkt-root .lp .lp-how-tabs > button { flex: 1 1 auto !important; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 14px; white-space: nowrap; justify-content: center; text-align: center; }
-  .mkt-root .lp .lp-qualify a.lp-from-desk-flex { margin-top: 24px; }
+  .mkt-root .lp .lp-qualify + a.lp-from-desk-flex { margin-top: 32px; }
   .lp-cash-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .lp-cash-facts > div { padding: 12px; }
   .lp-cash-facts strong { font-size: 20px; line-height: 28px; }
