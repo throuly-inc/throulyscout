@@ -1237,3 +1237,6 @@
 
 /* iPhone: the header reaches up behind the status bar (viewport-fit=cover), so page content never shows above it while scrolling */
 .mkt-root .mkt-header { padding-top: env(safe-area-inset-top, 0px); }
+/* New iPhone Safari colours the strip under the clock from a fixed element touching the top edge,
+   so a white one sits there (covering the status bar area when the page runs edge to edge) */
+.mkt-root::before { content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 41; height: max(env(safe-area-inset-top, 0px), 2px); background: #fff; pointer-events: none; }
