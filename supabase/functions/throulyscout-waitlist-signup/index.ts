@@ -150,12 +150,19 @@ const COPY: Record<string, Copy> = {
   },
 };
 
+// Words of letters (any language) joined by spaces, hyphens or apostrophes; a period only ends a
+// word ("J.", "Jr."), so no domains or emails. At most 40 characters.
+const NAME_RE = /^\p{L}[\p{L}\p{M}]*\.?(?:[ '\u2019-]\p{L}[\p{L}\p{M}]*\.?)*$/u;
+const SAFE_NAME = { test: (n: string) => n.length <= 40 && NAME_RE.test(n) };
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Queues the welcome email; the email-queue function sends it via Resend.
 async function sendConfirmation(svc: ReturnType<typeof createServiceClient>, to: string, id: string, role: string | null, firstName: string | null) {
   const c = COPY[role ?? ""] ?? COPY.default;
-  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
+  // Only a name that looks like a name goes into the greeting, so the form can't be used to send
+  // someone else an email that opens with a link or a message (e.g. "Hi visit scam.com,").
+  const greeting = firstName && SAFE_NAME.test(firstName) ? `Hi ${firstName},` : "Hi there,";
   const lead = "With throuly, you’ll be able to:";
   const footer = "You’re getting this because you joined the throuly waitlist. Reply to this email with any questions, or to leave the list.";
   const text = [
@@ -197,7 +204,7 @@ serve(async (req) => {
     const desiredTier = body.desired_tier ? String(body.desired_tier) : null;
     const role = ALLOWED_ROLES.has(String(body.role)) ? String(body.role) : null;
     const cleanName = (v: unknown) => {
-      const n = String(v ?? "").replace(/[\r\n\t<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+      const n = String(v ?? "").normalize("NFC").replace(/[\p{C}<>]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80);
       return n || null;
     };
     const firstName = cleanName(body.first_name);
