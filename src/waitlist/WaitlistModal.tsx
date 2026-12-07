@@ -81,7 +81,7 @@ export function WaitlistModal() {
             <div className="wl-share">
               <p>Know someone buying or selling? Share the waitlist.</p>
               <div className="wl-share-row">
-                <input readOnly value="throuly.com" aria-label="Waitlist link" onFocus={(e) => e.currentTarget.select()} />
+                <input readOnly value={SHARE_URL} aria-label="Waitlist link" onFocus={(e) => e.currentTarget.select()} />
                 <button type="button" className="wl-copy" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
               </div>
             </div>
