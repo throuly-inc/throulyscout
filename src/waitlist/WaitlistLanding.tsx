@@ -2303,6 +2303,8 @@ const css = `
 .lp-story-main, .lp-story-side { margin: 0; overflow: hidden; border-radius: 20px; }
 .lp-story-main { display: grid; background: #000929; color: #fff; }
 .lp-story-main picture { display: contents; }
+.lp-story-main source { display: none; }
+@media (min-width: 760px) { .lp-story-main > picture img { grid-column: 1; grid-row: 1; } .lp-story-main > div { grid-column: 2; grid-row: 1; } }
 .lp-story-main img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
 .lp-story-main > div { display: flex; flex-direction: column; padding: 32px; }
 .lp-story-mark { color: #c5c8d5; font-size: 32px; line-height: 1; font-weight: 600; }
