@@ -128,10 +128,6 @@ const FAQS = [
     q: 'Is throuly available in my state?',
     a: 'Throuly opens in New York City first. Join the waitlist and we’ll email you when it opens near you.',
   },
-  {
-    q: 'How much does throuly cost?',
-    a: 'Browsing is free, and no account is needed. Scout and List are free, or Pro at $19 a month. Compass is free, or Team at $49 a month.',
-  },
 ]
 
 const QUOTES = [
@@ -1258,7 +1254,7 @@ export default function Landing() {
                 </button>
               </div>
             </div>
-            <Track row={articleRow} stack={per === 1} phoneCount={4}>
+            <Track row={articleRow} phoneCount={4}>
               {ARTICLES.map((article, i) => (
                 <SiteLink
                   key={`${article.title}-${i}`}
@@ -2237,7 +2233,6 @@ const css = `
   .lp-quote blockquote { margin: 20px 0; font-weight: 500; }
   .lp-quote figcaption .lp-ava { width: 48px; height: 48px; }
   /* Phone shows the first, second, fourth and fifth questions */
-  .lp-accordion > div:nth-child(3) { display: none; }
   .lp-grid { gap: 16px; margin-top: 32px; }
   .lp .lp-lead, .lp .lp-why .lp-lead { margin-top: 12px; }
   .mkt-root .lp a.lp-why-cta { margin-top: 0; }
@@ -2756,4 +2751,48 @@ const css = `
 @media (min-width: 1200px) {
   .lp .lp-eco-grid { grid-template-columns: 440px 760px; gap: 40px; justify-content: start; }
 }
+
+/* Phones and tablets have no Figma frame, so every section mirrors its PC version:
+   same colours, wording, buttons and card shapes, only stacked to fit. */
+@media (max-width: 1199px) {
+  .lp .lp-hero { background: #fff; }
+  .lp .lp-subhead { color: #000929; }
+  .lp-ticker { background: #fff; }
+  .lp-ticker-track span, .lp-ticker-track svg { color: #000929; }
+  .lp .lp-selected { padding: 0; background: none; }
+  .lp .lp-selected i { display: none; }
+  .lp-sticky { display: none !important; }
+  .lp .lp-story-main { background: #f7f7fc; color: #000929; border: 1px solid #e5e6ea; border-radius: 24px; }
+  .lp .lp-story-mark { color: #5f647c; }
+  .lp .lp-story-main figcaption strong { color: #000929; }
+  .lp .lp-story-main figcaption em { color: #5f647c; }
+  .lp .lp-story-main .lp-ava { background: #edeef2; color: #000929; }
+  .lp .lp-story-stat { background: #fff; border: 1px solid #e5e6ea; border-radius: 16px; }
+  .lp .lp-story-stat b { color: #000929; }
+  .lp .lp-story-stat small { color: #5f647c; }
+  .lp .lp-story-side { background: #fff; border-radius: 24px; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); }
+  .mkt-root .lp a.lp-tools-all, .lp-see-mob { display: none !important; }
+  .lp-see-desk { display: inline-flex !important; }
+  .lp .lp-from-desk { display: inline; }
+  .lp .lp-until-desk { display: none; }
+  .mkt-root .lp a.lp-from-desk-flex { display: inline-flex; width: auto; }
+  .lp .lp-actions.lp-from-desk-flex { display: flex; }
+  .mkt-root .lp a.lp-until-desk-flex, .lp .lp-actions.lp-until-desk-flex { display: none; }
+}
+@media (max-width: 759px) {
+  .lp .lp-hero .lp-actions { flex-direction: row !important; flex-wrap: nowrap; gap: 8px; }
+  .mkt-root .lp .lp-hero .lp-actions > * { width: auto !important; min-width: 0; flex: 1 1 0; padding-left: 10px; padding-right: 10px; font-size: 15px; white-space: nowrap; }
+  .lp .lp-how-tabs { display: flex; width: 100%; box-sizing: border-box; }
+  .lp .lp-how-tabs > * { flex: 1 1 auto; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; white-space: nowrap; }
+  .mkt-root .lp .lp-qualify a.lp-from-desk-flex { margin-top: 24px; }
+  .lp-cash-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .lp-cash-facts > div { padding: 12px; }
+  .lp-cash-facts strong { font-size: 20px; line-height: 28px; }
+  .lp-cash-facts span { font-size: 12px; line-height: 16px; }
+  .lp .lp-pro-side { flex-direction: row; }
+  .lp .lp-pro-side img { width: 40%; aspect-ratio: auto; min-height: 0; object-fit: cover; flex: none; }
+  .lp .lp-story-main img { height: 240px; min-height: 0; }
+  .lp-carousel-head { flex-wrap: wrap; gap: 16px; }
+}
+
 `
