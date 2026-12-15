@@ -137,8 +137,15 @@
     @apply border-border;
   }
 
+  /* Pages without the marketing header keep clear of the iPhone status bar */
+  body:not(:has(.mkt-root)) {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
   html, body {
     overflow-x: hidden;
+    /* clip, unlike hidden, does not turn the page into its own scroll box, so sticky headers keep working */
+    overflow-x: clip;
     max-width: 100%;
   }
 

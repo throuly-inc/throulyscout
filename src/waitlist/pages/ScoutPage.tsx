@@ -4,6 +4,7 @@ import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { QuoteBand, ReadyBand } from './MarketingBands'
 import { Shot } from './shots'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 const HOUSE_1 = '/marketing/scout-house-1.jpg'
 const HOUSE_2 = '/marketing/scout-house-2.jpg'
@@ -34,16 +35,16 @@ function scrollToFeatures() {
   if (!el) return
   const header = document.querySelector('.mkt-header')
   const offset = header ? header.getBoundingClientRect().height : 0
-  const from = window.scrollY
+  const from = pageScrollY()
   const to = from + el.getBoundingClientRect().top - offset
   if (prefersReducedMotion()) {
-    window.scrollTo(0, to)
+    pageScrollTo(to)
     return
   }
   const start = performance.now()
   const step = (now: number) => {
     const p = Math.min(1, (now - start) / 600)
-    window.scrollTo(0, from + (to - from) * easeInOut(p))
+    pageScrollTo(from + (to - from) * easeInOut(p))
     if (p < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)
@@ -975,13 +976,18 @@ const css = `
   .sc-row2 > :last-child { grid-column: auto; }
   .sc-row2 > :last-child .sc-visual { padding: 24px 8px; }
   .sc-market { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: 40px; }
-  .sc-market li > div { flex-wrap: wrap; }
+  .sc-market li > div { flex-wrap: nowrap; }
+  /* Figma Features: alerts sit in a 322px grey panel, row-two pictures are 262 tall, stat cards use 20px padding */
+  .sc-alerts { box-sizing: border-box; height: 322px; padding: 20px; gap: 12px; background: #f7f7fc; border-radius: 16px; }
+  .sc-row2 .sc-visual { height: 262px; min-height: 0; flex: none; box-sizing: border-box; }
+  .sc-market li { padding: 20px; gap: 8px; }
+  .sc-row2 > .sc-feature { box-sizing: border-box; height: 380px; min-height: 0; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   .sc-nav { width: 272px; }
 }
 /* The filter row only fits the count and sort at the full frame width */
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .sc-filters-end { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {

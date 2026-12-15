@@ -203,6 +203,31 @@ const css = `
 .ab-join-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .ab-join-card img { display: block; width: 100%; height: 240px; object-fit: cover; }
 
+/* Exact Figma "About / Desktop 1440" from 1200px up (the page scales below 1440) */
+@media (min-width: 1200px) {
+  .mkt-root .ab-hero { min-height: 732px; padding: 0 0 76px; box-sizing: border-box; }
+  .mkt-root .ab-story { padding: 64px 0; }
+  .mkt-root .ab-started { gap: 34px; }
+  .mkt-root .ab-vm { margin: 64px 0; }
+  .mkt-root .ab-vm article { min-height: 160px; box-sizing: border-box; }
+  .mkt-root .ab-changed { padding: 64px 0; }
+  .mkt-root .ab-ways { margin-top: 32px; }
+  .mkt-root .ab-ways article { min-height: 330px; box-sizing: border-box; }
+  .mkt-root .ab-numbers { margin-top: 128px; gap: 20px; }
+  .mkt-root .ab-numbers dd { font-size: 18px; line-height: 28px; }
+  .mkt-root .ab-going { padding: 64px 0; }
+  .mkt-root .ab-road { margin-top: 32px; }
+  .mkt-root .ab-road article { min-height: 192px; box-sizing: border-box; }
+  .mkt-root .ab-values { padding: 64px 0; }
+  .mkt-root .ab-value-grid { margin-top: 32px; }
+  .mkt-root .ab-value-grid article:nth-child(-n+2) { min-height: 256px; box-sizing: border-box; }
+  .mkt-root .ab-value-grid article:nth-child(n+3) { min-height: 200px; box-sizing: border-box; }
+  .mkt-root .ab-join { padding: 64px 0; }
+  .mkt-root .ab-join-card { grid-template-columns: 718px 560px; min-height: 338px; }
+  .mkt-root .ab-join-text { padding: 44px; justify-content: center; }
+  .mkt-root .ab-join-card img { height: 336px; }
+}
+
 @media (min-width: 760px) {
   .ab .ab-h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
   .ab-hero { min-height: 760px; }

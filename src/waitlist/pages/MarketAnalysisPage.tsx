@@ -4,6 +4,7 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { MarketingLayout } from '../MarketingLayout'
 import { AnalyzerTabs } from '../MarketingTabs'
 import { marketForPlace, marketHeatIndex } from './placeMarkets'
+import { exportPdf, PRINT_CSS } from './printReport'
 
 const SECTIONS = [
   ['summary', 'Summary'],
@@ -90,7 +91,7 @@ export default function MarketAnalysisPage() {
   const isInvest = params.get('intent') === 'invest'
   const intent = isInvest ? 'Investor view' : 'Buyer view'
   const rentTo = place ? `/analyzer/rent-vs-buy?place=${encodeURIComponent(place)}` : '/analyzer/rent-vs-buy'
-  const [note, setNote] = useState<string | null>(null)
+  const [note] = useState<string | null>(null)
   const [range, setRange] = useState<'1Y' | '3Y' | '5Y'>('5Y')
   const [down, setDown] = useState(0.2)
   const [rate, setRate] = useState(6.5)
@@ -190,10 +191,10 @@ export default function MarketAnalysisPage() {
                 <p className="estimate">Figures are estimates for {snapshot.label}.</p>
               </div>
               <div className="head-actions">
-                <button type="button" className="mkt-btn mkt-btn-secondary btn-md" onClick={() => setNote('Saving an analysis is not live yet.')}>
+                <Link className="mkt-btn mkt-btn-secondary btn-md" to="/signup?role=buy">
                   <HeartIcon /> Save analysis
-                </button>
-                <button type="button" className="mkt-btn mkt-btn-secondary btn-md" onClick={() => setNote('Exporting a PDF is not live yet.')}>
+                </Link>
+                <button type="button" className="mkt-btn mkt-btn-secondary btn-md" onClick={() => exportPdf(`throuly market analysis – ${snapshot.label}`)}>
                   <DocIcon /> Export PDF
                 </button>
               </div>
@@ -212,9 +213,9 @@ export default function MarketAnalysisPage() {
                 ))}
               </nav>
               <span className="aside-rule" aria-hidden="true" />
-              <button type="button" className="mkt-btn mkt-btn-secondary btn-md side-save" onClick={() => setNote('Saving an analysis is not live yet.')}>
+              <Link className="mkt-btn mkt-btn-secondary btn-md side-save" to="/signup?role=buy">
                 <HeartIcon /> Save analysis
-              </button>
+              </Link>
             </aside>
             <div className="market-main">
               <article className="ma-card" id="summary">
@@ -813,6 +814,15 @@ const css = `
 .mkt-root .market #summary .summary-ctas .mkt-btn { background: #fff; border-color: #fff; color: #000929; -webkit-text-fill-color: #000929; }
 .mkt-root .market #summary .summary-ctas .mkt-btn:hover { background: #edeef2; }
 .market aside nav button.is-on { background: transparent; color: #000929; font-weight: 600; }
+@media print {
+  .market aside, .head-actions, .summary-ctas, .range-picks, .comp-lock, .market-band .note { display: none !important; }
+  .market-layout { display: block !important; }
+  .market-band { background: #fff !important; padding: 0 0 16px !important; }
+  .market-body { padding: 0 !important; }
+  .ma-card { margin-bottom: 16px; border: 1px solid #e5e6ea !important; }
+  #summary, .stat-grid > div, .plot, .temp, #costs table, .comp-card { break-inside: avoid; }
+}
+`+PRINT_CSS+`
 `
 
 function formatTick(value: number) {

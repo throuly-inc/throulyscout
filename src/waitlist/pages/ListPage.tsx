@@ -4,6 +4,7 @@ import { MarketingLayout } from '../MarketingLayout'
 import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { QuoteBand, ReadyBand } from './MarketingBands'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 /* List, for sellers: Figma "List / Desktop 1440" (Dec 2026). The product
    pictures (seller dashboard, offer cards, vault, scheduler) are exported
@@ -36,16 +37,16 @@ function scrollToHow() {
   const el = document.getElementById('how-list')
   if (!el) return
   const header = document.querySelector<HTMLElement>('.mkt-header')
-  const target = el.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0)
+  const target = el.getBoundingClientRect().top + pageScrollY() - (header?.offsetHeight ?? 0)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.scrollTo(0, target)
+    pageScrollTo(target)
     return
   }
-  const start = window.scrollY
+  const start = pageScrollY()
   const t0 = performance.now()
   const step = (now: number) => {
     const p = Math.min(1, (now - t0) / 600)
-    window.scrollTo(0, start + (target - start) * easeInOut(p))
+    pageScrollTo(start + (target - start) * easeInOut(p))
     if (p < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)
@@ -296,6 +297,20 @@ const css = `
 @media (min-width: 1200px) {
   .lst .lst-h1 { font-size: 64px; line-height: 72px; letter-spacing: -2.5px; }
   .lst .lst-h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
+}
+/* Exact Figma "List / Desktop 1440" from 1200px up */
+@media (min-width: 1200px) {
+  /* the dashboard stage is 662 tall; the accepted-offer card hangs over its bottom edge */
+  .lst-stage { position: relative; height: 662px; }
+  .lst-stage img { position: absolute; left: 0; top: 0; }
+  /* Tools: two 708px tiles edge to edge, 24px apart, no section padding (Figma "Tools" row) */
+  .lst-tools { padding: 0; }
+  .lst-tools .mkt-container.lst-tools-grid { width: 100%; max-width: none; padding: 0; grid-template-columns: 708px 708px; gap: 24px; align-items: start; }
+  .lst-tile { padding: 24px; gap: 8px; }
+  .lst-tile:first-child { height: 552px; }
+  .lst-tile:last-child { height: 520px; margin-top: 16px; }
+  .lst-tile:first-child img { width: 658px; height: 434px; }
+  .lst-tile:last-child img { width: 486px; height: 402px; }
 }
 @media (max-width: 759px) {
   .lst-ctas { flex-direction: column; align-self: stretch; }

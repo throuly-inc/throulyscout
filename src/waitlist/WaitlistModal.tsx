@@ -1,31 +1,34 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { onOpenWaitlist } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
+import { pageScroller } from './pageScroll'
 
 /* Figma "Waitlist popup / Join" (1384:40575) and "/ You're on the list" (1384:40601). */
 export const SHARE_URL = 'https://throuly.com/?ref=share'
+const shareUrl = (code: string | null) => (code ? `https://throuly.com/?ref=${code}` : SHARE_URL)
 const ROLES = [
   { id: 'buyer', label: 'Buying' },
   { id: 'seller', label: 'Selling' },
-  { id: 'agent', label: 'An agent' },
-  { id: 'pro', label: 'A home pro' },
 ] as const
 
 export function WaitlistModal() {
   const [open, setOpen] = useState(false)
   const [source, setSource] = useState('landing')
   const [role, setRole] = useState<(typeof ROLES)[number]['id']>('buyer')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'form' | 'sending' | 'done'>('form')
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [refCode, setRefCode] = useState<string | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
 
   useEffect(() => onOpenWaitlist((src) => {
     lastFocus.current = document.activeElement as HTMLElement | null
     setSource(src); setOpen(true)
-    const r = /role=sell|^list|^cash-back/.test(src) ? 'seller' : /role=represent|^compass/.test(src) ? 'agent' : /role=pro|^professionals/.test(src) ? 'pro' : /role=buy|^scout/.test(src) ? 'buyer' : null
+    const r = /role=sell|^list|^cash-back/.test(src) ? 'seller' : /role=buy|^scout/.test(src) ? 'buyer' : null
     if (r) setRole(r); setError(''); setCopied(false)
     setState((s) => (s === 'done' ? 'done' : 'form'))
   }), [])
@@ -35,8 +38,17 @@ export function WaitlistModal() {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
-    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(state === 'done' ? 'button.wl-primary' : 'input')?.focus())
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(state === 'done' ? 'button.wl-primary' : '.wl-field input')?.focus())
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+      // The page scrolls inside .mkt-root, so the window itself must stay at the top. iOS shifts the
+      // window to show a focused field above the keyboard; put it back once the popup (and keyboard) close.
+      const resetWindow = () => { if (pageScroller() === document.scrollingElement) return; if (window.scrollY !== 0 || document.documentElement.scrollTop !== 0) window.scrollTo(0, 0) }
+      resetWindow()
+      setTimeout(resetWindow, 350)
+      setTimeout(resetWindow, 800)
+    }
   }, [open, state])
 
   function close() {
@@ -49,7 +61,7 @@ export function WaitlistModal() {
     setError('')
     setState('sending')
     try {
-      await joinWaitlist({ email: email.trim(), role, source })
+      setRefCode(await joinWaitlist({ email: email.trim(), role, source, firstName: firstName.trim(), lastName: lastName.trim() }))
       setState('done')
     } catch {
       setState('form')
@@ -58,7 +70,7 @@ export function WaitlistModal() {
   }
 
   async function copy() {
-    try { await navigator.clipboard.writeText(SHARE_URL); setCopied(true) } catch { setCopied(false) }
+    try { await navigator.clipboard.writeText(shareUrl(refCode)); setCopied(true) } catch { setCopied(false) }
   }
 
   if (!open) return null
@@ -79,7 +91,7 @@ export function WaitlistModal() {
             <div className="wl-share">
               <p>Know someone buying or selling? Share the waitlist.</p>
               <div className="wl-share-row">
-                <input readOnly value="throuly.com" aria-label="Waitlist link" onFocus={(e) => e.currentTarget.select()} />
+                <input readOnly value={shareUrl(refCode)} aria-label="Waitlist link" onFocus={(e) => e.currentTarget.select()} />
                 <button type="button" className="wl-copy" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
               </div>
             </div>
@@ -87,8 +99,8 @@ export function WaitlistModal() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate={false}>
-            <h2 id="wl-title">Join the waitlist</h2>
-            <p className="wl-sub">throuly opens in New York City first. We’ll email you when it’s your turn.</p>
+            <h2 id="wl-title">We’re creating the Future for Real Estate Journeys</h2>
+            <p className="wl-sub">From buying and selling to finding agent we’re bringing the entire real estate journey to one place</p>
             <fieldset className="wl-roles">
               <legend>I’m</legend>
               <div>
@@ -97,13 +109,23 @@ export function WaitlistModal() {
                 ))}
               </div>
             </fieldset>
+            <div className="wl-names">
+              <label className="wl-field">
+                <span>First name</span>
+                <input type="text" required autoComplete="given-name" maxLength={80} placeholder="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+              </label>
+              <label className="wl-field">
+                <span>Last name</span>
+                <input type="text" required autoComplete="family-name" maxLength={80} placeholder="Last name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+              </label>
+            </div>
             <label className="wl-field">
               <span>Email</span>
               <input type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
             </label>
             {error && <p className="wl-error" role="alert">{error}</p>}
             <button type="submit" className="wl-primary" disabled={state === 'sending'}>{state === 'sending' ? 'Joining…' : 'Join the waitlist'}</button>
-            <p className="wl-note">No spam. One email when we open. Leave the list any time.</p>
+            <p className="wl-note">Enter your email address</p>
           </form>
         )}
       </div>
@@ -114,7 +136,7 @@ export function WaitlistModal() {
 const css = `
 .wl-bg { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0, 9, 41, 0.86); font-family: var(--mkt-sans, 'DM Sans', system-ui, sans-serif); }
 .wl-card { position: relative; width: min(480px, 100%); max-height: calc(100svh - 32px); overflow-y: auto; background: #fff; color: #000929; border-radius: 16px; padding: 32px; box-shadow: 0 24px 64px rgba(0, 9, 41, 0.3); animation: wl-in 200ms ease-out both; }
-.wl-card h2 { font-family: inherit; margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.wl-card h2 { font-family: inherit; margin: 0 40px 8px 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
 .wl-sub { margin: 0 0 20px; color: #5f647c; font-size: 14px; line-height: 20px; }
 .wl-x { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f3f4f8; color: #000929; cursor: pointer; }
 .wl-card form { margin-top: 24px; }
@@ -123,6 +145,8 @@ const css = `
 .wl-roles div { display: flex; flex-wrap: wrap; gap: 8px; }
 .wl-roles button { height: 36px; padding: 0 16px; border: 1px solid #e3e5ee; border-radius: 999px; background: #fff; color: #000929; font: 500 14px/1 inherit; font-family: inherit; cursor: pointer; }
 .wl-roles button.is-on { background: #000929; border-color: #000929; color: #fff; }
+.wl-names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 380px) { .wl-names { grid-template-columns: 1fr; gap: 0; } }
 .wl-field { display: grid; gap: 8px; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
 .wl-field input, .wl-share input { height: 48px; padding: 0 14px; border: 1px solid #e3e5ee; border-radius: 10px; font: 400 15px inherit; font-family: inherit; color: #000929; background: #fff; width: 100%; box-sizing: border-box; }
 .wl-field input:focus, .wl-share input:focus { outline: 2px solid #2a2470; outline-offset: 1px; }
@@ -132,7 +156,7 @@ const css = `
 .wl-error { margin: 0 0 12px; color: #b42318; font-size: 13px; }
 .wl-done { display: grid; justify-items: center; text-align: center; padding-top: 8px; }
 .wl-check { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #16803c; margin-bottom: 16px; }
-.wl-done h2 { font-size: 28px; line-height: 36px; }
+.wl-done h2 { margin: 0 0 8px; font-size: 28px; line-height: 36px; }
 .wl-share { width: 100%; box-sizing: border-box; text-align: left; background: #f5f6fa; border-radius: 12px; padding: 14px 14px 16px; margin-bottom: 20px; }
 .wl-share p { margin: 0 0 10px; font-size: 13px; font-weight: 500; }
 .wl-share-row { display: flex; gap: 8px; }

@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { MarketingLayout } from '../MarketingLayout'
 import { ResourceTabs } from '../MarketingTabs'
 import { Shot } from './shots'
+import { pageScrollTo } from '../pageScroll'
 
 const PHONE = 'how-to-make-an-offer-without-giving-out-your-phone-number'
 
@@ -251,7 +252,7 @@ export default function ArticlePage() {
   const guide = GUIDES.find((item) => item.slug === slug)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    pageScrollTo(0)
   }, [slug])
 
   return (

@@ -1,25 +1,43 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import './marketing.css'
 import { MarketingFooter } from './MarketingFooter'
 import { MarketingHeader } from './MarketingHeader'
 import { WaitlistModal } from './WaitlistModal'
 
-export function MarketingLayout({ children }: { children: ReactNode }) {
-  const root = useRef<HTMLDivElement>(null)
-  // Sections fill the screen below the header; the header is 72px on desktop
-  // and shorter on phones, so measure it rather than guess.
-  useEffect(() => {
-    const el = root.current
-    const header = el?.querySelector<HTMLElement>('.mkt-header')
-    if (!el || !header) return
-    const set = () => el.style.setProperty('--mkt-header-h', `${header.offsetHeight}px`)
-    set()
-    const ro = new ResizeObserver(set)
-    ro.observe(header)
-    return () => ro.disconnect()
+/* From 1200px up the 1440 Figma frame is scaled to fill the screen, like the Figma
+   prototype, so every gap and position matches at any width with no empty sides.
+   Growth stops at 1.6x (2304px); wider screens centre it. Tablets and phones
+   (under 1200px) keep their own layouts. */
+const DESIGN_WIDTH = 1440
+const SCALE_FROM = 1200
+const MAX_ZOOM = 1.6
+
+function useDesignScale() {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const apply = () => {
+      const w = document.documentElement.clientWidth
+      if (w >= SCALE_FROM) {
+        el.style.setProperty('--mkt-zoom', String(Math.min(w / DESIGN_WIDTH, MAX_ZOOM)))
+        el.classList.add('is-scaled')
+      } else {
+        el.style.removeProperty('--mkt-zoom')
+        el.classList.remove('is-scaled')
+      }
+    }
+    apply()
+    window.addEventListener('resize', apply)
+    return () => window.removeEventListener('resize', apply)
   }, [])
+  return ref
+}
+
+export function MarketingLayout({ children }: { children: ReactNode }) {
+  const ref = useDesignScale()
   return (
-    <div className="mkt-root" ref={root}>
+    <div className="mkt-root" ref={ref}>
       <MarketingHeader />
       <main>{children}</main>
       <MarketingFooter />

@@ -4,6 +4,7 @@ import { MarketingLayout } from '../MarketingLayout'
 import { ProductTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { QuoteBand, ReadyBand } from './MarketingBands'
+import { pageScrollY, pageScrollTo } from '../pageScroll'
 
 /* Compass, for agents: Figma "Compass / Desktop 1440" (Dec 2026). The agent
    dashboard, the two client views and the tool panels are exported from
@@ -45,16 +46,16 @@ function scrollToHow() {
   if (!target) return
   const header = document.querySelector('.mkt-header')
   const offset = header ? header.getBoundingClientRect().height : 0
-  const from = window.scrollY
+  const from = pageScrollY()
   const to = from + target.getBoundingClientRect().top - offset
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.scrollTo(0, to)
+    pageScrollTo(to)
     return
   }
   const start = performance.now()
   const step = (now: number) => {
     const t = Math.min(1, (now - start) / 600)
-    window.scrollTo(0, from + (to - from) * easeInOut(t))
+    pageScrollTo(from + (to - from) * easeInOut(t))
     if (t < 1) requestAnimationFrame(step)
   }
   requestAnimationFrame(step)
@@ -315,6 +316,20 @@ const css = `
   .cp .cp-h1 { font-size: 64px; line-height: 72px; letter-spacing: -2.5px; }
   .cp .cp-h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
   .cp-callout.is-ping { right: -70px; }
+}
+/* Exact Figma "Compass / Desktop 1440" from 1200px up */
+@media (min-width: 1200px) {
+  .cp-hero { background-position: center, center center, 0 0; }
+  .cp-stage { padding-bottom: 60px; }
+  /* client views: Figma's stage is 820 x 600; the exported picture carries 20/60px of card shadow past it */
+  .cp-portal-grid { grid-template-columns: 420px 820px; gap: 40px; justify-content: start; }
+  .cp-views { width: 840px; max-width: none; height: auto; margin: 0 -20px -44px 0; }
+  /* tools: no top padding, 28px below; tiles 298 and 340 tall, the first sits 21px down */
+  .cp-tools { padding: 0 0 28px; }
+  .cp-tools-grid { grid-template-columns: 628px 628px; gap: 24px; align-items: start; }
+  .cp-tile:first-child { margin-top: 21px; height: 298px; }
+  .cp-tile:last-child { height: 340px; }
+  .cp-tile img { width: 578px; height: auto; }
 }
 @media (max-width: 759px) {
   /* Phones: each client becomes a card, so no column hides off the right edge */

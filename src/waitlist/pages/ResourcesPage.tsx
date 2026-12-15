@@ -900,6 +900,25 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
         .res-page .term-cat.cat-selling { color: #1d8a4c !important; }
         .res-page .help-band { background: #f7f7fc !important; }
         .res-page .see-all { background: #000929 !important; border-color: #000929 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+        /* Exact Figma "Resources / Desktop 1440" section spacing from 1200px up */
+        @media (min-width: 1200px) {
+          .mkt-root .res-page .res-hero { padding: 64px 0; }
+          .mkt-root .res-page .res-heading { gap: 16px; }
+          .mkt-root .res-page .res-search { margin-top: 28px; }
+          .mkt-root .res-page .res-blog { padding: 0 0 64px; }
+          .mkt-root .res-page .res-posts { margin-top: 64px; }
+          .mkt-root .res-page .res-glossary, .mkt-root .res-page .res-faq { padding: 64px 0; }
+          .mkt-root .res-page .res-help { padding: 0 0 64px; }
+          .mkt-root .res-page .letters { margin-top: 28px; }
+          .mkt-root .res-page .term-list { margin-top: 8px; grid-template-columns: 616px 616px; column-gap: 40px; }
+          .mkt-root .res-page .term-list article { padding: 16px 0; }
+          .mkt-root .res-page .res-glossary .see-all { margin-top: 40px; }
+          .mkt-root .res-page .res-faq { padding-bottom: 56px; }
+          .mkt-root .res-page .help-band { padding-top: 44px; padding-bottom: 44px; }
+          .mkt-root .res-page .topic-row { margin: 28px 0 20px; }
+          .mkt-root .res-page .faq-list { margin-top: 0; gap: 0; }
+          .mkt-root .res-page .res-q { padding: 24px 0; }
+        }
       `}</style>
     </MarketingLayout>
   )
