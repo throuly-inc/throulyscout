@@ -164,7 +164,10 @@ function newRefCode(): string {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const LOGO_URL = "https://bruexgxnmuquaqsgezhb.supabase.co/storage/v1/object/public/email-assets/throuly-wordmark.png";
+const ASSETS = "https://bruexgxnmuquaqsgezhb.supabase.co/storage/v1/object/public/email-assets";
+const LOGO_URL = `${ASSETS}/throuly-wordmark.png`;
+const BANNER_URL = `${ASSETS}/welcome-banner.png`;
+const WAVE_URL = `${ASSETS}/wave.png`;
 const ROLE_TAG: Record<string, string> = { buyer: "Homebuyer waitlist", seller: "Home seller waitlist", agent: "Agent waitlist", pro: "Home pro waitlist" };
 
 // Queues the welcome email; the email-queue function sends it via Resend.
@@ -198,43 +201,44 @@ ${c.points.map((p) => `<table role="presentation" cellpadding="0" cellspacing="0
 </td></tr></table>`
     : "";
 
+  const eyebrow = (tag ?? "Waitlist confirmation").toUpperCase();
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
 <title>Welcome to throuly</title>
 <style>
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes sweep { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
   .fade { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
-  .d1 { animation-delay: 120ms; } .d2 { animation-delay: 260ms; } .d3 { animation-delay: 420ms; } .d4 { animation-delay: 580ms; }
-  .bar { background-size: 300% 100% !important; animation: sweep 6s ease-in-out infinite alternate; }
+  .pop { animation: pop 900ms cubic-bezier(.2,.7,.2,1) both; animation-delay: 200ms; }
+  .d1 { animation-delay: 80ms; } .d2 { animation-delay: 360ms; } .d3 { animation-delay: 500ms; } .d4 { animation-delay: 640ms; }
 }
-@media (max-width: 620px) { .px { padding-left: 24px !important; padding-right: 24px !important; } .h1 { font-size: 26px !important; line-height: 34px !important; } }
+@media (max-width: 620px) { .px { padding-left: 22px !important; padding-right: 22px !important; } .h1 { font-size: 27px !important; line-height: 35px !important; } }
 </style></head>
 <body style="margin:0;padding:0;background:#f3f4f8">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(c.before[1] ?? c.before[0])}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f8"><tr><td align="center" style="padding:32px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #e5e6ea">
-<tr><td class="bar" height="6" style="height:6px;line-height:6px;font-size:0;background:#5b4bc4;background-image:linear-gradient(90deg,#000929,#5b4bc4,#1570ef,#5b4bc4,#000929)">&nbsp;</td></tr>
-<tr><td class="px" style="padding:32px 44px 0"><img src="${LOGO_URL}" width="112" height="38" alt="throuly" style="display:block;border:0;width:112px;height:auto"></td></tr>
-<tr><td class="px" style="padding:36px 44px 8px">
-${tag ? `<p class="fade d1" style="margin:0 0 14px"><span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#efedfb;color:#5b4bc4;${F};font-size:12px;line-height:16px;font-weight:600;letter-spacing:.2px">${esc(tag)}</span></p>` : ""}
-<h1 class="fade d1 h1" style="${F};font-size:30px;line-height:38px;letter-spacing:-0.6px;color:#000929;font-weight:700;margin:0 0 24px">You’re on the list.</h1>
+<tr><td class="px" align="center" style="padding:36px 40px 0"><img src="${LOGO_URL}" width="112" height="38" alt="throuly" style="display:block;border:0;width:112px;height:auto;margin:0 auto"></td></tr>
+<tr><td class="px" align="center" style="padding:28px 40px 0;text-align:center">
+<p class="fade d1" style="${F};font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.4px;color:#5b4bc4;margin:0 0 12px">${esc(eyebrow)}</p>
+<h1 class="fade d1 h1" style="${F};font-size:34px;line-height:42px;letter-spacing:-0.8px;color:#000929;font-weight:700;margin:0 0 28px">You’re on the list, and we’re so glad you’re here.</h1>
+</td></tr>
+<tr><td class="px" style="padding:0 40px"><img class="pop" src="${BANNER_URL}" width="520" alt="throuly brings buyers, sellers, agents and home pros together" style="display:block;border:0;width:100%;max-width:520px;height:auto;border-radius:14px;background:#000929"></td></tr>
+<tr><td class="px" style="padding:32px 40px 0">
 ${para(greeting)}${c.before.map((l) => para(l)).join("")}
 ${list}
 ${c.after.map((l) => para(l, "fade d4")).join("")}
-<table role="presentation" class="fade d4" cellpadding="0" cellspacing="0" style="margin:8px 0 30px"><tr><td style="border-radius:12px;background:#000929"><a href="https://throuly.com" style="display:inline-block;padding:14px 26px;${F};font-size:15px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px">Visit throuly.com &rarr;</a></td></tr></table>
+<table role="presentation" class="fade d4" cellpadding="0" cellspacing="0" style="margin:10px 0 30px"><tr><td style="border-radius:8px;background:#4f3fc0"><a href="https://throuly.com" style="display:inline-block;padding:14px 26px;${F};font-size:15px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:8px">Visit throuly.com</a></td></tr></table>
 <p style="${F};font-size:16px;line-height:24px;color:#000929;font-weight:600;margin:0">The throuly Team</p>
-<p style="${F};font-size:15px;line-height:24px;color:#5f647c;margin:0 0 32px">Real estate on your terms</p>
+<p style="${F};font-size:15px;line-height:24px;color:#5f647c;margin:0">Real estate on your terms</p>
 </td></tr>
-<tr><td class="px" style="padding:0 44px 36px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#000929;border-radius:16px"><tr><td style="padding:22px 24px">
-<p style="${F};font-size:15px;line-height:22px;color:#ffffff;font-weight:600;margin:0 0 6px">${esc(share)}</p>
-<a href="${shareUrl}" style="${F};font-size:15px;line-height:22px;color:#b9b2f0;text-decoration:underline">${esc(shareUrl.replace("https://", ""))}</a>
-</td></tr></table>
+<tr><td class="px" style="padding:28px 40px 22px"><img src="${WAVE_URL}" width="520" alt="" style="display:block;border:0;width:100%;max-width:520px;height:auto"></td></tr>
+<tr><td class="px" style="padding:0 40px 34px;${F};font-size:15px;line-height:24px;color:#3b4058">
+${esc(share)} <a href="${shareUrl}" style="color:#4f3fc0;text-decoration:underline;white-space:nowrap">${esc(shareUrl.replace("https://", ""))}</a>
 </td></tr>
 </table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td class="px" style="padding:24px 44px 8px;${F};font-size:12px;line-height:18px;color:#8a8fa6">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px"><tr><td class="px" align="center" style="padding:24px 40px 8px;text-align:center;${F};font-size:12px;line-height:18px;color:#8a8fa6">
 ${esc(footer)}<br><br>throuly &middot; New York City &middot; <a href="https://throuly.com" style="color:#8a8fa6">throuly.com</a>
 </td></tr></table>
 </td></tr></table>

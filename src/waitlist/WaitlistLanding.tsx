@@ -587,6 +587,7 @@ function UsMap() {
   return (
     <div className="lp-map-card">
       <p className="lp-map-title">{selected === 'ny' ? 'Explore New York City' : `Explore ${STATE_NAMES[selected] ?? 'your state'}`}</p>
+      <div className="lp-map-wrap">
       <svg
         viewBox="30 60 548 430"
         className="lp-map"
@@ -631,6 +632,7 @@ function UsMap() {
       </svg>
       <span className="lp-map-name lp-map-ak">Alaska</span>
       <span className="lp-map-name lp-map-hi">Hawaii</span>
+      </div>
       <div className="lp-or-card">
         <div>
           <strong>{shownName}</strong>
@@ -765,6 +767,7 @@ export default function Landing() {
   const per = useColumns()
   const [howTab, setHowTab] = useState(0)
   const [howStep, setHowStep] = useState(0)
+  const [rival, setRival] = useState(0)
   const [cashPrice, setCashPrice] = useState(525000)
   const articleRow = useCarousel(ARTICLES.length, per)
   const [openFaqs, setOpenFaqs] = useState<number[]>([0])
@@ -947,6 +950,96 @@ export default function Landing() {
           </div>
         </section>
 
+        <section className="lp-section">
+          <div className="mkt-container lp-split lp-qualify-split">
+            <div>
+              <h2 className="lp-h2">Find out what you qualify for in New York City</h2>
+              <p className="lp-lead">
+                Answer a few questions once. Scout works out your budget, monthly cost and the programs
+                you can use<span className="lp-from-desk">, before you talk to anyone</span>.
+              </p>
+              <ol className="lp-qualify">
+                <li>
+                  <span>1</span>
+                  <div>
+                    <strong>Tell us about your finances</strong>
+                    <p>Income, savings and debts. Nothing is shared without your say.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>2</span>
+                  <div>
+                    <strong>Review your potential budget</strong>
+                    <p>Price range, cash to close and a true monthly cost.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>3</span>
+                  <div>
+                    <strong>Match with homes that fit</strong>
+                    <p>Only homes you can afford, ranked by how well they fit.</p>
+                  </div>
+                </li>
+              </ol>
+              <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-from-desk-flex">
+                <ArrowLink>Get started</ArrowLink>
+              </SiteLink>
+            </div>
+            <UsMap />
+            <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-until-desk-flex">
+              <ArrowLink>Get started</ArrowLink>
+            </SiteLink>
+          </div>
+        </section>
+
+        <section className="lp-section lp-pros">
+          <div className="mkt-container">
+            <div className="lp-pros-head">
+              <div>
+                <p className="lp-pros-kicker">throuly Professionals</p>
+                <h2 className="lp-h2">Inspectors and repair pros, inside your deal</h2>
+                <p className="lp-lead">
+                  Book an inspection, fix what it finds and pay when the work is done. Every pro is licensed,
+                  insured and checked, and they only see your alias.
+                </p>
+              </div>
+              <div className="lp-pros-actions">
+                <SiteLink to="/scout" className="mkt-btn lp-btn lp-btn-light">Find a pro</SiteLink>
+                <SiteLink to="/professionals" className="mkt-btn lp-btn lp-btn-ghost">Join as a pro</SiteLink>
+              </div>
+            </div>
+            <div className="lp-pros-grid">
+              <article className="lp-pro lp-pro-main">
+                <img src="/marketing/pros-inspector.jpg" alt="An inspector's tablet checklist on a hallway floor" loading="lazy" />
+                <div className="lp-pro-body">
+                  <div>
+                    <h3>Home inspectors</h3>
+                    <p>Book before you sign. Your report comes back in 24 hours, shared with you and your agent.</p>
+                  </div>
+                  <span className="lp-pro-stat is-boxed"><b>24 hrs</b><small>to your report</small></span>
+                </div>
+              </article>
+              {PROS.map((pro) => (
+                <article key={pro.title} className="lp-pro lp-pro-side">
+                  <img src={pro.img} alt="" loading="lazy" />
+                  <div className="lp-pro-body">
+                    <div>
+                      <h3>{pro.title}</h3>
+                      <p>{pro.body}</p>
+                    </div>
+                    <span className="lp-pro-stat"><b>{pro.stat}</b><small>{pro.unit}</small></span>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <ol className="lp-pros-steps">
+              {['Offer accepted', 'Inspection booked', 'Report flags a fix', 'Pro sends a quote', 'Work done, paid'].map((step, i) => (
+                <li key={step} className={i === 4 ? 'is-last' : undefined}><span>{i + 1}</span>{step}</li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section className="lp-cash">
           <div className="mkt-container lp-cash-grid">
             <div className="lp-cash-visual">
@@ -999,58 +1092,15 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="lp-section lp-pros">
-          <div className="mkt-container">
-            <div className="lp-pros-head">
-              <div>
-                <p className="lp-pros-kicker">throuly Professionals</p>
-                <h2 className="lp-h2">Inspectors and repair pros, inside your deal</h2>
-                <p className="lp-lead">
-                  Book an inspection, fix what it finds and pay when the work is done. Every pro is licensed,
-                  insured and checked, and they only see your alias.
-                </p>
-              </div>
-              <div className="lp-pros-actions">
-                <SiteLink to="/scout" className="mkt-btn lp-btn lp-btn-light">Find a pro</SiteLink>
-                <SiteLink to="/professionals" className="mkt-btn lp-btn lp-btn-ghost">Join as a pro</SiteLink>
-              </div>
-            </div>
-            <div className="lp-pros-grid">
-              <article className="lp-pro lp-pro-main">
-                <img src="/marketing/pros-inspector.jpg" alt="An inspector's tablet checklist on a hallway floor" loading="lazy" />
-                <div className="lp-pro-body">
-                  <div>
-                    <h3>Home inspectors</h3>
-                    <p>Book before you sign. Your report comes back in 24 hours, shared with you and your agent.</p>
-                  </div>
-                  <span className="lp-pro-stat is-boxed"><b>24 hrs</b><small>to your report</small></span>
-                </div>
-              </article>
-              {PROS.map((pro) => (
-                <article key={pro.title} className="lp-pro lp-pro-side">
-                  <img src={pro.img} alt="" loading="lazy" />
-                  <div className="lp-pro-body">
-                    <div>
-                      <h3>{pro.title}</h3>
-                      <p>{pro.body}</p>
-                    </div>
-                    <span className="lp-pro-stat"><b>{pro.stat}</b><small>{pro.unit}</small></span>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <ol className="lp-pros-steps">
-              {['Offer accepted', 'Inspection booked', 'Report flags a fix', 'Pro sends a quote', 'Work done, paid'].map((step, i) => (
-                <li key={step} className={i === 4 ? 'is-last' : undefined}><span>{i + 1}</span>{step}</li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         <section className="lp-section lp-compare">
           <div className="mkt-container">
             <h2 className="lp-h2 lp-center">How throuly compares</h2>
             <p className="lp-lead lp-center">Same goal, the keys. A different way to get there.</p>
+            <div className="lp-compare-pick" role="group" aria-label="Compare throuly with">
+              {COMPARE_RIVALS.map((r, i) => (
+                <button key={r.name} type="button" aria-pressed={rival === i} className={rival === i ? 'is-on' : ''} onClick={() => setRival(i)}>{r.name}</button>
+              ))}
+            </div>
             <div className="lp-compare-card">
               <table className="lp-compare-table">
                 <thead>
@@ -1060,8 +1110,8 @@ export default function Landing() {
                       <img src="/marketing/throuly-wordmark.png" alt="throuly" />
                       <small>Private by default</small>
                     </th>
-                    {COMPARE_RIVALS.map((r) => (
-                      <th scope="col" key={r.name}>{r.name}<small>{r.kind}</small></th>
+                    {COMPARE_RIVALS.map((r, i) => (
+                      <th scope="col" key={r.name} className={rival === i ? 'is-pick' : undefined}>{r.name}<small>{r.kind}</small></th>
                     ))}
                   </tr>
                 </thead>
@@ -1071,7 +1121,7 @@ export default function Landing() {
                       <th scope="row"><b>{row.title}</b><small>{row.sub}</small></th>
                       <td className="lp-compare-us"><Mark yes /></td>
                       {row.rivals.map((yes, i) => (
-                        <td key={COMPARE_RIVALS[i].name}><Mark yes={yes} /></td>
+                        <td key={COMPARE_RIVALS[i].name} className={rival === i ? 'is-pick' : undefined}><Mark yes={yes} /></td>
                       ))}
                     </tr>
                   ))}
@@ -1080,12 +1130,11 @@ export default function Landing() {
                     <td className="lp-compare-us">
                       <SiteLink to="#waitlist" className="mkt-btn lp-btn lp-btn-light lp-btn-sm">Start free</SiteLink>
                     </td>
-                    <td colSpan={COMPARE_RIVALS.length} />
+                    <td colSpan={COMPARE_RIVALS.length} className="lp-compare-rest" />
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p className="lp-compare-note">Based on what each service shows on its public website in November 2026.</p>
           </div>
         </section>
 
@@ -1144,48 +1193,6 @@ export default function Landing() {
                 )}
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="lp-section">
-          <div className="mkt-container lp-split lp-qualify-split">
-            <div>
-              <h2 className="lp-h2">Find out what you qualify for in New York City</h2>
-              <p className="lp-lead">
-                Answer a few questions once. Scout works out your budget, monthly cost and the programs
-                you can use<span className="lp-from-desk">, before you talk to anyone</span>.
-              </p>
-              <ol className="lp-qualify">
-                <li>
-                  <span>1</span>
-                  <div>
-                    <strong>Tell us about your finances</strong>
-                    <p>Income, savings and debts. Nothing is shared without your say.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>2</span>
-                  <div>
-                    <strong>Review your potential budget</strong>
-                    <p>Price range, cash to close and a true monthly cost.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>3</span>
-                  <div>
-                    <strong>Match with homes that fit</strong>
-                    <p>Only homes you can afford, ranked by how well they fit.</p>
-                  </div>
-                </li>
-              </ol>
-              <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-from-desk-flex">
-                <ArrowLink>Get started</ArrowLink>
-              </SiteLink>
-            </div>
-            <UsMap />
-            <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-until-desk-flex">
-              <ArrowLink>Get started</ArrowLink>
-            </SiteLink>
           </div>
         </section>
 
@@ -2744,6 +2751,10 @@ const css = `
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
 .lp .lp-eco { background: #000929; }
 .lp .lp-eco-figure { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+/* Phones: the diagram has empty space on both sides, so it is drawn wider and that space is cropped off */
+/* When the equity section stacks, the heading and text come first, then the Equity applied card */
+@media (max-width: 999px) { .lp .lp-cash-copy { order: -1; } }
+@media (max-width: 759px) { .lp .lp-eco-figure { width: 148%; max-width: none; margin: 0 0 0 -24%; } }
 .lp .lp-eco-kicker { height: 36px; margin: 0 0 20px !important; padding: 6px 12px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 24px; font-weight: 500; }
 .lp .lp-eco .lp-lead { margin-top: 20px; color: #bfc7db; font-size: 18px; line-height: 28px; }
 .lp .lp-eco-stats { margin: 20px 0; padding: 16px 0; border: 1px solid #e5e6ea; border-radius: 18px; }
@@ -2796,15 +2807,84 @@ const css = `
   .lp .lp-pro-side img { width: 40%; aspect-ratio: auto; min-height: 0; object-fit: cover; flex: none; }
   .lp .lp-story-main img { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
   .lp .lp-helpful button { flex: none; width: 36px; height: 36px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; }
-  .lp .lp-map-card .lp-or-card { height: 72px; box-sizing: border-box; }
-  .lp .lp-map-name { bottom: 100px; }
   .lp-carousel-head { flex-wrap: wrap; gap: 16px; }
   /* the state card sits under the map on phones so it never covers Alaska or Hawaii */
   .lp .lp-map-card .lp-or-card { position: static; margin: 12px 0 0; min-width: 0; width: auto; }
+}
+
+/* Phones and wide phones / small iPads (up to 759px): the photo, calculator and stats use the full width */
+@media (max-width: 759px) {
+  .lp .lp-cash-visual { max-width: none; }
+  .lp .lp-cash-calc { width: auto; }
+  .lp .lp-eco-stats { max-width: none; }
+}
+/* Under 1200px the Alaska and Hawaii labels sit just under their shapes, whatever the card does */
+@media (max-width: 1199px) {
+  .lp .lp-tools { max-width: none; }
+  .lp .lp-map-wrap { position: relative; padding-bottom: 22px; }
+  .lp .lp-map-wrap .lp-map-name { top: auto; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+  .lp .lp-map-wrap .lp-map-ak { left: 13%; }
+  .lp .lp-map-wrap .lp-map-hi { left: 37%; }
 }
 
 @media (min-width: 760px) and (max-width: 1199px) {
   .mkt-root .lp .lp-how-tabs { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
 }
 
+
+/* ===== Phone and tablet design from Figma "Prototype · Mobile" ===== */
+.lp-compare-pick { display: none; }
+@media (max-width: 1199px) {
+  /* Hero: the photo fills the section and the text sits on it in white */
+  .mkt-root .lp .lp-hero { position: relative; display: block; min-height: 0; padding: 0 !important; background: #000929 !important; overflow: hidden; }
+  .mkt-root .lp .lp-hero > .mkt-container { position: static; }
+  .mkt-root .lp .lp-hero-grid { position: static; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; min-height: 720px; padding: 96px 0 32px; box-sizing: border-box; }
+  .mkt-root .lp .lp-hero-visual { position: absolute !important; inset: 0; z-index: 0; width: auto; height: auto !important; margin: 0; border-radius: 0; background: #000929; }
+  .mkt-root .lp .lp-hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; -webkit-mask-image: none; mask-image: none; }
+  .mkt-root .lp .lp-hero-home, .mkt-root .lp .lp-ptr, .mkt-root .lp .lp-ptr-dot { display: none !important; }
+  .mkt-root .lp .lp-alias { position: absolute; top: 24px; right: 20px; left: auto; z-index: 2; }
+  .mkt-root .lp .lp-hero-scrim { display: block; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0, 9, 41, 0.25) 0%, rgba(0, 9, 41, 0.45) 35%, rgba(0, 9, 41, 0.82) 70%, rgba(0, 9, 41, 0.92) 100%); }
+  .mkt-root .lp .lp-hero-copy, .mkt-root .lp .lp-roles { position: relative; z-index: 2; }
+  .mkt-root .lp .lp-hero .lp-h1 { color: #fff; max-width: 640px; font-size: 40px; line-height: 46px; letter-spacing: -1.4px; }
+  .mkt-root .lp .lp-hero-copy .lp-subhead { max-width: none; margin-top: 20px; color: #fff; font-size: 20px; line-height: 28px; }
+  .mkt-root .lp .lp-hero .lp-lead { max-width: 560px; margin-top: 16px; color: rgba(255, 255, 255, 0.86); }
+  .mkt-root .lp .lp-hero .lp-actions { margin-top: 28px; flex-direction: row !important; flex-wrap: wrap; gap: 12px; }
+  .mkt-root .lp .lp-hero .lp-actions > * { flex: 0 0 auto !important; width: auto !important; }
+  .mkt-root .lp .lp-hero .mkt-btn-primary { background: #fff; border-color: #fff; color: #000929; -webkit-text-fill-color: #000929; }
+  .mkt-root .lp .lp-hero .lp-btn-outline { background: transparent; border-color: transparent; color: #fff; -webkit-text-fill-color: #fff; }
+  .mkt-root .lp .lp-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+  .mkt-root .lp a.lp-role { border-top-color: rgba(255, 255, 255, 0.45); color: #fff; }
+  .mkt-root .lp .lp-role strong, .mkt-root .lp .lp-role-kicker { color: #fff; -webkit-text-fill-color: #fff; }
+  .mkt-root .lp .lp-role-sub { color: rgba(255, 255, 255, 0.75); }
+  .mkt-root .lp .lp-role-kicker::before { background: #fff !important; }
+}
+@media (min-width: 760px) and (max-width: 1199px) {
+  .mkt-root .lp .lp-hero-grid { min-height: 820px; padding-bottom: 48px; }
+  .mkt-root .lp .lp-hero .lp-h1 { font-size: 64px; line-height: 68px; letter-spacing: -2px; }
+  .mkt-root .lp .lp-hero-copy .lp-subhead { font-size: 24px; line-height: 32px; }
+  .mkt-root .lp .lp-hero .lp-lead { font-size: 18px; line-height: 28px; }
+}
+@media (max-width: 759px) {
+  .mkt-root .lp .lp-role strong { font-size: 17px; line-height: 24px; }
+  .mkt-root .lp .lp-role-kicker, .mkt-root .lp .lp-role-sub { font-size: 13px; line-height: 18px; }
+  /* Analyzer tools sit side by side and wrap */
+  .mkt-root .lp .lp-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mkt-root .lp .lp-tools > .lp-tool { flex: 0 0 auto; width: auto; }
+  /* Comparison: pick one service, see it beside throuly */
+  .lp .lp-compare-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0 16px; }
+  .lp .lp-compare-pick button { height: 36px; padding: 0 14px; border: 1px solid #d5d7e1; border-radius: 8px; background: #fff; color: #000929; font: 500 14px/1 inherit; font-family: inherit; cursor: pointer; }
+  .lp .lp-compare-pick button.is-on { background: #000929; border-color: #000929; color: #fff; }
+  .mkt-root .lp .lp-compare-table th:not(.is-pick):not(.lp-compare-us):not(.lp-compare-what):not([scope="row"]),
+  .mkt-root .lp .lp-compare-table td:not(.is-pick):not(.lp-compare-us):not(:first-child),
+  .mkt-root .lp .lp-compare-table .lp-compare-rest { display: none; }
+  .mkt-root .lp .lp-compare-card { overflow: visible; }
+  .mkt-root .lp .lp-compare-table { width: 100%; min-width: 0; table-layout: fixed; }
+  .mkt-root .lp .lp-compare-table thead th:first-child { width: 50%; }
+  .mkt-root .lp .lp-compare-table thead th.lp-compare-us, .mkt-root .lp .lp-compare-table thead th.is-pick { width: 25%; }
+}
+@media (max-width: 759px) {
+  /* Compare: Start free fits inside the throuly column */
+  .mkt-root .lp .lp-compare-table .lp-compare-foot .lp-compare-us { padding: 12px 8px 16px; }
+  .mkt-root .lp .lp-compare-foot .lp-btn { width: 100%; min-width: 0; padding: 0 6px; font-size: 14px; white-space: nowrap; box-sizing: border-box; }
+}
 `

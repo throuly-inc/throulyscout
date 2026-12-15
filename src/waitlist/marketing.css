@@ -1249,3 +1249,10 @@
 @media (min-width: 760px) and (max-width: 1199px) {
   .mkt-root { --mkt-head-h: 72px; }
 }
+
+/* iPhone Safari zooms the page in when a text box under 16px is tapped, and stays zoomed after.
+   16px text in every field on phones and tablets prevents that. */
+@media (max-width: 1199px) {
+  .mkt-root input, .mkt-root select, .mkt-root textarea,
+  .wl-card input, .wl-card select, .wl-card textarea { font-size: 16px !important; }
+}

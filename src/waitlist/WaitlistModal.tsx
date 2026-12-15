@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { onOpenWaitlist } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
+import { pageScroller } from './pageScroll'
 
 /* Figma "Waitlist popup / Join" (1384:40575) and "/ You're on the list" (1384:40601). */
 export const SHARE_URL = 'https://throuly.com/?ref=share'
@@ -8,8 +9,6 @@ const shareUrl = (code: string | null) => (code ? `https://throuly.com/?ref=${co
 const ROLES = [
   { id: 'buyer', label: 'Buying' },
   { id: 'seller', label: 'Selling' },
-  { id: 'agent', label: 'An agent' },
-  { id: 'pro', label: 'A home pro' },
 ] as const
 
 export function WaitlistModal() {
@@ -29,7 +28,7 @@ export function WaitlistModal() {
   useEffect(() => onOpenWaitlist((src) => {
     lastFocus.current = document.activeElement as HTMLElement | null
     setSource(src); setOpen(true)
-    const r = /role=sell|^list|^cash-back/.test(src) ? 'seller' : /role=represent|^compass/.test(src) ? 'agent' : /role=pro|^professionals/.test(src) ? 'pro' : /role=buy|^scout/.test(src) ? 'buyer' : null
+    const r = /role=sell|^list|^cash-back/.test(src) ? 'seller' : /role=buy|^scout/.test(src) ? 'buyer' : null
     if (r) setRole(r); setError(''); setCopied(false)
     setState((s) => (s === 'done' ? 'done' : 'form'))
   }), [])
@@ -40,7 +39,16 @@ export function WaitlistModal() {
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>(state === 'done' ? 'button.wl-primary' : '.wl-field input')?.focus())
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+      // The page scrolls inside .mkt-root, so the window itself must stay at the top. iOS shifts the
+      // window to show a focused field above the keyboard; put it back once the popup (and keyboard) close.
+      const resetWindow = () => { if (pageScroller() === document.scrollingElement) return; if (window.scrollY !== 0 || document.documentElement.scrollTop !== 0) window.scrollTo(0, 0) }
+      resetWindow()
+      setTimeout(resetWindow, 350)
+      setTimeout(resetWindow, 800)
+    }
   }, [open, state])
 
   function close() {
@@ -91,8 +99,8 @@ export function WaitlistModal() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate={false}>
-            <h2 id="wl-title">We’re changing the way the world moves through real estate.</h2>
-            <p className="wl-sub">From buying and selling to finding agents, inspections, and trusted home professionals, we’re bringing the entire real estate journey together in one place.<br /><br />It’s the new way to experience real estate transactions.</p>
+            <h2 id="wl-title">We’re creating the Future for Real Estate Journeys</h2>
+            <p className="wl-sub">From buying and selling to finding agent we’re bringing the entire real estate journey to one place</p>
             <fieldset className="wl-roles">
               <legend>I’m</legend>
               <div>
