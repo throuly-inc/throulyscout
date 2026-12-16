@@ -2,7 +2,7 @@
 
 Privacy-first real estate platform: home affordability analysis, property search, buyer assistance programs, and an AI real-estate assistant — covering all 50 US states.
 
-Production: [throulyscout.com](https://throulyscout.com) (`throuly.com` redirects here)
+Production: [throuly.com](https://throuly.com) (`throulyscout.com` redirects here)
 
 ## Tech stack
 
@@ -126,7 +126,7 @@ There are two Netlify sites, each paired with its own Supabase project:
 | Environment | Netlify site          | URL                                     | Supabase project |
 | ----------- | --------------------- | --------------------------------------- | ---------------- |
 | Staging     | `throulyscout-staging` | https://throulyscout-staging.netlify.app | staging project  |
-| Production  | `throulyscout`         | throulyscout.com (via Netlify)           | production project |
+| Production  | `throulyscout`         | throuly.com (via Netlify)                | production project |
 
 For both sites:
 
