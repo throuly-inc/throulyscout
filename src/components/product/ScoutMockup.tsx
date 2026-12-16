@@ -114,7 +114,7 @@ export function ScoutMockup() {
             color: '#787a92',
           }}
         >
-          throulyscout.com/scout
+          throuly.com/scout
         </div>
       </div>
 

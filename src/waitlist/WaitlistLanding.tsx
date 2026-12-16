@@ -792,7 +792,7 @@ export default function Landing() {
   return (
     <MarketingLayout>
       <SEO
-        title="throuly — One platform. Every transaction. Join the waitlist"
+        title="throuly — One platform. Every transaction."
         description="Search, sell or represent from one place, without handing out your information. throuly opens in New York City first. Join the waitlist."
         path="/"
       />
@@ -2886,5 +2886,9 @@ const css = `
   /* Compare: Start free fits inside the throuly column */
   .mkt-root .lp .lp-compare-table .lp-compare-foot .lp-compare-us { padding: 12px 8px 16px; }
   .mkt-root .lp .lp-compare-foot .lp-btn { width: 100%; min-width: 0; padding: 0 6px; font-size: 14px; white-space: nowrap; box-sizing: border-box; }
+}
+@media (max-width: 759px) {
+  /* Why people choose throuly: space between the heading and Try for free */
+  .mkt-root .lp .lp-why a.lp-why-cta { margin-top: 24px; }
 }
 `

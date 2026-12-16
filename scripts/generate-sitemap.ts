@@ -6,7 +6,7 @@ import { resolve } from "path";
 // @ts-ignore relative to project root
 import { statesData } from "../src/lib/states";
 
-const BASE_URL = "https://throulyscout.com";
+const BASE_URL = "https://throuly.com";
 
 const SITE_LASTMOD = "2026-07-10";
 

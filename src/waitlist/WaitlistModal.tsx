@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { onOpenWaitlist } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
 import { pageScroller } from './pageScroll'
+import { track } from '../lib/analytics'
 
 /* Figma "Waitlist popup / Join" (1384:40575) and "/ You're on the list" (1384:40601). */
 export const SHARE_URL = 'https://throuly.com/?ref=share'
@@ -63,6 +64,7 @@ export function WaitlistModal() {
     try {
       setRefCode(await joinWaitlist({ email: email.trim(), role, source, firstName: firstName.trim(), lastName: lastName.trim() }))
       setState('done')
+      track('waitlist_joined', { role, source })
     } catch {
       setState('form')
       setError('That didn’t go through. Check your connection and try again.')
