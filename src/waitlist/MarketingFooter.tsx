@@ -137,7 +137,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mkt-footer-legal">
-          <p>© 2026 throuly Realty LLC · Licensed real estate broker in New York</p>
+          <p>© {new Date().getFullYear()} throuly</p>
           <div className="mkt-footer-legal-links">
             <span>Terms of use</span>
             <span>Privacy</span>
