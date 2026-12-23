@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { SiteLink as Link } from '../SiteLink'
-import { useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { MarketingLayout } from '../MarketingLayout'
 import { ResourceTabs } from '../MarketingTabs'
 import { Shot } from './shots'
@@ -10,6 +10,8 @@ const PHONE = 'how-to-make-an-offer-without-giving-out-your-phone-number'
 
 type Guide = {
   slug: string
+  /* Opens by its link, but is not suggested under “Keep reading” */
+  unlisted?: boolean
   title: string
   excerpt: string
   topic: string
@@ -24,9 +26,107 @@ type Guide = {
   paragraphs: string[]
 }
 
+const ED = { author: 'throuly editorial team', initials: 'th' }
+
 const GUIDES: Guide[] = [
   {
+    slug: 'how-to-read-an-inspection-report',
+    title: 'How to read an inspection report',
+    excerpt: 'What to ask the seller to fix, and what to let go.',
+    topic: 'Buying',
+    minutes: '8 min read',
+    image: '/marketing/house-exterior.jpg',
+    alt: 'Two-story house with a front lawn and a dark garage door',
+    section: 'Buying',
+    author: 'Maya Ortiz',
+    initials: 'MO',
+    updated: 'Sep 24, 2026, 8 min read',
+    heading: 'Sort the list before you react to it',
+    paragraphs: [
+      'Every report is long, because the inspector writes down everything. A long list does not mean a bad house. Read it once, then sort each item into three groups: safety, big systems, and wear.',
+      'Safety and big systems are worth asking about: the roof, structure, heating, plumbing, electrical, water getting in, and anything the inspector calls unsafe. Get a price from a contractor before you ask, so you are talking about a number and not a worry.',
+      'Let the wear go. Loose handles, old paint, a sticky window and an aging but working appliance are normal in a lived-in home. A short list of serious items gets a better answer than a long list of small ones.',
+      'You can ask the seller to fix an item, lower the price, or give a credit at closing. A credit often works best, because you choose who does the work. Put whatever you agree in writing through your attorney.',
+    ],
+  },
+  {
+    slug: 'price-your-home-right-a-new-york-walkthrough',
+    title: 'Price your home right: a New York walkthrough',
+    excerpt: 'Three comps, one honest number, no guesswork.',
+    topic: 'Buying',
+    minutes: '7 min read',
+    image: '/marketing/guide-denver.jpg',
+    alt: 'Stone and siding house with a dark garage door',
+    section: 'Buying',
+    ...ED,
+    updated: 'Updated December 2026, 7 min read',
+    heading: 'Three comps, then one number',
+    paragraphs: [
+      'Pricing a New York home is three comps and one honest number. No guesswork, and no average pulled from the whole city. A few blocks can change the price, so stay in the same neighborhood.',
+      'Pick three recent sales a buyer would actually compare: the same type of home, with similar beds, baths and condition. Compare a co-op with co-ops and a condo with condos, because the monthly charges and the rules are different. Drop the one that sold for a renovation this home does not have. What is left is the range.',
+      'List at the comp that matches, not at the hopeful one. A new roof, a higher floor or a busier street is a real adjustment. A round number you like is still guesswork.',
+    ],
+  },
+  {
+    slug: 'what-to-check-before-you-make-an-offer-in-new-york',
+    title: 'What to check before you make an offer in New York',
+    excerpt: 'Flood maps, HOA fees and tax bills, in that order.',
+    topic: 'Buying',
+    minutes: '6 min read',
+    image: '/marketing/bedroom.jpg',
+    alt: 'Bright bedroom with a round chandelier',
+    section: 'Buying',
+    ...ED,
+    updated: 'Updated December 2026, 6 min read',
+    heading: 'Flood maps, HOA fees, then the tax bill',
+    paragraphs: [
+      'Before you write an offer in New York, check three things in this order: flood maps, HOA fees, and tax bills.',
+      'The flood map comes first. A dry tour does not tell you the zone, and the zone can change what insurance costs. Look the address up before you offer, even if the water is several blocks away.',
+      'Then the monthly fees. In New York they are usually called common charges in a condo and maintenance in a co-op. Ask what they cover, whether an assessment is planned, and what the building’s rules say about renting the home out.',
+      'Then the tax bill. Ask if the home has a tax break and when it ends, because the bill can rise when it does. Put all three on paper before you argue about price.',
+    ],
+  },
+  {
+    slug: 'earnest-money-how-much-and-where-it-goes',
+    title: 'Earnest money: how much, and where it goes',
+    excerpt: 'How much to put down, who holds it and when you get it back.',
+    topic: 'Buying',
+    minutes: '9 min read',
+    image: '/marketing/guide-atlanta.jpg',
+    alt: 'White modern house with a dark garage door',
+    section: 'Buying',
+    ...ED,
+    updated: 'Updated December 2026, 9 min read',
+    heading: 'A deposit that shows you are serious',
+    paragraphs: [
+      'Earnest money is a deposit that tells the seller you mean it. It is not an extra cost. If you close, it counts toward your down payment.',
+      'In New York City it is usually called the contract deposit, and it is often about 10% of the price. You normally pay it when you sign the contract, not when you make the offer. The amount can be negotiated, so agree on it before contracts go out.',
+      'The money does not go to the seller. It is usually held in escrow by the seller’s attorney until closing.',
+      'Whether you get it back depends on the contract. If a condition in it is not met, such as a mortgage contingency, the deposit normally comes back to you. If you walk away without one, you can lose it. Have your attorney explain those conditions before you sign.',
+    ],
+  },
+  {
+    slug: 'never-wire-money-because-of-an-email',
+    title: 'Never wire money because of an email',
+    excerpt: 'How wire fraud works and how to stay safe.',
+    topic: 'Buying',
+    minutes: '3 min read',
+    image: '/marketing/scout-house-1.jpg',
+    alt: 'Two-story house with a garage',
+    section: 'Security',
+    ...ED,
+    updated: 'Updated December 2026, 3 min read',
+    unlisted: true,
+    heading: 'One phone call stops it',
+    paragraphs: [
+      'Criminals watch for home sales. Just before closing, they send an email that looks like it is from your attorney, lender or title company, with new wire instructions. The money goes to them, and it is very hard to get back.',
+      'Treat any emailed wire instructions, and any last-minute change, as fake until you have checked. Call the person on a number you already had or looked up yourself. Never use the phone number in the email. Read the account details back to them before you send anything.',
+      'If you have already sent money, call your bank straight away and ask for a wire recall. Then report it to the FBI at ic3.gov. The first hours matter most.',
+    ],
+  },
+  {
     slug: 'how-to-read-a-cap-rate-in-five-minutes',
+    unlisted: true,
     title: 'How to read a cap rate in five minutes',
     excerpt: 'One number tells you how hard a rental works. Here is how to find it, and when to ignore it.',
     topic: 'Investing',
@@ -45,45 +145,8 @@ const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: 'price-your-home-right-a-denver-walkthrough',
-    title: 'Price your home right: a Denver walkthrough',
-    excerpt: 'Three comps, one honest number, no guesswork.',
-    topic: 'Buying',
-    minutes: '7 min read',
-    image: '/marketing/guide-denver.jpg',
-    alt: 'Stone and siding house with a dark garage door',
-    section: 'Buying',
-    author: 'throuly editorial team',
-    initials: 'th',
-    updated: 'Updated October 2026, 7 min read',
-    heading: 'Three comps, then one number',
-    paragraphs: [
-      'Pricing a Denver home is three comps and one honest number. No guesswork, and no average pulled from the whole city.',
-      'Pick three recent sales a buyer would actually compare: similar beds, baths, and condition, close enough to tour on the same afternoon. Drop the one that sold for a renovation this house does not have. What is left is the range.',
-      'List at the comp that matches, not at the hopeful one. A new roof or a busier street is a real adjustment. A round number you like is still guesswork.',
-    ],
-  },
-  {
-    slug: 'what-to-check-before-you-make-an-offer-in-austin',
-    title: 'What to check before you make an offer in Austin',
-    excerpt: 'Flood maps, HOA fees and tax bills, in that order.',
-    topic: 'Buying',
-    minutes: '6 min read',
-    image: '/marketing/bedroom.jpg',
-    alt: 'Bright bedroom with a round chandelier',
-    section: 'Buying',
-    author: 'throuly editorial team',
-    initials: 'th',
-    updated: 'Updated October 2026, 6 min read',
-    heading: 'Flood maps, HOA fees, then the tax bill',
-    paragraphs: [
-      'Before you write an offer in Austin, check three things in this order: flood maps, HOA fees, and tax bills.',
-      'The flood map comes first. A dry tour does not tell you the zone, and the zone changes insurance after you are under contract. Then the HOA: dues, special assessments, and whether you can rent the place. Then the tax bill, because a sale often resets what last year’s bill showed.',
-      'Put those three on paper before you argue about price. Flood maps, HOA fees and tax bills, in that order, are the whole checklist.',
-    ],
-  },
-  {
     slug: 'atlanta-rentals-where-yields-still-hold',
+    unlisted: true,
     title: 'Atlanta rentals: where yields still hold',
     excerpt: 'Five zip codes that beat the city average.',
     topic: 'Buying',
@@ -107,12 +170,13 @@ const STEPS = [
   ['Get verified first', 'Upload a pre-approval letter or proof of cash. The seller sees a verified badge, never the file.'],
   ['Pick the home and price', 'Open the home in Scout, check the cost per month and set your price against recent sales nearby.'],
   ['Set your terms', 'Choose the closing date, earnest money and any contingencies. Each one comes with a plain-English note.'],
-  ['Send it under your alias', 'The seller gets the offer with your badges. Replies arrive in your throuly inbox, never on your phone.'],
+  ['Send it under your alias', 'The seller gets the offer with your badges. Replies arrive in your throuly inbox, so your information stays private.'],
 ]
 
 function keepReading(current: string) {
-  if (current === PHONE) return GUIDES.filter((guide) => guide.slug !== 'how-to-read-a-cap-rate-in-five-minutes')
-  return GUIDES.filter((guide) => guide.slug !== current).slice(0, 3)
+  const listed = GUIDES.filter((guide) => !guide.unlisted && guide.slug !== current)
+  // Figma's offer article is followed by the three New York guides, not the featured post
+  return (current === PHONE ? listed.slice(1) : listed).slice(0, 3)
 }
 
 function ArrowIcon({ size = 16, stroke = 1.2 }: { size?: number; stroke?: number }) {
@@ -184,14 +248,14 @@ function PhoneArticle() {
         <Byline initials="th" author="throuly editorial team" updated="Updated October 2026, 6 min read" />
         <Shot className="hero-shot" src="/marketing/house-exterior.jpg" alt="White two-story house with a dark garage door and a front lawn" />
         <p>
-          Most buyers hand over their name and contact information the moment they ask about a home. From then on, calls and texts come from agents, lenders and anyone who bought the listing data. throuly works the other way round: you stay private until you choose to share.
+          Most buyers hand over their name and contact information the moment they ask about a home. From then on, calls and texts come from lenders and anyone who bought the listing data. throuly works the other way round: you stay private until you choose to share.
         </p>
         <h2>What a seller sees</h2>
         <p>
           When you send an offer, the seller sees your alias, such as Buyer 7Q4K, your price and terms, and badges that prove you can close: financing verified and, if you add it, proof of cash. They never see your name, number, email or bank balance.
         </p>
         <div className="seller-frame">
-          <img className="seller-card" src="/marketing/scout-privacy.webp" alt="A buyer card: Buyer 7Q4K, financing verified, 3+ bed house, New York City. Name hidden until your offer is accepted." width={361} height={262} />
+          <img className="seller-card" src="/marketing/scout-privacy-v1.webp" alt="A buyer card: Buyer 7Q4K, financing verified, 3+ bed house, New York City. Name hidden until your offer is accepted." width={361} height={262} />
           <p className="seller-caption">This is the whole profile a seller sees.</p>
         </div>
         <h2>Make the offer in four steps</h2>
@@ -247,6 +311,11 @@ function GuideArticle({ guide }: { guide: Guide }) {
   )
 }
 
+const MOVED: Record<string, string> = {
+  'price-your-home-right-a-denver-walkthrough': 'price-your-home-right-a-new-york-walkthrough',
+  'what-to-check-before-you-make-an-offer-in-austin': 'what-to-check-before-you-make-an-offer-in-new-york',
+}
+
 export default function ArticlePage() {
   const slug = useLocation().pathname.replace(/\/$/, '').split('/').pop() ?? ''
   const guide = GUIDES.find((item) => item.slug === slug)
@@ -254,6 +323,8 @@ export default function ArticlePage() {
   useEffect(() => {
     pageScrollTo(0)
   }, [slug])
+
+  if (MOVED[slug]) return <Navigate to={`/resources/${MOVED[slug]}`} replace />
 
   return (
     <MarketingLayout>

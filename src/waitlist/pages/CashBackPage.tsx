@@ -4,12 +4,12 @@ import { MarketingLayout } from '../MarketingLayout'
 import { PlatformStart } from './PlatformStart'
 import './CashBackPage.css'
 
-// Values come from the Figma frame "Equity / Desktop 1440" (1195:32179).
+// Values come from the Figma frame "Equity / Desktop 1440" (1860:52661).
 // One price drives every number on the page so they always agree:
-// commission 2.5%, throuly flat fee $2,500, optional consultation $750,
+// commission 2.5%, throuly flat fee $500, optional consultation $750,
 // compared with a rebate service that keeps 1% of the price.
 const COMMISSION = 0.025
-const FLAT_FEE = 2500
+const FLAT_FEE = 500
 const CONSULT = 750
 const REBATE_FEE = 0.01
 const MIN = 350000
@@ -35,9 +35,9 @@ function Calculator({ price, setPrice }: { price: number; setPrice: (n: number) 
         />
       </label>
       <div className="cb-math">
-        <p><span>Buyer agent commission, 2.5%</span><b>{money(price * COMMISSION)}</b></p>
+        <p><span>Buyer-side commission, 2.5%</span><b>{money(price * COMMISSION)}</b></p>
         <p><span>throuly flat fee</span><b>−{money(FLAT_FEE)}</b></p>
-        <p><span>Agent consultation, if used</span><b>−{money(CONSULT)}</b></p>
+        <p><span>throuly agent consult, if used</span><b>−{money(CONSULT)}</b></p>
       </div>
       <div className="cb-total"><span>Equity to you at closing</span><strong>{money(back)}</strong></div>
       <p className="cb-fine">Sample numbers. Final fees to be confirmed.</p>
@@ -59,8 +59,8 @@ export default function CashBackPage() {
           <div className="cb-container cb-hero-grid">
             <div>
               <p className="cb-kicker">Equity</p>
-              <h1>Turn your agent’s commission into equity.</h1>
-              <p className="cb-lead">The seller usually pays your agent’s commission. With throuly, most of it comes back to you at closing as equity. Use it for closing costs or keep it in your home.</p>
+              <h1>Keep more of the commission, buying or selling.</h1>
+              <p className="cb-lead">Buyers get most of the buyer-side commission back at closing, as equity or toward closing costs. Sellers pay one flat fee instead of a listing percentage, so more of the sale stays with them.</p>
               <div className="cb-actions">
                 <Link className="mkt-btn cb-btn cb-btn-ghost" to="/signup?role=buy">Start free</Link>
                 <a className="mkt-btn cb-btn cb-btn-light" href="#tours">Book a tour</a>
@@ -107,12 +107,12 @@ export default function CashBackPage() {
           <div className="cb-container cb-fees-grid">
             <div>
               <h2 className="cb-h2">Keep more than a 1% fee</h2>
-              <p className="cb-sub">Many services take 1% of the price. throuly charges one flat fee, plus a consultation only if you want an agent.</p>
+              <p className="cb-sub">Many services take 1% of the price. throuly charges one flat fee, plus a consult only if you book a throuly agent.</p>
               <p className="cb-keep">You keep {money(theirs - ours)} more equity on a {money(price)} home.</p>
               <div className="cb-bars">
                 <p><span>throuly</span><b>{money(ours)}</b></p>
                 <div className="cb-bar"><i style={{ width: `${Math.min(100, (ours / theirs) * 100)}%` }} /></div>
-                <p><span>1% rebate</span><b>{money(theirs)}</b></p>
+                <p><span>1% fee</span><b>{money(theirs)}</b></p>
                 <div className="cb-bar is-them"><i style={{ width: '100%' }} /></div>
               </div>
             </div>
@@ -137,11 +137,11 @@ export default function CashBackPage() {
           <div className="cb-container cb-tours-grid">
             <div>
               <h2 className="cb-h2">Tour on demand. No long contract.</h2>
-              <p className="cb-sub">Book a showing when you’re ready. A licensed local agent meets you there. With throuly directly, you sign nothing. If you hire an agent, they may ask you to sign a New York buyer agreement.</p>
+              <p className="cb-sub">Book a showing when you’re ready. With throuly, you sign nothing to tour.</p>
               <dl className="cb-list">
                 <div><dt>Book in minutes</dt><dd>Pick a home and a time that works for you.</dd></div>
-                <div><dt>Licensed agents only</dt><dd>Every agent is checked by throuly.</dd></div>
-                <div><dt>Pay only if you use one</dt><dd>The consultation fee applies only when you book an agent.</dd></div>
+                <div><dt>Licensed agents only</dt><dd>Every throuly agent is licensed and checked.</dd></div>
+                <div><dt>Pay only if you use one</dt><dd>The consult fee applies only when you book a throuly agent.</dd></div>
               </dl>
               <Link className="mkt-btn mkt-btn-primary cb-btn" to="/signup?role=buy">Book a tour</Link>
             </div>
@@ -149,7 +149,7 @@ export default function CashBackPage() {
               <img src="/marketing/equity-tour.jpg" alt="" loading="lazy" />
               <div className="cb-tour-row">
                 <span className="cb-date"><small>Sat</small><b>14</b></span>
-                <span className="cb-tour-text"><b>43-12 47th St, Sunnyside</b><small>Agent meets you at 11:00 AM</small></span>
+                <span className="cb-tour-text"><b>43-12 47th St, Sunnyside</b><small>Showing confirmed for 11:00 AM</small></span>
                 <span className="cb-booked">✓ Booked</span>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Eye, EyeOff, Mail, Lock, User } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { z } from "zod";
 import { SEO } from "@/components/seo/SEO";
 
@@ -20,33 +20,16 @@ const passwordSchema = z.string()
 const authSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   password: passwordSchema,
-  fullName: z.string().min(2, "Name must be at least 2 characters").optional(),
 });
-
-function getPasswordStrength(pw: string): { label: string; color: string; percent: number } {
-  let score = 0;
-  if (pw.length >= 8) score++;
-  if (pw.length >= 12) score++;
-  if (/[A-Z]/.test(pw)) score++;
-  if (/[a-z]/.test(pw)) score++;
-  if (/[0-9]/.test(pw)) score++;
-  if (/[^A-Za-z0-9]/.test(pw)) score++;
-
-  if (score <= 2) return { label: "Weak", color: "bg-destructive", percent: 33 };
-  if (score <= 4) return { label: "Medium", color: "bg-warning", percent: 66 };
-  return { label: "Strong", color: "bg-success", percent: 100 };
-}
 
 const Auth = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [isLogin, setIsLogin] = useState(searchParams.get("mode") !== "signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; fullName?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [forgotMode, setForgotMode] = useState(searchParams.get("mode") === "forgot");
   const [resetEmail, setResetEmail] = useState("");
   const [resetEmailError, setResetEmailError] = useState("");
@@ -117,14 +100,10 @@ const Auth = () => {
   }, [navigate]);
 
   const validateForm = () => {
-    const formData = isLogin 
-      ? { email, password } 
-      : { email, password, fullName };
-    
-    const result = authSchema.safeParse(formData);
+    const result = authSchema.safeParse({ email, password });
     
     if (!result.success) {
-      const fieldErrors: { email?: string; password?: string; fullName?: string } = {};
+      const fieldErrors: { email?: string; password?: string } = {};
       result.error.errors.forEach((err) => {
         const field = err.path[0] as string;
         fieldErrors[field as keyof typeof fieldErrors] = err.message;
@@ -145,55 +124,21 @@ const Auth = () => {
     setLoading(true);
 
     try {
-      if (isLogin) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-        if (error) {
-          if (error.message.includes("Invalid login credentials")) {
-            toast.error("Invalid email or password. Please try again.");
-          } else {
-            toast.error(error.message);
-          }
-          return;
+      if (error) {
+        if (error.message.includes("Invalid login credentials")) {
+          toast.error("Invalid email or password. Please try again.");
+        } else {
+          toast.error(error.message);
         }
-
-        toast.success("Welcome back!");
-      } else {
-        const redirectUrl = `${window.location.origin}/`;
-        
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: redirectUrl,
-            data: {
-              full_name: fullName,
-            },
-          },
-        });
-
-        if (error) {
-          if (error.message.includes("already registered")) {
-            toast.error("This email is already registered. Please sign in instead.");
-            setIsLogin(true);
-          } else {
-            toast.error(error.message);
-          }
-          return;
-        }
-
-        if (data?.user?.identities && data.user.identities.length === 0) {
-          toast.error("This email is already registered. Please sign in instead.");
-          setIsLogin(true);
-          return;
-        }
-
-        toast.success("Account created! You can now sign in.");
-        setIsLogin(true);
+        return;
       }
+
+      toast.success("Welcome back!");
     } catch (error: any) {
       toast.error("An unexpected error occurred. Please try again.");
     } finally {
@@ -299,8 +244,8 @@ const Auth = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Sign In or Create Account | throuly"
-        description="Sign in to your throuly account or create a free account to save affordability results and track your homebuying journey."
+        title="Sign In | throuly"
+        description="Sign in to your throuly account."
         path="/auth"
       />
       <Navbar />
@@ -313,39 +258,15 @@ const Auth = () => {
             {/* Header */}
             <div className="text-center mb-8">
               <h1 className="text-2xl font-semibold text-foreground mb-2">
-                {isLogin ? "Welcome Back" : "Create Account"}
+                Welcome Back
               </h1>
               <p className="text-muted-foreground text-sm">
-                {isLogin
-                  ? "Sign in to access your dashboard"
-                  : "Join throuly to get started"}
+                Sign in to access your dashboard
               </p>
             </div>
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
-              {!isLogin && (
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-sm text-foreground">
-                    Full Name
-                  </Label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                    <Input
-                      id="fullName"
-                      type="text"
-                      placeholder="John Doe"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="pl-10"
-                    />
-                  </div>
-                  {errors.fullName && (
-                    <p className="text-xs text-destructive">{errors.fullName}</p>
-                  )}
-                </div>
-              )}
-
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm text-foreground">
                   Email
@@ -371,15 +292,13 @@ const Auth = () => {
                   <Label htmlFor="password" className="text-sm text-foreground">
                     Password
                   </Label>
-                  {isLogin && (
-                    <button
-                      type="button"
-                      onClick={() => setForgotMode(true)}
-                      className="text-xs text-accent hover:underline"
-                    >
-                      Forgot password?
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => setForgotMode(true)}
+                    className="text-xs text-accent hover:underline"
+                  >
+                    Forgot password?
+                  </button>
                 </div>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -402,22 +321,6 @@ const Auth = () => {
                 {errors.password && (
                   <p className="text-xs text-destructive">{errors.password}</p>
                 )}
-                {!isLogin && password.length > 0 && (
-                  <div className="space-y-1">
-                    <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-300 ${getPasswordStrength(password).color}`}
-                        style={{ width: `${getPasswordStrength(password).percent}%` }}
-                      />
-                    </div>
-                    <p className={`text-xs font-medium ${
-                      getPasswordStrength(password).label === 'Weak' ? 'text-destructive' :
-                      getPasswordStrength(password).label === 'Medium' ? 'text-warning' : 'text-success'
-                    }`}>
-                      {getPasswordStrength(password).label}
-                    </p>
-                  </div>
-                )}
               </div>
 
               <Button
@@ -427,24 +330,17 @@ const Auth = () => {
                 size="lg"
                 disabled={loading}
               >
-                {loading ? "Please wait..." : isLogin ? "Sign In" : "Create Account"}
+                {loading ? "Please wait..." : "Sign In"}
               </Button>
             </form>
 
             {/* Toggle */}
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">
-                {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsLogin(!isLogin);
-                    setErrors({});
-                  }}
-                  className="text-accent hover:underline font-medium"
-                >
-                  {isLogin ? "Sign up" : "Sign in"}
-                </button>
+                Don't have an account?{" "}
+                <Link to="/?waitlist=auth" className="text-accent hover:underline font-medium">
+                  Join the waitlist
+                </Link>
               </p>
             </div>
             </>

@@ -27,8 +27,6 @@ export function ProductTabs({ active }: { active: 'scout' | 'list' | 'compass' |
       items={[
         { id: 'scout', label: 'Scout', to: '/scout' },
         { id: 'list', label: 'List', to: '/list' },
-        { id: 'compass', label: 'Compass', to: '/compass' },
-        { id: 'professionals', label: 'Professionals', to: '/professionals' },
       ]}
     />
   )

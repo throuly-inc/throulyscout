@@ -148,7 +148,7 @@ export default function PropertyDetail() {
                     <strong>Upgrade to Premium</strong> to see full address details.
                   </p>
                 </div>
-                <Link to="/pricing">
+                <Link to="/?waitlist=pricing">
                   <Button variant="accent" size="sm">Upgrade</Button>
                 </Link>
               </CardContent>
@@ -246,7 +246,7 @@ export default function PropertyDetail() {
                   ) : (
                     <div className="text-center space-y-3">
                       <p className="text-sm text-muted-foreground">Premium members unlock full property details.</p>
-                      <Link to="/pricing">
+                      <Link to="/?waitlist=pricing">
                         <Button variant="accent" className="w-full">Upgrade to Premium</Button>
                       </Link>
                     </div>

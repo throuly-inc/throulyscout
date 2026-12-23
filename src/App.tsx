@@ -9,9 +9,11 @@ import { AuthProvider } from "@/hooks/useAuth";
 import WaitlistLanding from "./waitlist/WaitlistLanding";
 import ScoutPage from "./waitlist/pages/ScoutPage";
 import ListPage from "./waitlist/pages/ListPage";
-import CompassPage from "./waitlist/pages/CompassPage";
-import ProfessionalsPage from "./waitlist/pages/ProfessionalsPage";
 import CashBackPage from "./waitlist/pages/CashBackPage";
+import ProgramsPage from "./waitlist/pages/ProgramsPage";
+import LegalPage from "./waitlist/pages/LegalPage";
+import HelpPage from "./waitlist/pages/HelpPage";
+import { NotFoundPage, PageErrorBoundary } from "./waitlist/pages/SystemPages";
 import AboutPage from "./waitlist/pages/AboutPage";
 import ResourcesPage from "./waitlist/pages/ResourcesPage";
 import ArticlePage from "./waitlist/pages/ArticlePage";
@@ -23,12 +25,10 @@ import Buyers from "./pages/Buyers";
 import HomebuyingFinancialHealth from "./pages/HomebuyingFinancialHealth";
 import HomebuyingResults from "./pages/HomebuyingResults";
 import BuyersPrograms from "./pages/BuyersPrograms";
-import TryItFree from "./pages/TryItFree";
 import Welcome from "./pages/Welcome";
 import News from "./pages/News";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
-import NotFound from "./pages/NotFound";
 import SavedScenarios from "./pages/SavedScenarios";
 import BuyersGuide from "./pages/guides/BuyersGuide";
 import InvestorsGuide from "./pages/guides/InvestorsGuide";
@@ -47,7 +47,6 @@ import ClientSavedAnalyses from "./pages/dashboards/ClientSavedAnalyses";
 import ProfileSettings from "./pages/settings/ProfileSettings";
 import AccountSettings from "./pages/settings/AccountSettings";
 import Trust from "./pages/Trust";
-import Pricing from "./pages/Pricing";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import { AIChatBot } from "./components/chat/AIChatBot";
 
@@ -58,11 +57,11 @@ function AnalyzerMarketRoute() {
   return <MarketAnalysisPage />;
 }
 
-// The waitlist marketing pages (Figma) have no chat bubble; every other page keeps it.
+// Only the older app pages have the chat bubble; the waitlist site (Figma) has none.
+const CHAT_PAGES = ["/buyers", "/homebuying-estimate", "/welcome", "/news", "/auth", "/reset-password", "/saved", "/guides", "/how-it-works", "/onboarding", "/dashboard", "/settings", "/trust", "/payment-success", "/properties"];
 function ChatBotOffLanding() {
   const { pathname } = useLocation();
-  const marketing = ["/", "/scout", "/list", "/compass", "/professionals", "/cash-back", "/equity", "/about"];
-  return marketing.includes(pathname) || pathname.startsWith("/resources") || pathname.startsWith("/analyzer") ? null : <AIChatBot />;
+  return CHAT_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ? <AIChatBot /> : null;
 }
 import { GuidedTour } from "./components/onboarding/GuidedTour";
 
@@ -81,6 +80,7 @@ const App = () => (
             <Sonner />
             <BrowserRouter>
               <ScrollToTop />
+              <PageErrorBoundary>
               <Routes>
                 {/* Public routes */}
                 <Route path="/" element={<WaitlistLanding />} />
@@ -88,15 +88,21 @@ const App = () => (
                 <Route path="/homebuying-estimate/financial-health" element={<HomebuyingFinancialHealth />} />
                 <Route path="/homebuying-estimate/results" element={<HomebuyingResults />} />
                 <Route path="/buyers/programs" element={<BuyersPrograms />} />
-                <Route path="/try-it-free" element={<TryItFree />} />
+                <Route path="/try-it-free" element={<Navigate to="/?waitlist=try-it-free" replace />} />
                 <Route path="/welcome" element={<Welcome />} />
                 <Route path="/resources" element={<ResourcesPage tab="blog" />} />
                 <Route path="/resources/glossary" element={<GlossaryPage />} />
                 <Route path="/resources/faq" element={<ResourcesPage tab="faq" />} />
                 <Route path="/resources/:slug" element={<ArticlePage />} />
                 <Route path="/list" element={<ListPage />} />
-                <Route path="/compass" element={<CompassPage />} />
-                <Route path="/professionals" element={<ProfessionalsPage />} />
+                {/* V1 is for buyers and sellers only; the agent and home pro pages come back later. */}
+                <Route path="/compass" element={<Navigate to="/" replace />} />
+                <Route path="/professionals" element={<Navigate to="/" replace />} />
+                <Route path="/programs" element={<ProgramsPage />} />
+                <Route path="/help" element={<HelpPage />} />
+                <Route path="/legal" element={<LegalPage />} />
+                <Route path="/terms" element={<Navigate to="/legal#terms" replace />} />
+                <Route path="/privacy" element={<Navigate to="/legal#privacy" replace />} />
                 <Route path="/equity" element={<CashBackPage />} />
                 <Route path="/cash-back" element={<CashBackPage />} />
                 <Route path="/about" element={<AboutPage />} />
@@ -173,15 +179,15 @@ const App = () => (
 
                 {/* Trust & security */}
                 <Route path="/trust" element={<Trust />} />
-                <Route path="/pricing" element={<Pricing />} />
                 <Route path="/payment-success" element={<PaymentSuccess />} />
 
                 {/* Property pages */}
                 <Route path="/properties/search" element={<PropertySearch />} />
                 <Route path="/properties/:id" element={<PropertyDetail />} />
 
-                <Route path="*" element={<NotFound />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
+              </PageErrorBoundary>
               <ChatBotOffLanding />
               <GuidedTour />
             </BrowserRouter>

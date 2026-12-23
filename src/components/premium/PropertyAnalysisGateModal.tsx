@@ -69,7 +69,7 @@ export function PropertyAnalysisGateModal({ open, onClose, onContinueFree }: Pro
         </div>
 
         <div className="flex flex-col gap-2">
-          <Button variant="accent" className="w-full" onClick={() => navigate("/pricing")}>
+          <Button variant="accent" className="w-full" onClick={() => navigate("/?waitlist=pricing")}>
             Upgrade Now
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>

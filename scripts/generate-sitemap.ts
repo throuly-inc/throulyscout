@@ -24,6 +24,13 @@ const entries: SitemapEntry[] = [
 
   // Segment landing pages
   { path: "/scout", lastmod: SITE_LASTMOD, changefreq: "weekly", priority: "0.9" },
+  { path: "/list", lastmod: "2026-12-22", changefreq: "weekly", priority: "0.9" },
+  { path: "/programs", lastmod: "2026-12-22", changefreq: "weekly", priority: "0.8" },
+  { path: "/equity", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.7" },
+  { path: "/about", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.6" },
+  { path: "/resources/glossary", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.6" },
+  { path: "/help", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.5" },
+  { path: "/legal", lastmod: "2026-12-22", changefreq: "monthly", priority: "0.3" },
   { path: "/how-it-works", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.7" },
   { path: "/trust", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.6" },
 
@@ -43,7 +50,6 @@ const entries: SitemapEntry[] = [
   // Resources + entry points
   { path: "/resources", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.6" },
   { path: "/news", lastmod: SITE_LASTMOD, changefreq: "weekly", priority: "0.6" },
-  { path: "/try-it-free", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.6" },
 
   // Guides (blog-style, authored by The throuly Team)
   { path: "/guides/buyers", lastmod: "2026-03-14", changefreq: "monthly", priority: "0.6" },

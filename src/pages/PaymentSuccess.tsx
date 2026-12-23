@@ -43,7 +43,7 @@ const PaymentSuccess = () => {
                   Go to Dashboard
                 </Button>
               </Link>
-              <Link to="/pricing">
+              <Link to="/">
                 <Button variant="outline" size="lg">
                   View Plans
                   <ArrowRight className="w-4 h-4 ml-2" />

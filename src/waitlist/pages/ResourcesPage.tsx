@@ -7,9 +7,9 @@ import { PlatformStart } from './PlatformStart'
 import { Shot } from './shots'
 
 type Tab = 'blog' | 'glossary' | 'faq'
-type Topic = 'All' | 'Buying' | 'Selling' | 'Investing' | 'For agents' | 'Market news'
+type Topic = 'All' | 'Buying' | 'Selling' | 'Investing' | 'Market news'
 
-const TOPICS: Topic[] = ['All', 'Buying', 'Selling', 'Investing', 'For agents', 'Market news']
+const TOPICS: Topic[] = ['All', 'Buying', 'Selling', 'Investing', 'Market news']
 const HOUSE = '/marketing/house-exterior.jpg'
 const DENVER = '/marketing/guide-denver.jpg'
 const BED = '/marketing/bedroom.jpg'
@@ -17,10 +17,10 @@ const ATLANTA = '/marketing/guide-atlanta.jpg'
 
 const POSTS = [
   {
-    slug: 'how-to-read-a-cap-rate-in-five-minutes',
-    title: 'How to read a cap rate in five minutes',
-    excerpt: 'One number tells you how hard a rental works. Here is how to find it, and when to ignore it.',
-    topic: 'Investing' as Topic,
+    slug: 'how-to-read-an-inspection-report',
+    title: 'How to read an inspection report',
+    excerpt: 'What to ask the seller to fix, and what to let go.',
+    topic: 'Buying' as Topic,
     author: 'Maya Ortiz',
     initials: 'MO',
     date: 'Sep 24, 2026',
@@ -30,8 +30,8 @@ const POSTS = [
     featured: true,
   },
   {
-    slug: 'price-your-home-right-a-denver-walkthrough',
-    title: 'Price your home right: a Denver walkthrough',
+    slug: 'price-your-home-right-a-new-york-walkthrough',
+    title: 'Price your home right: a New York walkthrough',
     excerpt: 'Three comps, one honest number, no guesswork.',
     topic: 'Buying' as Topic,
     author: '',
@@ -43,8 +43,8 @@ const POSTS = [
     featured: false,
   },
   {
-    slug: 'what-to-check-before-you-make-an-offer-in-austin',
-    title: 'What to check before you make an offer in Austin',
+    slug: 'what-to-check-before-you-make-an-offer-in-new-york',
+    title: 'What to check before you make an offer in New York',
     excerpt: 'Flood maps, HOA fees and tax bills, in that order.',
     topic: 'Buying' as Topic,
     author: '',
@@ -56,9 +56,9 @@ const POSTS = [
     featured: false,
   },
   {
-    slug: 'atlanta-rentals-where-yields-still-hold',
-    title: 'Atlanta rentals: where yields still hold',
-    excerpt: 'Five zip codes that beat the city average.',
+    slug: 'earnest-money-how-much-and-where-it-goes',
+    title: 'Earnest money: how much, and where it goes',
+    excerpt: 'How much to put down, who holds it and when you get it back.',
     topic: 'Buying' as Topic,
     author: '',
     initials: '',
@@ -76,7 +76,7 @@ const TERMS = [
   ['Escrow', 'Buying', 'A neutral third party holds funds and documents until the sale closes.'],
   ['Earnest money', 'Buying', 'A deposit that shows the seller you are serious. It counts toward your down payment.'],
   ['Equity', 'Selling', 'What your home is worth minus what you still owe on it.'],
-  ['Contingency', 'Agents', 'A condition that lets a buyer walk away, such as a failed inspection.'],
+  ['Contingency', 'Selling', 'A condition that lets a buyer walk away, such as a failed inspection.'],
   ['Closing costs', 'Buying', 'Fees paid at the end of a sale. Usually 2% to 5% of the price.'],
   ['HOA', 'Buying', 'A homeowners association sets rules and collects monthly dues.'],
   ['Appraisal', 'Buying', 'A licensed pro’s estimate of a home’s value, ordered by the lender.'],
@@ -85,12 +85,12 @@ const TERMS = [
   ['Appreciation', 'Investing', 'The rise in a property’s value over time.'],
 ]
 
-const FAQ_GROUPS = ['General', 'Buyers', 'Sellers', 'Agents', 'Pricing', 'Privacy']
+const FAQ_GROUPS = ['General', 'Buyers', 'Sellers', 'Privacy']
 const FAQS = [
   {
     group: 'General',
     q: 'What is throuly?',
-    a: 'throuly is a real estate platform with three products: Scout for buyers and investors, List for sellers, and Compass for agents.',
+    a: 'throuly is a real estate platform with two products: Scout for buyers and investors, and List for sellers.',
   },
   { group: 'General', q: 'Where does throuly work?', a: '' },
   { group: 'General', q: 'Do I need an account to browse?', a: '' },
@@ -702,8 +702,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
         .res-page .cat-buying i { background: #1570ef; }
         .res-page .cat-selling { background: #e5f6ea; color: #1d8a4c; }
         .res-page .cat-selling i { background: #1d8a4c; }
-        .res-page .cat-agents { background: #edeef2; color: #5f647c; }
-        .res-page .cat-agents i { background: #6e7698; }
         .res-page .see-all { display: flex; width: 100%; margin-top: 24px; }
         .res-page .see-all svg { flex: none; }
 

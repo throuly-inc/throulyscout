@@ -101,8 +101,8 @@ export function WaitlistModal() {
           </div>
         ) : (
           <form onSubmit={submit} noValidate={false}>
-            <h2 id="wl-title">We’re creating the Future for Real Estate Journeys</h2>
-            <p className="wl-sub">From buying and selling to finding agent we’re bringing the entire real estate journey to one place</p>
+            <h2 id="wl-title">Join the waitlist</h2>
+            <p className="wl-sub">throuly opens in New York City first. We’ll email you when it’s your turn.</p>
             <fieldset className="wl-roles">
               <legend>I’m</legend>
               <div>
@@ -127,7 +127,7 @@ export function WaitlistModal() {
             </label>
             {error && <p className="wl-error" role="alert">{error}</p>}
             <button type="submit" className="wl-primary" disabled={state === 'sending'}>{state === 'sending' ? 'Joining…' : 'Join the waitlist'}</button>
-            <p className="wl-note">Enter your email address</p>
+            <p className="wl-note">No spam. One email when we open. Leave the list any time.</p>
           </form>
         )}
       </div>

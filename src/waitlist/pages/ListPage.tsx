@@ -125,7 +125,7 @@ export default function ListPage() {
                   <Ico name="shield" />
                   Verified seller
                 </span>
-                <span>FSBO friendly. Bring an agent or don’t.</span>
+                <span>FSBO friendly. Sell it your way.</span>
               </p>
             </div>
             <div className="lst-stage">
@@ -179,13 +179,13 @@ export default function ListPage() {
           <div className="mkt-container lst-tools-grid">
             <article className="lst-tile">
               <h3>Document vault</h3>
-              <p>Your paperwork, safe and ready. Disclosures, title and inspection reports in one place.</p>
-              <img src="/marketing/list-vault.webp" alt="" width={658} height={434} />
+              <p>Disclosures, title and inspection reports in one place.</p>
+              <img src="/marketing/list-vault-v1.webp" alt="" width={578} height={434} />
             </article>
             <article className="lst-tile">
               <h3>Showing scheduler</h3>
               <p>Book visits without the stress. Buyers pick a time you have opened.</p>
-              <img src="/marketing/list-scheduler.webp" alt="" width={486} height={402} />
+              <img src="/marketing/list-scheduler-v1.webp" alt="" width={578} height={434} />
             </article>
           </div>
         </section>
@@ -303,14 +303,12 @@ const css = `
   /* the dashboard stage is 662 tall; the accepted-offer card hangs over its bottom edge */
   .lst-stage { position: relative; height: 662px; }
   .lst-stage img { position: absolute; left: 0; top: 0; }
-  /* Tools: two 708px tiles edge to edge, 24px apart, no section padding (Figma "Tools" row) */
+  /* Tools: two 628px tiles, 24px apart, no section padding (Figma "Tools" row) */
   .lst-tools { padding: 0; }
-  .lst-tools .mkt-container.lst-tools-grid { width: 100%; max-width: none; padding: 0; grid-template-columns: 708px 708px; gap: 24px; align-items: start; }
+  .lst-tools .mkt-container.lst-tools-grid { grid-template-columns: 628px 628px; gap: 24px; align-items: start; }
   .lst-tile { padding: 24px; gap: 8px; }
-  .lst-tile:first-child { height: 552px; }
-  .lst-tile:last-child { height: 520px; margin-top: 16px; }
-  .lst-tile:first-child img { width: 658px; height: 434px; }
-  .lst-tile:last-child img { width: 486px; height: 402px; }
+  .lst-tile { height: 552px; }
+  .lst-tile img { width: 578px; height: 434px; }
 }
 @media (max-width: 759px) {
   .lst-ctas { flex-direction: column; align-self: stretch; }

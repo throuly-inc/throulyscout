@@ -176,7 +176,7 @@ export default function PropertySearch() {
                   <p className="text-sm text-muted-foreground mb-4">
                     Upgrade to Premium to see all results with full addresses and seller contact info.
                   </p>
-                  <Button variant="accent" onClick={() => navigate("/pricing")}>
+                  <Button variant="accent" onClick={() => navigate("/?waitlist=pricing")}>
                     <Crown className="w-4 h-4 mr-2" />
                     View Plans
                   </Button>
@@ -279,7 +279,7 @@ function PropertyCard({ property, isPremium }: { property: Property; isPremium: 
           {!isPremium && (
             <div className="pt-2 border-t border-border mt-2">
               <button
-                onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.location.href = "/pricing"; }}
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.location.href = "/?waitlist=pricing"; }}
                 className="w-full flex items-center justify-between text-xs text-accent hover:underline"
               >
                 <span>Upgrade to Premium to unlock full details</span>

@@ -2,10 +2,10 @@ import { SiteLink as Link } from '../SiteLink'
 import { MarketingLayout } from '../MarketingLayout'
 import { PlatformStart } from './PlatformStart'
 
-// Figma "About us / Desktop 1440" (877:21782), Dec 2026.
+// Figma "About us / Desktop 1440" (1860:51953), Dec 2026.
 
-const OLD_WAY = ['Your information is the price of looking.', 'Costs show up at closing.', 'Sign with an agent before the first tour.', 'Five apps, a dozen email threads.']
-const NEW_WAY = ['Browse and ask freely, with full security. Sellers see an alias.', 'Monthly cost and cash to close on every home.', 'Tour on demand. Bring in an agent when you want one.', 'One timeline everyone follows.']
+const OLD_WAY = ['Your information is the price of looking.', 'Costs show up at closing.', 'Sign an agreement before the first tour.', 'Five apps, a dozen email threads.']
+const NEW_WAY = ['Browse and ask freely, with full security. Sellers see an alias.', 'Monthly cost and cash to close on every home.', 'Tour on demand. Nothing to sign first.', 'One timeline everyone follows.']
 
 const NUMBERS = [
   ['0', 'consumer data profiles sold to third-party marketers'],
@@ -15,15 +15,15 @@ const NUMBERS = [
 ]
 
 const ROADMAP = [
-  { when: 'Now', title: 'New York City', body: 'Buyers, sellers and agents on one deal, with real NY costs.', now: true },
-  { when: 'Next', title: 'Home pros', body: 'Inspectors and contractors booked inside the deal.' },
+  { when: 'Now', title: 'New York City', body: 'Buyers and sellers on one deal, with real NY costs.', now: true },
+  { when: 'Now', title: 'Down payment programs', body: 'NYC and NY programs you may qualify for, in your budget.' },
   { when: 'Later', title: 'More cities', body: 'State by state, with the rules of each market built in.' },
 ]
 
 const VALUES = [
   { title: 'We default to absolute privacy.', body: 'We do not auction your contact information. A zero-spam environment is our baseline structural guarantee, not a premium feature.' },
-  { title: 'We unbundle the standard.', body: 'We believe in flexible representation that benefits everyone. Consumers choose the exact expertise they need, while our independent agent partners get one platform to manage their pipeline, collaborate with clients, and operate with predictable margins.' },
-  { title: 'We automate the heavy lifting.', body: 'We use everyday AI tools to take the admin work off your plate, turning complex real estate logistics into simple steps for consumers and professionals. You always make the call.' },
+  { title: 'We unbundle the standard.', body: 'We believe buying and selling a home should be simple and private. Buyers and sellers get one platform to search, list, make offers and close, with their information kept private by default.' },
+  { title: 'We automate the heavy lifting.', body: 'We use everyday AI tools to take the admin work off your plate, turning complex real estate logistics into simple steps for buyers and sellers. You always make the call.' },
   { title: 'We protect consumer equity.', body: 'Every algorithm, tool, and feature we build is designed to maximize your direct savings and preserve your financial leverage in a high-rate market.' },
 ]
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
           <div className="mkt-container">
             <div className="ab-row">
               <p className="ab-label">The problem</p>
-              <p className="ab-manifesto">For over a decade, legacy real estate platforms have operated under a flawed model: auctioning contact data to the highest bidder to generate endless spam, while consumers and agents navigate fragmented, disconnected systems that create friction and erode equity.</p>
+              <p className="ab-manifesto">For over a decade, legacy real estate platforms have operated under a flawed model: auctioning contact data to the highest bidder to generate endless spam, while buyers and sellers navigate fragmented, disconnected systems that create friction and erode equity.</p>
             </div>
             <div className="ab-vm">
               <article className="is-dark">
@@ -60,8 +60,8 @@ export default function AboutPage() {
             <div className="ab-row">
               <p className="ab-label">How it started</p>
               <div className="ab-started">
-                <p>throuly started in New York. Buying or selling a home meant juggling listing sites, agents’ emails, lenders, attorneys and a pile of paperwork, with your information passed around along the way.</p>
-                <p>So we put the whole sale in one place. Buyers, sellers, agents and home pros work on it together in throuly, and we never sell your information.</p>
+                <p>throuly started in New York. Buying or selling a home meant juggling listing sites, listing emails, lenders, attorneys and a pile of paperwork, with your information passed around along the way.</p>
+                <p>So we put the whole sale in one place. Buyers and sellers work on it together in throuly, and we never sell your information.</p>
               </div>
             </div>
           </div>
@@ -122,10 +122,9 @@ export default function AboutPage() {
             <div className="ab-join-card">
               <div className="ab-join-text">
                 <h2>Ready to take control of your transaction?</h2>
-                <p>Free to start. No personal information needed to look around. Agents, bring your clients to one platform.</p>
+                <p>Free to start. No personal information needed to look around.</p>
                 <div className="ab-join-actions">
                   <Link className="mkt-btn mkt-btn-primary ab-btn" to="/signup">Explore the platform</Link>
-                  <Link className="mkt-btn mkt-btn-secondary ab-btn" to="/compass">Join the Compass network</Link>
                 </div>
               </div>
               <img src="/marketing/list-hero.jpg" alt="" width={560} height={336} />

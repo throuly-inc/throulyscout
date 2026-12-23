@@ -6,7 +6,8 @@ import { WaitlistModal } from './WaitlistModal'
 
 /* From 1200px up the 1440 Figma frame is scaled to fill the screen, like the Figma
    prototype, so every gap and position matches at any width with no empty sides.
-   Growth stops at 1.6x (2304px); wider screens centre it. Tablets and phones
+   Growth stops at 1.6x (2304px); on wider screens the content stays centred and the
+   section backgrounds run to the edges. Tablets and phones
    (under 1200px) keep their own layouts. */
 const DESIGN_WIDTH = 1440
 const SCALE_FROM = 1200
@@ -20,10 +21,13 @@ function useDesignScale() {
     const apply = () => {
       const w = document.documentElement.clientWidth
       if (w >= SCALE_FROM) {
-        el.style.setProperty('--mkt-zoom', String(Math.min(w / DESIGN_WIDTH, MAX_ZOOM)))
+        const zoom = Math.min(w / DESIGN_WIDTH, MAX_ZOOM)
+        el.style.setProperty('--mkt-zoom', String(zoom))
+        el.style.setProperty('--mkt-width', `${w / zoom}px`)
         el.classList.add('is-scaled')
       } else {
         el.style.removeProperty('--mkt-zoom')
+        el.style.removeProperty('--mkt-width')
         el.classList.remove('is-scaled')
       }
     }

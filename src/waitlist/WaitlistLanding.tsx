@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { MarketingLayout } from './MarketingLayout'
 import { rememberQualifyState } from './qualifyState'
-import { SiteLink } from './SiteLink'
+import { openWaitlist, SiteLink } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
 import { SEO } from '@/components/seo/SEO'
 
@@ -60,7 +60,7 @@ const STATE_PATHS: { id: string; d: string }[] = [
 ]
 
 const TICKER = [
-  { icon: 'shield', label: 'We don’t sell your data' },
+  { icon: 'shield', label: 'Your data privacy comes first' },
   { icon: 'mail', label: 'No email needed to browse' },
   { icon: 'eyeOff', label: 'Search privately, always' },
   { icon: 'phone', label: 'You choose who gets your information' },
@@ -72,24 +72,23 @@ const ARTICLES = [
     minutes: '8 min read',
     title: 'How to read an inspection report',
     body: 'What to ask the seller to fix, and what to let go.',
-    // No article page yet; points at the resources hub until one exists.
-    to: '/resources',
+    to: '/resources/how-to-read-an-inspection-report',
     image: '/marketing/house-exterior.jpg',
   },
   {
     tag: 'Buying',
     minutes: '7 min read',
-    title: 'Price your home right: a Denver walkthrough',
+    title: 'Price your home right: a New York walkthrough',
     body: 'Three comps, one honest number, no guesswork.',
-    to: '/resources/price-your-home-right-a-denver-walkthrough',
+    to: '/resources/price-your-home-right-a-new-york-walkthrough',
     image: '/marketing/guide-denver.jpg',
   },
   {
     tag: 'Buying',
     minutes: '6 min read',
-    title: 'What to check before you make an offer in Austin',
+    title: 'What to check before you make an offer in New York',
     body: 'Flood maps, HOA fees and tax bills, in that order.',
-    to: '/resources/what-to-check-before-you-make-an-offer-in-austin',
+    to: '/resources/what-to-check-before-you-make-an-offer-in-new-york',
     image: '/marketing/bedroom.jpg',
   },
   {
@@ -97,32 +96,33 @@ const ARTICLES = [
     minutes: '9 min read',
     title: 'Earnest money: how much, and where it goes',
     body: 'How much to put down, who holds it and when you get it back.',
-    to: '/resources',
+    to: '/resources/earnest-money-how-much-and-where-it-goes',
     image: '/marketing/guide-atlanta.jpg',
   },
   {
     tag: 'Buying',
-    minutes: '5 min read',
-    title: 'What a client portal should show your buyers',
-    body: 'Fewer “any update?” texts, more closed deals.',
-    // No article page yet; points at the resources hub until one exists.
-    to: '/resources',
-    image: '/marketing/house-exterior.jpg',
+    minutes: '6 min read',
+    title: 'How to make an offer without giving out your information',
+    body: 'How an alias offer works on throuly, step by step.',
+    to: '/resources/how-to-make-an-offer-without-giving-out-your-phone-number',
+    image: '/marketing/scout-house-1.jpg',
   },
 ]
 
-const FAQS = [
+type Faq = { q: string; a: string }
+
+const FAQS: Faq[] = [
   {
     q: 'Do I need an account to browse?',
     a: 'No. You can search listings, check the numbers and use the Analyzer without signing up. You only make an account to save homes or reach out.',
   },
   {
     q: 'Who sees my information?',
-    a: 'Only the people you allow. Sellers see a private alias. Your name, phone, email, and balances stay hidden. An agent sees your number only if you tap Allow.',
+    a: 'Only the people you allow. Sellers see a private alias. Your name, phone, email and balances stay hidden until you choose to share them.',
   },
   {
     q: 'How is throuly different from other property sites?',
-    a: 'Most property sites sell your details to the first agent who pays. We built throuly the other way round. You browse and ask questions without handing over your phone or email, and you choose who reaches you.',
+    a: 'Most property sites sell your details to whoever pays. We built throuly the other way round. You browse and ask questions without handing over your phone or email, and you choose who reaches you.',
   },
   {
     q: 'Is throuly available in my state?',
@@ -151,26 +151,10 @@ const QUOTES = [
   },
   {
     quote:
-      'My clients stopped texting me for updates. They open the timeline and see exactly where the deal stands.',
+      'I listed on List and saw every offer side by side. Buyers messaged me inside throuly, so my information stayed private.',
     initials: 'PN',
     name: 'Priya Nair',
-    meta: 'Agent in Brooklyn on Compass',
-    role: 'Compass',
-    tone: 'compass',
-  },
-  {
-    quote: 'Yield and cap rate are right on the listing. I ruled out ten homes in one afternoon.',
-    initials: 'MT',
-    name: 'Marcus Tate',
-    meta: 'Investor, Queens NY',
-    role: 'Scout',
-    tone: 'scout',
-  },
-  {
-    quote: 'Seeing every offer side by side made the decision obvious. No spreadsheets, no guessing.',
-    initials: 'EG',
-    name: 'Elena Gomez',
-    meta: 'Seller, Brooklyn NY',
+    meta: 'Seller in Brooklyn on List',
     role: 'List',
     tone: 'list',
   },
@@ -682,7 +666,7 @@ const HOW_TABS = [
     lead: 'Browse live listings with real-time status. Filter by what actually matters. Send a private inquiry without handing over your phone number. See the deal timeline the moment you make an offer.',
     steps: [
       { title: 'Search without sharing your information', body: 'Sellers see Buyer 7Q4K, not your name.' },
-      { title: 'Tour on demand', body: 'Book a showing. A licensed agent meets you at the home.' },
+      { title: 'Tour on demand', body: 'Book a showing in a few taps.' },
       { title: 'Place an offer under your alias', body: 'See the monthly cost and cash to close first.' },
       { title: 'Close and get your keys', body: 'Offer, inspection and closing, all tracked in one place.' },
     ],
@@ -698,28 +682,6 @@ const HOW_TABS = [
       { title: 'One shared timeline', body: 'Follow the deal step by step to closing.' },
     ],
   },
-  {
-    label: 'Agents',
-    title: 'How agents run every deal',
-    lead: 'Keep clients, deals and tasks in one place. Clients see where they stand, and everyone follows one shared timeline.',
-    steps: [
-      { title: 'Client portal', body: 'Keep clients, deals and tasks in one place.' },
-      { title: 'Deal timeline', body: 'Clients see where they stand without texting you.' },
-      { title: 'Shared tasks', body: 'Everyone follows one shared timeline.' },
-      { title: 'Get booked in your state', body: 'Showings and requests come to you from buyers nearby.' },
-    ],
-  },
-  {
-    label: 'Home pros',
-    title: 'How home pros get booked',
-    lead: 'Inspectors and repair pros are booked inside the deal and paid when the work is done.',
-    steps: [
-      { title: 'Booked when an offer is accepted', body: 'Buyers book you inside their deal.' },
-      { title: 'Upload the report once', body: 'The buyer and agent see it straight away.' },
-      { title: 'Quote the fixes it flags', body: 'Send a quote for the repairs the report found.' },
-      { title: 'Paid when the work is done', body: 'Pay is held until the client confirms.' },
-    ],
-  },
 ] as const
 
 const HERO_HOMES = [
@@ -728,10 +690,12 @@ const HERO_HOMES = [
   { cls: 'h3', price: '$530,000', meta: '3 bd · 2 ba · Astoria', img: '/marketing/bedroom.jpg' },
 ] as const
 
-const PROS = [
-  { title: 'Carpenters and builders', body: 'Doors, floors, stairs and small renovations after you move in.', stat: '1 day', unit: 'to get a quote', img: '/marketing/pros-carpenter.jpg' },
-  { title: 'Plumbers and electricians', body: 'Leaks, boilers, wiring and outlets the inspection flagged.', stat: '2 days', unit: 'to get paid out', img: '/marketing/pros-plumber.jpg' },
+const PROGRAMS = [
+  { title: 'SONYMA Down Payment Assistance Loan', body: '0% interest, no monthly payment, forgiven after 10 years. Used with a SONYMA mortgage.', stat: '$15K', unit: 'max, or 3% of price', img: '/marketing/program-dpal.webp' },
+  { title: 'SONYMA DPAL Plus', body: 'Extra help for lower-income buyers using a SONYMA mortgage, while funds last.', stat: '$30K', unit: 'max for eligible buyers', img: '/marketing/program-dpal-plus.webp' },
 ] as const
+
+const PROGRAM_STEPS = ['Check your readiness', 'Homebuyer class', 'Pre-approval', 'Apply with a lender', 'Funds at closing']
 
 const COMPARE_RIVALS = [
   { name: 'Search sites', kind: 'Listings and ads' },
@@ -742,14 +706,14 @@ const COMPARE_RIVALS = [
 
 // Each row's rivals follow COMPARE_RIVALS order; throuly is yes on every row.
 const COMPARE_ROWS = [
-  { title: 'Full help or pay per step', sub: 'Choose an agent, or only the help you need', rivals: [false, false, false, false] },
-  { title: 'List your home on the MLS', sub: 'Reach every buyer and agent', rivals: [true, false, true, true] },
+  { title: 'Every step in one place', sub: 'From first search to closing day', rivals: [false, false, false, false] },
+  { title: 'List your home on the MLS', sub: 'Reach every buyer', rivals: [true, false, true, true] },
   { title: 'Data Privacy is prioritized', sub: 'No spam calls or texts', rivals: [false, true, true, false] },
   { title: 'Buyers to sellers direct communication', sub: 'No forced middleman', rivals: [false, false, false, true] },
   { title: 'A guided road map', sub: 'Smart steps from search to keys', rivals: [false, true, true, false] },
   { title: 'Compare offers side by side', sub: 'With net proceeds for each', rivals: [false, false, false, false] },
   { title: 'One Platform for the entire transaction', sub: 'Not five different apps', rivals: [false, false, false, false] },
-  { title: 'Expert help only when you need it', sub: 'Agents and home pros on demand', rivals: [false, false, false, false] },
+  { title: 'Down payment program finder', sub: 'See NYC and NY programs you may qualify for', rivals: [false, false, false, false] },
 ]
 
 function Mark({ yes }: { yes: boolean }) {
@@ -762,20 +726,127 @@ function Mark({ yes }: { yes: boolean }) {
 
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 
-export default function Landing() {
-  const house = useImage('/marketing/house-exterior.jpg')
-  const per = useColumns()
-  const [howTab, setHowTab] = useState(0)
-  const [howStep, setHowStep] = useState(0)
-  const [rival, setRival] = useState(0)
-  const [cashPrice, setCashPrice] = useState(525000)
-  const articleRow = useCarousel(ARTICLES.length, per)
+export function QualifySection() {
+  return (
+    <section className="lp-section">
+      <div className="mkt-container lp-split lp-qualify-split">
+        <div>
+          <h2 className="lp-h2">Find out what you qualify for in New York City</h2>
+          <p className="lp-lead">
+            Answer a few questions once. Scout works out your budget, monthly cost and the programs
+            you can use<span className="lp-from-desk">, before you talk to anyone</span>.
+          </p>
+          <ol className="lp-qualify">
+            <li>
+              <span>1</span>
+              <div>
+                <strong>Tell us about your finances</strong>
+                <p>Income, savings and debts. Nothing is shared without your say.</p>
+              </div>
+            </li>
+            <li>
+              <span>2</span>
+              <div>
+                <strong>Review your potential budget</strong>
+                <p>Price range, cash to close and a true monthly cost.</p>
+              </div>
+            </li>
+            <li>
+              <span>3</span>
+              <div>
+                <strong>Match with homes that fit</strong>
+                <p>Only homes you can afford, ranked by how well they fit.</p>
+              </div>
+            </li>
+          </ol>
+          <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-from-desk-flex">
+            <ArrowLink>Get started</ArrowLink>
+          </SiteLink>
+        </div>
+        <UsMap />
+        <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-until-desk-flex">
+          <ArrowLink>Get started</ArrowLink>
+        </SiteLink>
+      </div>
+    </section>
+  )
+}
+
+export function FaqSection({ items }: { items: Faq[] }) {
   const [openFaqs, setOpenFaqs] = useState<number[]>([0])
   const [helpful, setHelpful] = useState<Record<number, 'up' | 'down' | undefined>>({})
+
+  return (
+    <section className="lp-section lp-faq-band">
+      <div className="mkt-container lp-faq">
+        <div>
+          <h2 className="lp-h2">FAQ</h2>
+          <p className="lp-lead">
+            Still unsure? <span className="lp-from-desk">Talk to a real person. </span>We usually reply
+            within one business day.
+          </p>
+          <a className="mkt-btn mkt-btn-secondary lp-btn lp-btn-outline lp-faq-cta lp-from-desk-flex" href="mailto:info@throuly.com">
+            <ArrowLink icon="arrow">Contact us</ArrowLink>
+          </a>
+        </div>
+        <div className="lp-accordion">
+          {items.map((item, i) => {
+            const open = openFaqs.includes(i)
+            return (
+              <div key={item.q} className={open ? 'is-open' : undefined}>
+                <button
+                  type="button"
+                  className="lp-faq-q"
+                  aria-expanded={open}
+                  onClick={() => setOpenFaqs((list) => (open ? list.filter((n) => n !== i) : [...list, i]))}
+                >
+                  {item.q}
+                  <span aria-hidden="true">
+                    <Icon name={open ? 'minus' : 'plus'} size={open ? 16 : 20} />
+                  </span>
+                </button>
+                <div className="lp-answer-wrap" {...(open ? {} : { inert: "" })}>
+                  <div className="lp-answer">
+                    <p>{item.a}</p>
+                    <div className="lp-helpful">
+                      <span>Was this helpful?</span>
+                      <button
+                        type="button"
+                        aria-label="Yes, this was helpful"
+                        aria-pressed={helpful[i] === 'up'}
+                        onClick={() => setHelpful((h) => ({ ...h, [i]: 'up' }))}
+                      >
+                        <Icon name="thumbUp" size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="No, this was not helpful"
+                        aria-pressed={helpful[i] === 'down'}
+                        onClick={() => setHelpful((h) => ({ ...h, [i]: 'down' }))}
+                      >
+                        <Icon name="thumbDown" size={16} />
+                      </button>
+                      {helpful[i] ? <em>Thanks — that helps.</em> : null}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <a className="mkt-btn mkt-btn-secondary lp-btn lp-btn-outline lp-faq-cta lp-until-desk-flex" href="mailto:info@throuly.com">
+          <ArrowLink icon="arrow">Contact us</ArrowLink>
+        </a>
+      </div>
+    </section>
+  )
+}
+
+export function NewsletterSection() {
   const [email, setEmail] = useState('')
   const [joined, setJoined] = useState(false)
-
   const [newsError, setNewsError] = useState('')
+
   async function onNews(e: FormEvent) {
     e.preventDefault()
     setNewsError('')
@@ -787,16 +858,140 @@ export default function Landing() {
     }
   }
 
+  return (
+    <section className="lp-section lp-news-section">
+      <div className="mkt-container">
+        <div className="lp-news">
+          <h2 className="lp-h2">
+            Be the first to know. Be the first to enter the market. Be the first to sell.
+          </h2>
+          <p>
+            Subscribe to the throuly newsletter and join buyers and sellers already using throuly
+            to close with confidence.
+          </p>
+          {joined ? (
+            <p className="lp-news-ok" role="status">
+              You’re on the list. We’ll send one email a week to {email}. Unsubscribe any time.
+            </p>
+          ) : (
+            <form className="lp-news-form" onSubmit={onNews}>
+              <label className="lp-sr" htmlFor="news-email">
+                Email
+              </label>
+              <Icon name="mail" size={20} />
+              <input
+                id="news-email"
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button type="submit" className="mkt-btn mkt-btn-primary lp-btn">
+                Subscribe
+              </button>
+            </form>
+          )}
+          {newsError && <p className="lp-news-note" role="alert">{newsError}</p>}
+          <p className="lp-news-note">One email a week. Unsubscribe any time.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* Down payment programs: the same photo cards sit on the home page and at the top of /programs. */
+export function ProgramsSection({ page = false }: { page?: boolean }) {
+  const Title = page ? 'h1' : 'h2'
+  return (
+    <section className={`lp-section lp-pros${page ? ' is-page' : ''}`}>
+      <div className="mkt-container">
+        <div className="lp-pros-head">
+          <div>
+            <p className="lp-pros-kicker">{page ? 'Programs' : 'Down payment programs'}</p>
+            <Title className="lp-h2">{page ? 'Down payment programs in New York' : 'Down payment help, in one place'}</Title>
+            <p className="lp-lead">
+              New York City and New York State programs can cover part of your down payment or closing costs. See what
+              you may qualify for, then plan for it in Scout.
+            </p>
+          </div>
+          <div className="lp-pros-actions">
+            {page ? (
+              <>
+                <SiteLink to="#waitlist" className="mkt-btn lp-btn lp-btn-light">Check your readiness</SiteLink>
+                <SiteLink to="/scout" className="mkt-btn lp-btn lp-btn-ghost">Browse homes</SiteLink>
+              </>
+            ) : (
+              <>
+                <SiteLink to="/programs" className="mkt-btn lp-btn lp-btn-light">See programs</SiteLink>
+                <SiteLink to="#waitlist" className="mkt-btn lp-btn lp-btn-ghost">Check your readiness</SiteLink>
+              </>
+            )}
+          </div>
+        </div>
+        <div className="lp-pros-grid">
+          <article className="lp-pro lp-pro-main">
+            <img src="/marketing/program-homefirst.webp" alt="" loading="lazy" />
+            <div className="lp-pro-body">
+              <div>
+                <h3>HomeFirst Down Payment Assistance</h3>
+                <p>
+                  First-time buyers in the five boroughs can get a forgivable loan toward the down payment or closing
+                  costs. Run by NYC HPD.
+                </p>
+              </div>
+              <span className="lp-pro-stat is-boxed"><b>$100K</b><small>max, or 20% of price</small></span>
+            </div>
+          </article>
+          {PROGRAMS.map((program) => (
+            <article key={program.title} className="lp-pro lp-pro-side">
+              <img src={program.img} alt="" loading="lazy" />
+              <div className="lp-pro-body">
+                <div>
+                  <h3>{program.title}</h3>
+                  <p>{program.body}</p>
+                </div>
+                <span className="lp-pro-stat"><b>{program.stat}</b><small>{program.unit}</small></span>
+              </div>
+            </article>
+          ))}
+        </div>
+        <ol className="lp-pros-steps">
+          {PROGRAM_STEPS.map((step, i) => (
+            <li key={step} className={i === PROGRAM_STEPS.length - 1 ? 'is-last' : undefined}><span>{i + 1}</span>{step}</li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+export default function Landing() {
+  const house = useImage('/marketing/house-exterior.jpg')
+  const per = useColumns()
+  const [howTab, setHowTab] = useState(0)
+  const [howStep, setHowStep] = useState(0)
+  const [rival, setRival] = useState(0)
+  const [cashPrice, setCashPrice] = useState(525000)
+  const articleRow = useCarousel(ARTICLES.length, per)
+  // /?waitlist=<source> opens the popup, for links that used to go to sign-up or pricing.
+  useEffect(() => {
+    const source = new URLSearchParams(window.location.search).get('waitlist')
+    if (source) openWaitlist(source)
+  }, [])
+
   const shown = (row: { pos: number }, i: number) => i >= row.pos && i < row.pos + per
 
   return (
     <MarketingLayout>
       <SEO
         title="throuly — One platform. Every transaction."
-        description="Search, sell or represent from one place, without handing out your information. throuly opens in New York City first. Join the waitlist."
+        description="Buy or sell from one place, without handing out your information. throuly opens in New York City first. Join the waitlist."
         path="/"
       />
-      <style>{css}</style>
+      <style>{landingCss}</style>
       <div className="lp">
         <section className="lp-hero">
           <div className="mkt-container">
@@ -805,7 +1000,7 @@ export default function Landing() {
                 <h1 className="lp-h1">One platform. Every transaction.</h1>
                 <p className="lp-subhead">Choose the information you share.</p>
                 <p className="lp-lead">
-                  Search, sell or represent from one place, without handing out your information. Transact in
+                  Search, buy or sell from one place, without handing out your information. Transact in
                   confidence with throuly.
                 </p>
                 <div className="lp-actions">
@@ -855,7 +1050,6 @@ export default function Landing() {
               <div className="lp-roles">
                 <Role to="/scout" tone="buy" kicker="I’m buying" name="Scout" sub="Search with real numbers." />
                 <Role to="/list" tone="sell" kicker="I’m selling" name="List" sub="Reach serious buyers." />
-                <Role to="/compass" tone="agent" kicker="I’m an agent" name="Compass" sub="Run every deal in one place." />
               </div>
             </div>
           </div>
@@ -872,7 +1066,7 @@ export default function Landing() {
           </div>
         </div>
         <p className="lp-sr">
-          We don’t sell your data. No email needed to browse. Search privately, always. You choose who
+          Your data privacy comes first. No email needed to browse. Search privately, always. You choose who
           gets your information.
         </p>
 
@@ -880,13 +1074,13 @@ export default function Landing() {
           <div className="mkt-container lp-eco-grid">
             <div className="lp-eco-copy">
               <p className="lp-eco-kicker"><i /> One platform, every transaction</p>
-              <h2 className="lp-h2">All parties included, in one deal.</h2>
+              <h2 className="lp-h2">Buyers and sellers, in one deal.</h2>
               <p className="lp-lead">
-                Buyers, sellers, agents and home pros work from the same steps. Your information stays private until
-                you share it.
+                Buyers and sellers work from the same steps, with throuly agents and throuly pros there when you need
+                them. Your information stays private until you share it.
               </p>
               <dl className="lp-eco-stats">
-                <div><dt>4</dt><dd>sides</dd></div>
+                <div><dt>2</dt><dd>sides</dd></div>
                 <div><dt>1</dt><dd>shared deal</dd></div>
                 <div><dt>0</dt><dd>data sold</dd></div>
               </dl>
@@ -898,7 +1092,7 @@ export default function Landing() {
                 See how it works
               </button>
             </div>
-            <img className="lp-eco-figure" src="/marketing/landing-shared-deal.webp" alt="Buyers, sellers, agents and home pros around one shared throuly deal" width={760} height={620} />
+            <img className="lp-eco-figure" src="/marketing/landing-hub-v1.webp" alt="Buyers and sellers around one shared throuly deal, with throuly agents and throuly pros on hand" width={760} height={620} />
           </div>
         </section>
 
@@ -932,7 +1126,7 @@ export default function Landing() {
                 {
                   icon: 'flag',
                   title: 'One timeline for everyone',
-                  body: 'Buyer, seller and agent follow the same deal, step by step.',
+                  body: 'Buyer and seller follow the same deal, step by step.',
                 },
               ].map((reason) => (
                 <article key={reason.title} className="lp-reason">
@@ -947,96 +1141,6 @@ export default function Landing() {
                 <ArrowLink>Try for free</ArrowLink>
               </SiteLink>
             </div>
-          </div>
-        </section>
-
-        <section className="lp-section">
-          <div className="mkt-container lp-split lp-qualify-split">
-            <div>
-              <h2 className="lp-h2">Find out what you qualify for in New York City</h2>
-              <p className="lp-lead">
-                Answer a few questions once. Scout works out your budget, monthly cost and the programs
-                you can use<span className="lp-from-desk">, before you talk to anyone</span>.
-              </p>
-              <ol className="lp-qualify">
-                <li>
-                  <span>1</span>
-                  <div>
-                    <strong>Tell us about your finances</strong>
-                    <p>Income, savings and debts. Nothing is shared without your say.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>2</span>
-                  <div>
-                    <strong>Review your potential budget</strong>
-                    <p>Price range, cash to close and a true monthly cost.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>3</span>
-                  <div>
-                    <strong>Match with homes that fit</strong>
-                    <p>Only homes you can afford, ranked by how well they fit.</p>
-                  </div>
-                </li>
-              </ol>
-              <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-from-desk-flex">
-                <ArrowLink>Get started</ArrowLink>
-              </SiteLink>
-            </div>
-            <UsMap />
-            <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary lp-btn lp-until-desk-flex">
-              <ArrowLink>Get started</ArrowLink>
-            </SiteLink>
-          </div>
-        </section>
-
-        <section className="lp-section lp-pros">
-          <div className="mkt-container">
-            <div className="lp-pros-head">
-              <div>
-                <p className="lp-pros-kicker">throuly Professionals</p>
-                <h2 className="lp-h2">Inspectors and repair pros, inside your deal</h2>
-                <p className="lp-lead">
-                  Book an inspection, fix what it finds and pay when the work is done. Every pro is licensed,
-                  insured and checked, and they only see your alias.
-                </p>
-              </div>
-              <div className="lp-pros-actions">
-                <SiteLink to="/scout" className="mkt-btn lp-btn lp-btn-light">Find a pro</SiteLink>
-                <SiteLink to="/professionals" className="mkt-btn lp-btn lp-btn-ghost">Join as a pro</SiteLink>
-              </div>
-            </div>
-            <div className="lp-pros-grid">
-              <article className="lp-pro lp-pro-main">
-                <img src="/marketing/pros-inspector.jpg" alt="An inspector's tablet checklist on a hallway floor" loading="lazy" />
-                <div className="lp-pro-body">
-                  <div>
-                    <h3>Home inspectors</h3>
-                    <p>Book before you sign. Your report comes back in 24 hours, shared with you and your agent.</p>
-                  </div>
-                  <span className="lp-pro-stat is-boxed"><b>24 hrs</b><small>to your report</small></span>
-                </div>
-              </article>
-              {PROS.map((pro) => (
-                <article key={pro.title} className="lp-pro lp-pro-side">
-                  <img src={pro.img} alt="" loading="lazy" />
-                  <div className="lp-pro-body">
-                    <div>
-                      <h3>{pro.title}</h3>
-                      <p>{pro.body}</p>
-                    </div>
-                    <span className="lp-pro-stat"><b>{pro.stat}</b><small>{pro.unit}</small></span>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <ol className="lp-pros-steps">
-              {['Offer accepted', 'Inspection booked', 'Report flags a fix', 'Pro sends a quote', 'Work done, paid'].map((step, i) => (
-                <li key={step} className={i === 4 ? 'is-last' : undefined}><span>{i + 1}</span>{step}</li>
-              ))}
-            </ol>
           </div>
         </section>
 
@@ -1060,9 +1164,9 @@ export default function Landing() {
                   />
                 </label>
                 <div className="lp-cash-math">
-                  <p><span>Buyer agent commission, 2.5%</span><b>{money(cashPrice * 0.025)}</b></p>
+                  <p><span>Buyer-side commission, 2.5%</span><b>{money(cashPrice * 0.025)}</b></p>
                   <p><span>throuly flat fee</span><b>−$500</b></p>
-                  <p><span>Agent consultation, if used</span><b>−$750</b></p>
+                  <p><span>throuly agent consult, if used</span><b>−$750</b></p>
                 </div>
                 <div className="lp-cash-total"><span>Equity to you at closing</span><strong>{money(Math.max(0, cashPrice * 0.025 - 1250))}</strong></div>
                 <p className="lp-cash-fine">Sample numbers. Final fees to be confirmed.</p>
@@ -1070,8 +1174,8 @@ export default function Landing() {
             </div>
             <div className="lp-cash-copy">
               <p className="lp-cash-kicker">Equity</p>
-              <h2 className="lp-h2">Turn your agent’s commission into equity.</h2>
-              <p className="lp-lead">Most of your agent’s commission comes back to you as equity. Use it for closing costs, or keep it in your home.</p>
+              <h2 className="lp-h2">Keep more of the commission, buying or selling.</h2>
+              <p className="lp-lead">Buying? Most of the buyer-side commission comes back to you as equity. Selling? One flat fee instead of a percentage, so more of the sale stays with you.</p>
               <div className="lp-cash-facts">
                 <div><strong>1 fee</strong><span>Flat, not 1% of the price</span></div>
                 <div><strong>0</strong><span>Contracts to tour with throuly</span></div>
@@ -1079,7 +1183,7 @@ export default function Landing() {
               </div>
               <p className="lp-cash-versus"><i /> {money(cashPrice * 0.01 - 1250)} more equity than a 1% fee service on a {money(cashPrice)} home.</p>
               <div className="lp-cash-actions">
-                <SiteLink to="/cash-back" className="mkt-btn mkt-btn-primary lp-btn">See your equity</SiteLink>
+                <SiteLink to="/equity" className="mkt-btn mkt-btn-primary lp-btn">See your equity</SiteLink>
                 <button
                   type="button"
                   className="mkt-btn mkt-btn-secondary lp-btn lp-btn-outline"
@@ -1091,6 +1195,8 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <ProgramsSection />
 
         <section className="lp-section lp-compare">
           <div className="mkt-container">
@@ -1135,6 +1241,7 @@ export default function Landing() {
                 </tbody>
               </table>
             </div>
+            <p className="lp-compare-note">Based on what each service shows on its public website in November 2026.</p>
           </div>
         </section>
 
@@ -1184,7 +1291,7 @@ export default function Landing() {
               <div className="lp-how-preview">
                 {howTab === 0 ? (
                   <SiteLink to="/scout" className="lp-how-video" aria-label="See how throuly works: a walkthrough of Scout, from search to keys">
-                    <img src="/marketing/landing-how-preview.webp" alt="" width={774} height={560} />
+                    <img src="/marketing/landing-how-v1.webp" alt="" width={774} height={560} />
                   </SiteLink>
                 ) : house ? (
                   <img className="lp-how-photo" src="/marketing/house-exterior.jpg" alt="A modern two-story house" />
@@ -1195,6 +1302,8 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <QualifySection />
 
         <section className="lp-section lp-numbers">
           <div className="mkt-container lp-split lp-numbers-split">
@@ -1303,73 +1412,12 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="lp-section lp-faq-band">
-          <div className="mkt-container lp-faq">
-            <div>
-              <h2 className="lp-h2">FAQ</h2>
-              <p className="lp-lead">
-                Still unsure? <span className="lp-from-desk">Talk to a real person. </span>We usually reply
-                within one business day.
-              </p>
-              <a className="mkt-btn mkt-btn-secondary lp-btn lp-btn-outline lp-faq-cta lp-from-desk-flex" href="mailto:info@throuly.com">
-                <ArrowLink icon="arrow">Contact us</ArrowLink>
-              </a>
-            </div>
-            <div className="lp-accordion">
-              {FAQS.map((item, i) => {
-                const open = openFaqs.includes(i)
-                return (
-                  <div key={item.q} className={open ? 'is-open' : undefined}>
-                    <button
-                      type="button"
-                      className="lp-faq-q"
-                      aria-expanded={open}
-                      onClick={() => setOpenFaqs((list) => (open ? list.filter((n) => n !== i) : [...list, i]))}
-                    >
-                      {item.q}
-                      <span aria-hidden="true">
-                        <Icon name={open ? 'minus' : 'plus'} size={open ? 16 : 20} />
-                      </span>
-                    </button>
-                    <div className="lp-answer-wrap" {...(open ? {} : { inert: "" })}>
-                      <div className="lp-answer">
-                        <p>{item.a}</p>
-                        <div className="lp-helpful">
-                          <span>Was this helpful?</span>
-                          <button
-                            type="button"
-                            aria-label="Yes, this was helpful"
-                            aria-pressed={helpful[i] === 'up'}
-                            onClick={() => setHelpful((h) => ({ ...h, [i]: 'up' }))}
-                          >
-                            <Icon name="thumbUp" size={16} />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="No, this was not helpful"
-                            aria-pressed={helpful[i] === 'down'}
-                            onClick={() => setHelpful((h) => ({ ...h, [i]: 'down' }))}
-                          >
-                            <Icon name="thumbDown" size={16} />
-                          </button>
-                          {helpful[i] ? <em>Thanks — that helps.</em> : null}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-            <a className="mkt-btn mkt-btn-secondary lp-btn lp-btn-outline lp-faq-cta lp-until-desk-flex" href="mailto:info@throuly.com">
-              <ArrowLink icon="arrow">Contact us</ArrowLink>
-            </a>
-          </div>
-        </section>
+        <FaqSection items={FAQS} />
 
         <section className="lp-section lp-stories">
           <div className="mkt-container">
             <h2 className="lp-h2">Real moves, on their own terms.</h2>
-            <p className="lp-lead">Buyers, sellers and agents in New York on what changed for them.</p>
+            <p className="lp-lead">Buyers and sellers in New York on what changed for them.</p>
             <div className="lp-stories-grid">
               <figure className="lp-story-main">
                 <picture><source media="(max-width: 1199px)" srcSet="/marketing/testimonial-featured-wide.webp" /><img src="/marketing/testimonial-featured.webp" alt="" loading="lazy" /></picture>
@@ -1396,49 +1444,11 @@ export default function Landing() {
                 </figure>
               ))}
             </div>
+            <p className="lp-stories-note">Sample quotes.</p>
           </div>
         </section>
 
-        <section className="lp-section lp-news-section">
-          <div className="mkt-container">
-            <div className="lp-news">
-              <h2 className="lp-h2">
-                Be the first to know. Be the first to enter the market. Be the first to sell.
-              </h2>
-              <p>
-                Subscribe to the throuly newsletter and join buyers, sellers and agents already using
-                throuly to close with confidence.
-              </p>
-              {joined ? (
-                <p className="lp-news-ok" role="status">
-                  You’re on the list. We’ll send one email a week to {email}. Unsubscribe any time.
-                </p>
-              ) : (
-                <form className="lp-news-form" onSubmit={onNews}>
-                  <label className="lp-sr" htmlFor="news-email">
-                    Email
-                  </label>
-                  <Icon name="mail" size={20} />
-                  <input
-                    id="news-email"
-                    type="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                  <button type="submit" className="mkt-btn mkt-btn-primary lp-btn">
-                    Subscribe
-                  </button>
-                </form>
-              )}
-              {newsError && <p className="lp-news-note" role="alert">{newsError}</p>}
-              <p className="lp-news-note">One email a week. Unsubscribe any time.</p>
-            </div>
-          </div>
-        </section>
+        <NewsletterSection />
       </div>
       <div className="lp-sticky" role="complementary" aria-label="Get started">
         <div>
@@ -1455,7 +1465,7 @@ export default function Landing() {
 
 // Values follow the Figma landing frame (Desktop 1440) and the throuly design system:
 // Geist, 80px margins / 1280 container, sections 120px apart, 8px button corners, 24px card corners.
-const css = `
+export const landingCss = `
 .lp {
   color: #000929;
   background: #fff;
@@ -2452,7 +2462,7 @@ const css = `
 .lp .lp-cash-facts div { color: #000929; }
 .lp .lp-cash .mkt-btn-primary { background: #fff; border-color: #fff; color: #000929; -webkit-text-fill-color: #000929; }
 .lp .lp-cash .mkt-btn.lp-btn-outline { background: #fff; border-color: #fff; color: #000929; -webkit-text-fill-color: #000929; }
-.lp .lp-pros { background: #fff; color: #000929; }
+.lp .lp-pros { background: #f7f7fc; color: #000929; }
 .lp .lp-pros .lp-h2 { color: #000929; }
 .lp .lp-pros .lp-lead { color: #5f647c; }
 .lp .lp-pros-kicker { color: #5f647c; }
@@ -2754,7 +2764,7 @@ const css = `
 /* Phones: the diagram has empty space on both sides, so it is drawn wider and that space is cropped off */
 /* When the equity section stacks, the heading and text come first, then the Equity applied card */
 @media (max-width: 999px) { .lp .lp-cash-copy { order: -1; } }
-@media (max-width: 759px) { .lp .lp-eco-figure { width: 148%; max-width: none; margin: 0 0 0 -24%; } }
+@media (max-width: 759px) { .lp .lp-eco-figure { width: 132%; max-width: none; margin: 0 0 0 -16%; } }
 .lp .lp-eco-kicker { height: 36px; margin: 0 0 20px !important; padding: 6px 12px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 24px; font-weight: 500; }
 .lp .lp-eco .lp-lead { margin-top: 20px; color: #bfc7db; font-size: 18px; line-height: 28px; }
 .lp .lp-eco-stats { margin: 20px 0; padding: 16px 0; border: 1px solid #e5e6ea; border-radius: 18px; }
@@ -2890,5 +2900,44 @@ const css = `
 @media (max-width: 759px) {
   /* Why people choose throuly: space between the heading and Try for free */
   .mkt-root .lp .lp-why a.lp-why-cta { margin-top: 24px; }
+}
+
+/* V1 launch: two roles, two tabs, down payment programs (Figma 1860:53145, 1864:8690) */
+.lp-stories-note { margin-top: 24px !important; color: #5f647c; font-size: 12px; line-height: 16px; }
+.lp .lp-how-tabs { width: fit-content; max-width: 100%; padding: 6px; gap: 4px; }
+.lp .lp-how-tabs button { min-height: 44px; padding: 0 16px; }
+.lp .lp-pros-kicker { color: #000929; }
+.lp .lp-pro { border: 0; }
+.lp .lp-pro-stat b { color: #000929; }
+@media (max-width: 1199px) {
+  .lp .lp-pro-side .lp-pro-body { flex: 1; min-width: 0; padding: 20px 16px; }
+  .lp .lp-pro-side .lp-pro-stat { flex-wrap: wrap; }
+  .lp .lp-pro-side .lp-pro-stat small { white-space: normal; }
+}
+.lp .lp-pro-main .lp-pro-stat.is-boxed { width: auto; flex: none; }
+.lp .lp-pro-main .lp-pro-stat.is-boxed small { white-space: nowrap; }
+.lp .lp-pros-steps { border-radius: 20px; padding: 16px 28px; }
+.lp .lp-pros-steps li span { width: 28px; height: 28px; background: #fff; }
+.lp .lp-pros-steps li.is-last span { background: #000929; }
+.lp .lp-pro-main h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.5px; }
+@media (min-width: 760px) {
+  .lp-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .lp .lp-pros-head { flex-wrap: nowrap; gap: 32px; }
+  .lp .lp-pros-head > div:first-child { max-width: 898px; }
+  .lp .lp-pros-actions { flex: none; flex-wrap: nowrap; }
+  .lp .lp-pros-head .lp-lead { margin-top: 14px; }
+  .lp .lp-pros-grid { gap: 16px; margin-top: 28px; height: 530px; }
+  .lp .lp-pro-main img { height: 356px; flex: none; }
+  .lp .lp-pro-main .lp-pro-body { height: auto; }
+  .lp .lp-pro-main .lp-pro-body { flex: 1; align-items: flex-end; padding: 20px; }
+  .lp .lp-pro-main p { margin-top: 6px !important; font-size: 16px; line-height: 24px; }
+  .lp .lp-pro-side { min-height: 0; }
+  .lp .lp-pro-side img { width: 230px; height: 100%; min-height: 0; flex: none; }
+  .lp .lp-pro-side .lp-pro-body { padding: 20px; }
+  .lp .lp-pro-side p { margin-top: 6px !important; }
+  .lp .lp-pros-steps { margin-top: 28px; }
+  .lp .lp-pros.is-page { padding-top: 64px; }
 }
 `

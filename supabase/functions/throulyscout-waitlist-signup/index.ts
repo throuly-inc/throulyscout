@@ -12,7 +12,7 @@ const corsHeaders = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ALLOWED_ROLES = new Set(["buyer", "seller", "agent", "pro"]);
+const ALLOWED_ROLES = new Set(["buyer", "seller"]);
 const ALLOWED_TIERS = new Set(["free", "premium", "professional", "team"]);
 const RATE_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 const RATE_MAX_PER_IP = 5;
@@ -71,7 +71,7 @@ const COPY: Record<string, Copy> = {
       "Search for homes based on what you can actually afford.",
       "Understand your monthly payments and upfront costs before making an offer.",
       "Explore homes without having your personal information shared or sold.",
-      "Manage your homebuying journey in one place and connect with an agent when you choose.",
+      "Manage your homebuying journey in one place, from first search to keys.",
     ],
     after: [
       "We’re launching soon in New York City, and as a member of our waitlist, you’ll be among the first to experience throuly.",
@@ -90,7 +90,7 @@ const COPY: Record<string, Copy> = {
       "List your home and connect with serious, financially prepared buyers.",
       "Compare offers and understand how much you could walk away with.",
       "Manage your entire selling journey in one place.",
-      "Access transparent pricing and connect with real estate professionals when you need them.",
+      "See clear, upfront pricing before you decide.",
     ],
     after: [
       "We’re launching soon in New York City, and you’ll be among the first to experience a new way to sell your home.",
@@ -98,49 +98,11 @@ const COPY: Record<string, Copy> = {
       "We’re excited to be part of your journey.",
     ],
   },
-  agent: {
-    subject: "Welcome to throuly",
-    before: [
-      "Welcome to throuly! We’re excited to have you join us.",
-      "As a real estate professional, your time should be spent building relationships, guiding clients and closing deals, not juggling multiple platforms or chasing paperwork.",
-      "We’re building throuly to simplify the way you work.",
-    ],
-    points: [
-      "Manage clients, listings, showings, offers and transactions in one place.",
-      "Give your clients greater visibility into their real estate journey.",
-      "Connect with buyers and sellers who are ready to take the next step.",
-      "Reduce administrative work and focus on what you do best.",
-    ],
-    after: [
-      "We’re launching soon in New York City, and you’ll be among the first real estate agents to experience throuly.",
-      "As we get closer to launch, we’ll reach out with more information about onboarding and verification.",
-      "Together, we can build a better real estate experience.",
-    ],
-  },
-  pro: {
-    subject: "Welcome to throuly",
-    before: [
-      "Welcome to throuly! We’re excited to have you here.",
-      "Real estate transactions rely on skilled professionals like you. Finding new clients, coordinating services and managing payments should be simpler.",
-      "We’re building throuly to bring these opportunities directly to you.",
-    ],
-    points: [
-      "Connect with clients who need your professional services during real estate transactions.",
-      "Receive bookings for inspections, repairs and other home services.",
-      "Manage quotes, reports and client communication in one place.",
-      "Receive payments through a streamlined process.",
-    ],
-    after: [
-      "We’re launching soon in New York City, and you’ll be among the first professionals invited to join our platform.",
-      "As we approach launch, we’ll reach out with more information about onboarding and professional verification.",
-      "We look forward to growing with you.",
-    ],
-  },
   default: {
     subject: "Welcome to throuly",
     before: [
       "Welcome to throuly! We’re excited to have you here.",
-      "We’re building throuly so you can search, sell or represent from one place, without handing out your information.",
+      "We’re building throuly so you can search, buy or sell from one place, without handing out your information.",
     ],
     points: [],
     after: [
@@ -166,9 +128,9 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const ASSETS = "https://bruexgxnmuquaqsgezhb.supabase.co/storage/v1/object/public/email-assets";
 const LOGO_URL = `${ASSETS}/throuly-wordmark.png`;
-const BANNER_URL = `${ASSETS}/welcome-banner.png`;
+const BANNER_URL = "https://throuly.com/marketing/welcome-banner-v1.png";
 const WAVE_URL = `${ASSETS}/wave.png`;
-const ROLE_TAG: Record<string, string> = { buyer: "Homebuyer waitlist", seller: "Home seller waitlist", agent: "Agent waitlist", pro: "Home pro waitlist" };
+const ROLE_TAG: Record<string, string> = { buyer: "Homebuyer waitlist", seller: "Home seller waitlist" };
 
 // Queues the welcome email; the email-queue function sends it via Resend.
 // Layout is table-based with inline styles so it holds up in Gmail and Outlook. The <style> block only
@@ -224,7 +186,7 @@ ${c.points.map((p) => `<table role="presentation" cellpadding="0" cellspacing="0
 <p class="fade d1" style="${F};font-size:12px;line-height:16px;font-weight:700;letter-spacing:1.4px;color:#5b4bc4;margin:0 0 12px">${esc(eyebrow)}</p>
 <h1 class="fade d1 h1" style="${F};font-size:34px;line-height:42px;letter-spacing:-0.8px;color:#000929;font-weight:700;margin:0 0 28px">You’re on the list, and we’re so glad you’re here.</h1>
 </td></tr>
-<tr><td class="px" style="padding:0 40px"><img class="pop" src="${BANNER_URL}" width="520" alt="throuly brings buyers, sellers, agents and home pros together" style="display:block;border:0;width:100%;max-width:520px;height:auto;border-radius:14px;background:#000929"></td></tr>
+<tr><td class="px" style="padding:0 40px"><img class="pop" src="${BANNER_URL}" width="520" alt="throuly brings buyers and sellers together" style="display:block;border:0;width:100%;max-width:520px;height:auto;border-radius:14px;background:#000929"></td></tr>
 <tr><td class="px" style="padding:32px 40px 0">
 ${para(greeting)}${c.before.map((l) => para(l)).join("")}
 ${list}

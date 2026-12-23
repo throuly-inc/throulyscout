@@ -42,7 +42,7 @@ export function PremiumGate({ featureName, featureDescription, children, gated }
             <Crown className="w-4 h-4 text-accent" />
             <span className="text-sm font-semibold text-accent">$19/month</span>
           </div>
-          <Button variant="accent" onClick={() => navigate("/pricing")} className="w-full">
+          <Button variant="accent" onClick={() => navigate("/?waitlist=pricing")} className="w-full">
             Upgrade
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>

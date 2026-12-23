@@ -286,7 +286,7 @@ export default function ScoutPage() {
               <article className="sc-feature sc-tool">
                 <h3>Privacy controls</h3>
                 <p>Your search stays yours. Sellers see an alias.</p>
-                <img className="sc-visual sc-pic" src="/marketing/scout-privacy.webp" alt="" width={361} height={262} />
+                <img className="sc-visual sc-pic" src="/marketing/scout-privacy-v1.webp" alt="" width={361} height={262} />
               </article>
             </div>
             <article className="sc-market">

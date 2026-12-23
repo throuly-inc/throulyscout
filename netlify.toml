@@ -5,6 +5,22 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Not part of the V1 waitlist site (buyers and sellers only, no pricing page).
+[[redirects]]
+  from = "/pricing"
+  to = "/index.html"
+  status = 404
+
+[[redirects]]
+  from = "/compass"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/professionals"
+  to = "/"
+  status = 302
+
 # SPA fallback: serve index.html for all routes so React Router handles them.
 # Existing files (assets, sitemap.xml, robots.txt) are still served directly.
 [[redirects]]

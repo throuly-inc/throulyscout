@@ -2,9 +2,9 @@ import type { MouseEvent, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '../lib/analytics'
 
-/* The waitlist site only has a few live pages. Links to anything else (Scout,
-   List, Compass, pricing, sign-up…) open the "Join the waitlist" popup. */
-const LIVE = ['/', '/scout', '/list', '/compass', '/professionals', '/cash-back', '/equity', '/about', '/resources', '/analyzer', '/news', '/auth', '/privacy', '/terms']
+/* The waitlist site only has a few live pages. Links to anything else
+   (sign-up, home readiness…) open the "Join the waitlist" popup. */
+const LIVE = ['/', '/scout', '/list', '/cash-back', '/equity', '/programs', '/about', '/help', '/legal', '/resources', '/analyzer', '/news', '/auth', '/privacy', '/terms']
 
 const OPEN_EVENT = 'throuly:open-waitlist'
 

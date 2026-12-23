@@ -8,7 +8,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'Product',
     links: [
       { label: 'Features', href: '/#features' },
-      { label: 'Case studies', href: null },
       { label: 'Reviews', href: null },
       { label: 'Updates', href: null },
     ],
@@ -17,7 +16,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Contact us', href: null },
+      { label: 'Contact us', href: '/help' },
       { label: 'Careers', href: null },
       { label: 'Culture', href: null },
       { label: 'Blog', href: '/resources' },
@@ -27,7 +26,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'Support',
     links: [
       { label: 'Getting started', href: null },
-      { label: 'Help center', href: null },
+      { label: 'Help center', href: '/help' },
       { label: 'Server status', href: null },
       { label: 'Report a bug', href: null },
       { label: 'Chat support', href: null },
@@ -40,19 +39,6 @@ function MailIcon() {
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
       <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
       <path d="M2.5 4.5 8 8.5l5.5-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function PhoneIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
-      <path
-        d="M4.2 2.8h2L7.4 5.6 6.1 6.7a8.5 8.5 0 0 0 3.2 3.2l1.1-1.3 2.8 1.2v2A1.2 1.2 0 0 1 12 13 9.2 9.2 0 0 1 3 4a1.2 1.2 0 0 1 1.2-1.2Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
     </svg>
   )
 }
@@ -91,7 +77,7 @@ export function MarketingFooter() {
             <SiteLink to="/" className="mkt-wordmark">
               <img src="/marketing/throuly-wordmark.png" alt="throuly" />
             </SiteLink>
-            <p className="mkt-footer-tagline">Buy, sell and close in New York City, all in one place.</p>
+            <p className="mkt-footer-tagline">Buy, sell and close, all in one place.</p>
           </div>
 
           {COLUMNS.map((column) => (
@@ -121,12 +107,6 @@ export function MarketingFooter() {
                 </a>
               </li>
               <li>
-                <a className="mkt-contact-line" href="tel:+13072047105">
-                  <PhoneIcon />
-                  1-307-204-7105
-                </a>
-              </li>
-              <li>
                 <span className="mkt-footer-item mkt-contact-line">
                   <PinIcon />
                   Available in New York City
@@ -139,11 +119,11 @@ export function MarketingFooter() {
         <div className="mkt-footer-legal">
           <p>© {new Date().getFullYear()} throuly</p>
           <div className="mkt-footer-legal-links">
-            <span>Terms of use</span>
-            <span>Privacy</span>
-            <span>Fair housing notice</span>
-            <span>NY operating procedures</span>
-            <span>Accessibility</span>
+            <SiteLink to="/legal#terms">Terms of use</SiteLink>
+            <SiteLink to="/legal#privacy">Privacy</SiteLink>
+            <SiteLink to="/legal#fair-housing">Fair housing notice</SiteLink>
+            <SiteLink to="/legal#procedures">NY operating procedures</SiteLink>
+            <SiteLink to="/legal#accessibility">Accessibility</SiteLink>
             <span>Equal Housing Opportunity</span>
           </div>
         </div>

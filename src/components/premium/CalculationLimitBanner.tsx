@@ -27,7 +27,7 @@ export function CalculationLimitBanner({ used, max }: CalculationLimitBannerProp
             Upgrade for unlimited affordability calculations and full property details.
           </p>
         </div>
-        <Button variant="accent" size="sm" onClick={() => navigate("/pricing")}>
+        <Button variant="accent" size="sm" onClick={() => navigate("/?waitlist=pricing")}>
           <Crown className="w-4 h-4 mr-1" />
           Upgrade
           <ArrowRight className="w-4 h-4 ml-1" />

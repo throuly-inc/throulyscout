@@ -2,13 +2,11 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { useLocation } from 'react-router-dom'
 import { SiteLink } from './SiteLink'
 
-type DropItem = { label: string; to: string; desc: string; icon: DropIconName; tone: 'violet' | 'green' | 'blue' }
+type DropItem = { label: string; to: string; desc: string; icon: DropIconName; tone: 'violet' | 'green' }
 
 const PRODUCT: readonly DropItem[] = [
   { label: 'Scout', to: '/scout', desc: 'For buyers and investors. Search with real numbers.', icon: 'compass', tone: 'violet' },
   { label: 'List', to: '/list', desc: 'For sellers. Price it right and reach buyers fast.', icon: 'home', tone: 'green' },
-  { label: 'Compass', to: '/compass', desc: 'For agents. Manage clients and listings in one place.', icon: 'building', tone: 'blue' },
-  { label: 'Professionals', to: '/professionals', desc: 'For home pros. Get booked for inspections and repairs.', icon: 'tool', tone: 'violet' },
 ]
 
 const ANALYZER: readonly DropItem[] = [
@@ -17,13 +15,11 @@ const ANALYZER: readonly DropItem[] = [
   { label: 'Rent vs buy', to: '/analyzer/rent-vs-buy', desc: 'Compare both paths, year by year.', icon: 'calculator', tone: 'violet' },
 ]
 
-type DropIconName = 'compass' | 'home' | 'building' | 'chart' | 'calculator' | 'tool'
+type DropIconName = 'compass' | 'home' | 'chart' | 'calculator'
 
 const DROP_ICON_PATHS: Record<DropIconName, string> = {
   compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM15.5 8.5l-2 5-5 2 2-5 5-2Z',
   home: 'M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4v-9.5Z',
-  building: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3',
-  tool: 'M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.4-.4-2.3z',
   chart: 'M4 20h16M7 16v-5M12 16V7M17 16v-8',
   calculator: 'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01',
 }
@@ -279,7 +275,7 @@ export function MarketingHeader() {
             items={ANALYZER}
             active={analyzerActive}
             pathname={pathname}
-            footer="Free in every plan. No account needed."
+            footer="Free to use. No account needed."
           />
         </nav>
 
@@ -308,7 +304,7 @@ export function MarketingHeader() {
             <div className="mkt-menu-sub">
               {PRODUCT.map((item) => (
                 <SiteLink key={item.to} to={item.to} className={onPath(pathname, item.to) ? 'is-active' : undefined}>
-                  {item.label}
+                  {item.label}, {item.to === '/list' ? 'for sellers' : 'for buyers'}
                 </SiteLink>
               ))}
             </div>
@@ -323,6 +319,15 @@ export function MarketingHeader() {
                 </SiteLink>
               ))}
             </div>
+            {[
+              { label: 'About us', to: '/about' },
+              { label: 'Equity', to: '/equity' },
+              { label: 'Help center', to: '/help' },
+            ].map((item) => (
+              <SiteLink key={item.to} to={item.to} className={`mkt-menu-top${onPath(pathname, item.to) ? ' is-active' : ''}`}>
+                {item.label}
+              </SiteLink>
+            ))}
             <div className="mkt-menu-actions">
               <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary">
                 Join the Waitlist <ArrowUpRightIcon />

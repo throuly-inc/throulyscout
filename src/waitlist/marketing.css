@@ -1222,8 +1222,12 @@
    says otherwise. */
 .mkt-root { font-weight: 400; letter-spacing: normal; }
 
+/* The old site's body is lavender; marketing pages are white unless a section says otherwise. */
+.mkt-root > main { background: #fff; }
+body:has(.mkt-root) { background: #fff; }
+
 /* Scaled desktop view (see MarketingLayout): lay out at Figma's 1440 width, then zoom to the window. */
-.mkt-root.is-scaled { width: 1440px; margin: 0 auto; zoom: var(--mkt-zoom, 1); }
+.mkt-root.is-scaled { width: var(--mkt-width, 1440px); margin: 0 auto; zoom: var(--mkt-zoom, 1); }
 
 /* Site footer, Figma "Site footer" (361 tall at 1440): 44 / 28 padding, 320px brand + four 196px
    columns 44px apart, a divider 32px below, then the legal row 32px below that. */
@@ -1233,6 +1237,7 @@
   .mkt-root .mkt-footer-legal { margin-top: 32px; padding-top: 32px; column-gap: 24px; }
   .mkt-root .mkt-footer-legal p, .mkt-root .mkt-footer-legal a, .mkt-root .mkt-footer-legal span { font-size: 14px; line-height: 20px; }
   .mkt-root .mkt-footer-legal-links { column-gap: 20px; }
+  .mkt-root .mkt-footer .mkt-contact-line { white-space: nowrap; }
 }
 
 /* iPhone: the header reaches up behind the status bar (viewport-fit=cover), so page content never shows above it while scrolling */
