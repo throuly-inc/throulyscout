@@ -4,6 +4,7 @@ import { rememberQualifyState } from './qualifyState'
 import { openWaitlist, SiteLink } from './SiteLink'
 import { joinWaitlist } from './joinWaitlist'
 import { SEO } from '@/components/seo/SEO'
+import { POSTS, postHref } from './pages/posts'
 
 // State outlines exported from Figma "USA Map Visual" (864:33640), in its 616 x 520 card coordinates.
 const STATE_PATHS: { id: string; d: string }[] = [
@@ -66,48 +67,8 @@ const TICKER = [
   { icon: 'phone', label: 'You choose who gets your information' },
 ] as const
 
-const ARTICLES = [
-  {
-    tag: 'Buying',
-    minutes: '8 min read',
-    title: 'How to read an inspection report',
-    body: 'What to ask the seller to fix, and what to let go.',
-    to: '/resources/how-to-read-an-inspection-report',
-    image: '/marketing/house-exterior.jpg',
-  },
-  {
-    tag: 'Buying',
-    minutes: '7 min read',
-    title: 'Price your home right: a New York walkthrough',
-    body: 'Three comps, one honest number, no guesswork.',
-    to: '/resources/price-your-home-right-a-new-york-walkthrough',
-    image: '/marketing/guide-denver.jpg',
-  },
-  {
-    tag: 'Buying',
-    minutes: '6 min read',
-    title: 'What to check before you make an offer in New York',
-    body: 'Flood maps, HOA fees and tax bills, in that order.',
-    to: '/resources/what-to-check-before-you-make-an-offer-in-new-york',
-    image: '/marketing/bedroom.jpg',
-  },
-  {
-    tag: 'Buying',
-    minutes: '9 min read',
-    title: 'Earnest money: how much, and where it goes',
-    body: 'How much to put down, who holds it and when you get it back.',
-    to: '/resources/earnest-money-how-much-and-where-it-goes',
-    image: '/marketing/guide-atlanta.jpg',
-  },
-  {
-    tag: 'Buying',
-    minutes: '6 min read',
-    title: 'How to make an offer without giving out your information',
-    body: 'How an alias offer works on throuly, step by step.',
-    to: '/resources/how-to-make-an-offer-without-giving-out-your-phone-number',
-    image: '/marketing/scout-house-1.jpg',
-  },
-]
+// Same posts as the blog, in the order the landing page shows them
+const ARTICLES = (['costs', 'scout', 'list', 'repairs', 'projects'] as const).map((id) => POSTS.find((post) => post.id === id)!)
 
 type Faq = { q: string; a: string }
 
@@ -133,7 +94,7 @@ const FAQS: Faq[] = [
 const QUOTES = [
   {
     quote:
-      'I browsed for three weeks before anyone had my information. When I finally reached out, it was on my terms.',
+      'The last site I clicked got me four sales calls before lunch. On throuly, I ran my numbers and browsed for a month in peace until I was ready to talk.',
     initials: 'DR',
     name: 'Dana Ruiz',
     meta: 'Buyer, Astoria',
@@ -142,19 +103,10 @@ const QUOTES = [
   },
   {
     quote:
-      'Every inquiry and every offer in one place. I compared three offers side by side and picked the right one.',
-        initials: 'MH',
+      'We almost jumped on the highest offer before looking past the price tag. Seeing the real payout side by side on throuly completely changed our minds.',
+    initials: 'MH',
     name: 'Michael Henderson',
-    meta: 'Sold in Bayside with List',
-    role: 'List',
-    tone: 'list',
-  },
-  {
-    quote:
-      'I listed on List and saw every offer side by side. Buyers messaged me inside throuly, so my information stayed private.',
-    initials: 'PN',
-    name: 'Priya Nair',
-    meta: 'Seller in Brooklyn on List',
+    meta: 'Sold in Bayside with throuly List',
     role: 'List',
     tone: 'list',
   },
@@ -1073,14 +1025,13 @@ export default function Landing() {
         <section className="lp-eco">
           <div className="mkt-container lp-eco-grid">
             <div className="lp-eco-copy">
-              <p className="lp-eco-kicker"><i /> One platform, every transaction</p>
-              <h2 className="lp-h2">Buyers and sellers, in one deal.</h2>
+              <h2 className="lp-h2">Four sides. <br className="lp-br-desk" />One platform.</h2>
               <p className="lp-lead">
-                Buyers and sellers work from the same steps, with throuly agents and throuly pros there when you need
-                them. Your information stays private until you share it.
+                Buyers, sellers, agents and home pros work on the same deal, in the same place. Your information stays
+                private until you share it.
               </p>
               <dl className="lp-eco-stats">
-                <div><dt>2</dt><dd>sides</dd></div>
+                <div><dt>4</dt><dd>sides</dd></div>
                 <div><dt>1</dt><dd>shared deal</dd></div>
                 <div><dt>0</dt><dd>data sold</dd></div>
               </dl>
@@ -1092,7 +1043,10 @@ export default function Landing() {
                 See how it works
               </button>
             </div>
-            <img className="lp-eco-figure" src="/marketing/landing-hub-v1.webp" alt="Buyers and sellers around one shared throuly deal, with throuly agents and throuly pros on hand" width={760} height={620} />
+            <picture>
+              <source media="(max-width: 759px)" srcSet="/marketing/landing-hub-m.webp" />
+              <img className="lp-eco-figure" src="/marketing/landing-hub-v2.webp" alt="Buyers, sellers, agents and home pros around one shared throuly deal" width={760} height={620} />
+            </picture>
           </div>
         </section>
 
@@ -1291,7 +1245,7 @@ export default function Landing() {
               <div className="lp-how-preview">
                 {howTab === 0 ? (
                   <SiteLink to="/scout" className="lp-how-video" aria-label="See how throuly works: a walkthrough of Scout, from search to keys">
-                    <img src="/marketing/landing-how-v1.webp" alt="" width={774} height={560} />
+                    <img src="/marketing/landing-how-v2.webp" alt="" width={774} height={560} />
                   </SiteLink>
                 ) : house ? (
                   <img className="lp-how-photo" src="/marketing/house-exterior.jpg" alt="A modern two-story house" />
@@ -1373,8 +1327,8 @@ export default function Landing() {
             <Track row={articleRow} phoneCount={4}>
               {ARTICLES.map((article, i) => (
                 <SiteLink
-                  key={`${article.title}-${i}`}
-                  to={article.to}
+                  key={article.id}
+                  to={postHref(article)}
                   className="lp-article"
                   {...(per !== 1 && !shown(articleRow, i) ? { inert: '' } : {})}
                   aria-hidden={(per !== 1 && !shown(articleRow, i)) || undefined}
@@ -1383,11 +1337,11 @@ export default function Landing() {
                     <img src={article.image} alt="" />
                   </div>
                   <p className="lp-article-meta">
-                    <span className="lp-tag">{article.tag}</span>
+                    <span className="lp-tag">{article.topic}</span>
                     <span>{article.minutes}</span>
                   </p>
                   <h3>{article.title}</h3>
-                  <p className="lp-muted">{article.body}</p>
+                  <p className="lp-muted">{article.excerpt}</p>
                   <span className="lp-read">
                     Read post <Icon name="arrow" size={16} />
                   </span>
@@ -1427,22 +1381,19 @@ export default function Landing() {
                   <figcaption>
                     <span className="lp-ava">{QUOTES[0].initials}</span>
                     <span><strong>{QUOTES[0].name}</strong><em>{QUOTES[0].meta}</em></span>
-                    <span className="lp-story-stat"><b>$11,875</b><small>in equity at closing</small></span>
                   </figcaption>
                 </div>
               </figure>
-              {QUOTES.slice(1, 3).map((quote, i) => (
-                <figure key={quote.name} className="lp-story-side">
-                  <img src={i === 0 ? '/marketing/quote-bayside.jpg' : '/marketing/quote-laptop.jpg'} alt="" loading="lazy" />
-                  <div>
-                    <blockquote>{quote.quote}</blockquote>
-                    <figcaption>
-                      <img className="lp-ava lp-ava-photo" src={i === 0 ? '/marketing/avatar-mh.webp' : '/marketing/avatar-pn.webp'} alt="" loading="lazy" />
-                      <span><strong>{quote.name}</strong><em>{quote.meta}</em></span>
-                    </figcaption>
-                  </div>
-                </figure>
-              ))}
+              <figure className="lp-story-side">
+                <img src="/marketing/quote-bayside.jpg" alt="" loading="lazy" />
+                <div>
+                  <blockquote>{QUOTES[1].quote}</blockquote>
+                  <figcaption>
+                    <img className="lp-ava lp-ava-photo" src="/marketing/avatar-mh.webp" alt="" loading="lazy" />
+                    <span><strong>{QUOTES[1].name}</strong><em>{QUOTES[1].meta}</em></span>
+                  </figcaption>
+                </div>
+              </figure>
             </div>
             <p className="lp-stories-note">Sample quotes.</p>
           </div>
@@ -2332,9 +2283,6 @@ export const landingCss = `
 .lp-story-main figcaption em { color: #c5c8d5; }
 .lp-stories .lp-ava { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #edeef2; color: #000929; font-size: 13px; font-weight: 600; }
 .lp-story-main .lp-ava { background: #f7f7fc; }
-.lp-story-stat { margin-left: auto; padding: 12px 16px; border-radius: 12px; background: #0a1536; }
-.lp-story-stat b { display: block; font-size: 22px; line-height: 28px; font-weight: 600; }
-.lp-story-stat small { display: block; color: #c5c8d5; font-size: 12px; line-height: 16px; }
 .lp-story-side { display: flex; flex-direction: column; background: #f7f7fc; color: #000929; }
 .lp-story-side img { display: block; width: 100%; height: 120px; object-fit: cover; }
 .lp-story-side > div { display: flex; flex: 1; flex-direction: column; gap: 20px; padding: 20px; }
@@ -2344,15 +2292,14 @@ export const landingCss = `
   .lp-stories-more { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 1000px) {
-  .lp-stories-grid { grid-template-columns: 11fr 6.5fr; grid-template-rows: 1fr 1fr; }
-  .lp-story-main { grid-row: 1 / 3; grid-template-columns: 3fr 5fr; }
+  .lp-stories-grid { grid-template-columns: 11fr 6.5fr; }
+  .lp-story-main { grid-template-columns: 3fr 5fr; }
   .lp-story-main > div { padding: 40px 32px 32px; }
 }
 
 /* Ecosystem */
 .lp-eco { background: #000829; color: #fff; padding: 96px 0; overflow: hidden; }
 .lp-eco-grid { display: grid; gap: 48px; align-items: center; }
-.lp-eco-kicker { color: #c5c8d5; font-size: 16px; line-height: 24px; font-weight: 500; margin-bottom: 24px !important; }
 .lp .lp-eco .lp-lead { margin-top: 24px; color: #c5c8d5; }
 .lp-eco-stats { display: flex; gap: 32px; margin: 32px 0; padding: 0; }
 .lp-eco-stats dt { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; font-weight: 600; }
@@ -2435,8 +2382,6 @@ export const landingCss = `
 
 /* Figma update (Dec 2026) */
 .lp .lp-hero .lp-h1 { max-width: 480px; }
-.lp-eco-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 14px; line-height: 20px; }
-.lp-eco-kicker i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 .lp .lp-eco-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: 440px; padding: 20px 0; border-radius: 16px; background: #fff; color: #000929; text-align: center; }
 .lp .lp-eco-stats > div + div { border-left: 1px solid #e5e6ea; }
 .lp .lp-eco-stats dd { color: #5f647c; font-size: 14px; }
@@ -2567,15 +2512,15 @@ export const landingCss = `
   .lp .lp-map-name { font-size: 12px; font-weight: 600; }
 }
 /* Testimonials, Figma "Testimonials" (1440): #f3f4fa band; 800px featured card (300px photo, light panel,
-   32/40 quote, white stat box) beside two 460 x 344 white cards with 150px photos and photo avatars. */
+   32/40 quote) beside one 460px white card with a 226px photo, both 500px tall. */
 .lp-stories { background: #f3f4fa; }
 .lp-ava-photo { object-fit: cover; }
 @media (min-width: 1200px) {
   .lp .lp-stories { padding: 64px 0; }
   .lp .lp-stories .lp-lead { margin-top: 12px; font-size: 18px; line-height: 28px; }
-  .lp .lp-stories-grid { grid-template-columns: 800px 460px; grid-template-rows: 344px 344px; gap: 20px; margin-top: 40px; }
-  .lp .lp-story-main { grid-row: 1 / 3; grid-template-columns: 300px 498px; background: #f7f7fc; color: #000929; border: 1px solid #e5e6ea; border-radius: 24px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
-  .lp .lp-story-main img { height: 706px; min-height: 0; }
+  .lp .lp-stories-grid { grid-template-columns: 800px 460px; grid-template-rows: 500px; gap: 20px; margin-top: 40px; }
+  .lp .lp-story-main { grid-template-columns: 300px 498px; background: #f7f7fc; color: #000929; border: 1px solid #e5e6ea; border-radius: 24px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+  .lp .lp-story-main img { height: 498px; min-height: 0; }
   .lp .lp-story-main > div { padding: 32px; }
   .lp .lp-story-mark { color: #5f647c; font-size: 56px; line-height: 64px; letter-spacing: -2px; }
   .lp .lp-story-main blockquote { margin: 20px 0 0; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; font-weight: 600; }
@@ -2583,13 +2528,10 @@ export const landingCss = `
   .lp .lp-story-main .lp-ava { width: 64px; height: 64px; flex: none; background: #edeef2; color: #000929; font-size: 16px; }
   .lp .lp-story-main figcaption strong { color: #000929; font-size: 16px; line-height: 24px; }
   .lp .lp-story-main figcaption em { color: #5f647c; font-size: 16px; line-height: 24px; }
-  .lp .lp-story-stat { width: 172px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #e5e6ea; }
-  .lp .lp-story-stat b { color: #000929; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; }
-  .lp .lp-story-stat small { margin-top: 2px; color: #5f647c; font-size: 16px; line-height: 24px; }
   .lp .lp-story-side { background: #fff; border-radius: 24px; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); }
-  .lp .lp-story-side img:not(.lp-ava) { height: 150px; }
-  .lp .lp-story-side > div { gap: 20px; padding: 20px; }
-  .lp .lp-story-side blockquote { font-size: 18px; line-height: 28px; letter-spacing: -0.1px; }
+  .lp .lp-story-side img:not(.lp-ava) { height: 226px; }
+  .lp .lp-story-side > div { gap: 24px; padding: 20px; }
+  .lp .lp-story-side blockquote { font-size: 24px; line-height: 32px; letter-spacing: -0.5px; }
   .lp .lp-story-side .lp-ava { width: 48px; height: 48px; border-radius: 50%; }
   .lp .lp-story-side figcaption { gap: 14px; }
   .lp .lp-story-side figcaption strong { font-size: 16px; line-height: 24px; }
@@ -2701,7 +2643,7 @@ export const landingCss = `
 /* How it works, Figma: 393 x 58 tabs, 460px steps + 44px gap + 774 x 560 preview */
 @media (min-width: 1200px) {
   .lp .lp-how .lp-lead { margin-top: 16px; }
-  .lp .lp-how-tabs { width: 393px; height: 58px; box-sizing: border-box; margin: 72px 0 0 427px; padding: 6px; gap: 4px; justify-self: start; align-self: start; }
+  .lp .lp-how-tabs { width: 393px; height: 58px; box-sizing: border-box; margin: 72px auto 0; padding: 6px; gap: 4px; justify-self: start; align-self: start; }
   .lp .lp-how-tabs button { height: 44px; padding: 10px 16px; font-size: 16px; line-height: 24px; }
   .lp .lp-how-grid { grid-template-columns: 460px 774px; gap: 44px; margin-top: 48px; align-items: center; justify-content: start; }
   .lp .lp-how-preview { width: 774px; height: 560px; }
@@ -2761,11 +2703,8 @@ export const landingCss = `
 /* Ecosystem, Figma "Landing / Waitlist" (1384:40666): 440px copy, 40px gap, 760 x 620 graphic */
 .lp .lp-eco { background: #000929; }
 .lp .lp-eco-figure { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
-/* Phones: the diagram has empty space on both sides, so it is drawn wider and that space is cropped off */
 /* When the equity section stacks, the heading and text come first, then the Equity applied card */
 @media (max-width: 999px) { .lp .lp-cash-copy { order: -1; } }
-@media (max-width: 759px) { .lp .lp-eco-figure { width: 132%; max-width: none; margin: 0 0 0 -16%; } }
-.lp .lp-eco-kicker { height: 36px; margin: 0 0 20px !important; padding: 6px 12px; background: rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 24px; font-weight: 500; }
 .lp .lp-eco .lp-lead { margin-top: 20px; color: #bfc7db; font-size: 18px; line-height: 28px; }
 .lp .lp-eco-stats { margin: 20px 0; padding: 16px 0; border: 1px solid #e5e6ea; border-radius: 18px; }
 .lp .lp-eco-stats > div { display: grid; gap: 2px; }
@@ -2791,9 +2730,6 @@ export const landingCss = `
   .lp .lp-story-main figcaption strong { color: #000929; }
   .lp .lp-story-main figcaption em { color: #5f647c; }
   .lp .lp-story-main .lp-ava { background: #edeef2; color: #000929; }
-  .lp .lp-story-stat { background: #fff; border: 1px solid #e5e6ea; border-radius: 16px; }
-  .lp .lp-story-stat b { color: #000929; }
-  .lp .lp-story-stat small { color: #5f647c; }
   .lp .lp-story-side { background: #fff; border-radius: 24px; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08); }
   .mkt-root .lp a.lp-tools-all, .lp-see-mob { display: none !important; }
   .lp-see-desk { display: inline-flex !important; }
@@ -2815,7 +2751,19 @@ export const landingCss = `
   .lp-cash-facts span { font-size: 12px; line-height: 16px; }
   .lp .lp-pro-side { flex-direction: row; }
   .lp .lp-pro-side img { width: 40%; aspect-ratio: auto; min-height: 0; object-fit: cover; flex: none; }
-  .lp .lp-story-main img { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
+  .lp .lp-eco .lp-h2 { font-size: min(30px, 7.6vw); line-height: 1.15; }
+  .lp .lp-reason-icon { border-radius: 50%; }
+  .lp .lp-tag { padding: 0; background: none; font-size: 12px; line-height: 16px; }
+  .lp .lp-read { gap: 4px; color: #000929; font-size: 14px; line-height: 20px; }
+  .lp .lp-dots.lp-dots-carousel { display: flex; margin-top: 28px; }
+  .lp .lp-dots button.is-on { background: #2e3a66; }
+  .lp .lp-story-main img { height: auto; aspect-ratio: 351 / 217; min-height: 0; }
+  .lp .lp-story-main > div { padding: 24px 16px; }
+  .lp .lp-story-main blockquote, .lp .lp-story-side blockquote { font-size: 24px; line-height: 31px; letter-spacing: -0.5px; }
+  .lp .lp-story-side img:not(.lp-ava) { height: auto; aspect-ratio: 353 / 218; }
+  .lp .lp-story-side > div { padding: 16px; }
+  .lp .lp-story-side .lp-ava { width: 40px; height: 40px; border-radius: 50%; }
+  .lp .lp-stories figcaption strong, .lp .lp-stories figcaption em { font-size: 16px; line-height: 24px; }
   .lp .lp-helpful button { flex: none; width: 36px; height: 36px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; }
   .lp-carousel-head { flex-wrap: wrap; gap: 16px; }
   /* the state card sits under the map on phones so it never covers Alaska or Hawaii */

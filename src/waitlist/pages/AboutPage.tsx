@@ -45,7 +45,11 @@ export default function AboutPage() {
           <div className="mkt-container">
             <div className="ab-row">
               <p className="ab-label">The problem</p>
-              <p className="ab-manifesto">For over a decade, legacy real estate platforms have operated under a flawed model: auctioning contact data to the highest bidder to generate endless spam, while buyers and sellers navigate fragmented, disconnected systems that create friction and erode equity.</p>
+              <p className="ab-manifesto ab-wide">For over a decade, legacy real estate platforms have operated under a flawed model: auctioning contact data to the highest bidder to generate endless spam, while buyers and sellers navigate fragmented, disconnected systems that create friction and erode equity.</p>
+              <div className="ab-manifesto ab-narrow">
+                <p>Legacy real estate platforms sell your contact data to the highest bidder.</p>
+                <p>You get endless spam, then move between disconnected systems that create friction and erode your equity.</p>
+              </div>
             </div>
             <div className="ab-vm">
               <article className="is-dark">
@@ -249,8 +253,35 @@ const css = `
   .ab-join h2 { font-size: 48px; line-height: 56px; letter-spacing: -1.5px; }
   .ab-join-card img { height: 336px; }
 }
+@media (min-width: 760px) { .ab .ab-narrow { display: none; } }
 @media (max-width: 759px) {
-  .ab-join-actions { flex-direction: column; align-self: stretch; }
-  .mkt-root .ab .ab-join-actions .mkt-btn { width: 100%; }
+  .ab .ab-wide { display: none; }
+  .ab-hero { min-height: 384px; padding: 40px 0 48px; }
+  .ab-hero h1 { font-size: 30px; line-height: 34px; letter-spacing: -1px; }
+  .ab-eyebrow, .ab-hero-lead, .ab-label { font-size: 18px; line-height: 27px; }
+  .ab-story { padding: 32px 0; }
+  .ab-narrow { display: grid; gap: 12px; line-height: 30px; }
+  .ab-narrow p + p { color: #5f647c; font-size: 18px; line-height: 27px; letter-spacing: 0; font-weight: 400; }
+  .ab-vm { gap: 16px; margin: 32px 0; }
+  .ab-vm article, .ab-ways article { padding: 20px; border-radius: 16px; }
+  .ab-vm h2 { line-height: 25px; }
+  .ab-changed { padding: 40px 0 32px; }
+  .ab-changed .ab-h2 { font-size: 30px; line-height: 34px; }
+  .ab-ways { gap: 16px; margin-top: 24px; }
+  .ab-ways li { font-size: 18px; line-height: 27px; }
+  .ab-numbers { gap: 12px; margin-top: 36px; }
+  .ab-numbers div { padding: 16px; border-radius: 16px; background: #fff; }
+  .ab-numbers dt { font-size: 30px; line-height: 34px; letter-spacing: -1px; }
+  .ab-numbers dd { font-size: 14px; line-height: 20px; }
+  .ab-going, .ab-values { padding: 56px 0 0; }
+  .ab-values { padding: 48px 0; }
+  .ab-going .ab-h2, .ab-values .ab-h2, .ab-join h2 { font-size: 30px; line-height: 34px; }
+  .ab-road, .ab-value-grid { gap: 16px; margin-top: 24px; }
+  .ab-road article, .ab-value-grid article { padding: 20px; border-radius: 16px; }
+  .ab-value-grid h3 { line-height: 30px; }
+  .ab-road p, .ab-road span, .ab-value-grid p, .ab-join p { font-size: 18px; line-height: 27px; }
+  .ab-join { padding-bottom: 56px; }
+  .ab-join-text { padding: 20px; }
+  .ab-join-card img { height: 216px; }
 }
 `

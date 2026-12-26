@@ -5,70 +5,13 @@ import { MarketingLayout } from '../MarketingLayout'
 import { ResourceTabs } from '../MarketingTabs'
 import { PlatformStart } from './PlatformStart'
 import { Shot } from './shots'
+import { POST_AUTHOR, POSTS, postHref } from './posts'
 
 type Tab = 'blog' | 'glossary' | 'faq'
-type Topic = 'All' | 'Buying' | 'Selling' | 'Investing' | 'Market news'
+type Topic = 'All' | 'Buying' | 'Selling'
 
-const TOPICS: Topic[] = ['All', 'Buying', 'Selling', 'Investing', 'Market news']
-const HOUSE = '/marketing/house-exterior.jpg'
-const DENVER = '/marketing/guide-denver.jpg'
-const BED = '/marketing/bedroom.jpg'
-const ATLANTA = '/marketing/guide-atlanta.jpg'
-
-const POSTS = [
-  {
-    slug: 'how-to-read-an-inspection-report',
-    title: 'How to read an inspection report',
-    excerpt: 'What to ask the seller to fix, and what to let go.',
-    topic: 'Buying' as Topic,
-    author: 'Maya Ortiz',
-    initials: 'MO',
-    date: 'Sep 24, 2026',
-    minutes: '8 min read',
-    image: HOUSE,
-    alt: 'Two-story house with a front lawn and a dark garage door',
-    featured: true,
-  },
-  {
-    slug: 'price-your-home-right-a-new-york-walkthrough',
-    title: 'Price your home right: a New York walkthrough',
-    excerpt: 'Three comps, one honest number, no guesswork.',
-    topic: 'Buying' as Topic,
-    author: '',
-    initials: '',
-    date: '',
-    minutes: '7 min read',
-    image: DENVER,
-    alt: 'Stone and siding house with a dark garage door',
-    featured: false,
-  },
-  {
-    slug: 'what-to-check-before-you-make-an-offer-in-new-york',
-    title: 'What to check before you make an offer in New York',
-    excerpt: 'Flood maps, HOA fees and tax bills, in that order.',
-    topic: 'Buying' as Topic,
-    author: '',
-    initials: '',
-    date: '',
-    minutes: '6 min read',
-    image: BED,
-    alt: 'Bright bedroom with a round chandelier',
-    featured: false,
-  },
-  {
-    slug: 'earnest-money-how-much-and-where-it-goes',
-    title: 'Earnest money: how much, and where it goes',
-    excerpt: 'How much to put down, who holds it and when you get it back.',
-    topic: 'Buying' as Topic,
-    author: '',
-    initials: '',
-    date: '',
-    minutes: '9 min read',
-    image: ATLANTA,
-    alt: 'White modern house with a dark garage door',
-    featured: false,
-  },
-]
+const TOPICS: Topic[] = ['All', 'Buying', 'Selling']
+const FEATURED = POSTS[0]
 
 const TERMS = [
   ['Cap rate', 'Investing', 'Yearly net rent divided by price. A quick way to compare rentals.'],
@@ -105,10 +48,6 @@ function readTab(prop: Tab | undefined, query: string | null): Tab {
   if (prop === 'blog' || prop === 'glossary' || prop === 'faq') return prop
   if (query === 'blog' || query === 'glossary' || query === 'faq') return query
   return 'blog'
-}
-
-function articleHref(slug: string) {
-  return `/resources/${slug}`
 }
 
 function SearchIcon() {
@@ -184,13 +123,13 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
     () =>
       POSTS.filter((post) => {
         const topicOk = topic === 'All' || post.topic === topic
-        const text = `${post.title} ${post.excerpt} ${post.author}`.toLowerCase()
+        const text = `${post.title} ${post.excerpt} ${POST_AUTHOR}`.toLowerCase()
         return topicOk && (!needle || text.includes(needle))
       }),
     [needle, topic],
   )
-  const featured = posts.find((post) => post.featured)
-  const grid = posts.filter((post) => !post.featured)
+  const featured = posts.find((post) => post === FEATURED)
+  const grid = posts.filter((post) => post !== FEATURED)
 
   // A search looks through every letter, so a match is never hidden behind the A filter
   const byLetter = needle || !picked ? null : letter
@@ -240,20 +179,15 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
             <div className="mkt-container">
               <h2 className="res-blog-title">From the blog</h2>
               {featured ? (
-                <Link className="feature-post" to={articleHref(featured.slug)}>
+                <Link className="feature-post" to={postHref(featured)}>
                   <div className="feature-media">
-                    <Shot src={featured.image} alt={featured.alt} />
+                    <Shot src={featured.image} alt="" />
                   </div>
                   <div className="feature-copy">
-                    <p className="pill"><i aria-hidden="true" />{featured.topic}</p>
+                    <p className="pill">{featured.topic}</p>
                     <h3>{featured.title}</h3>
                     <p className="dek">{featured.excerpt}</p>
-                    <p className="by">
-                      <span className="by-avatar">{featured.initials}</span>
-                      <strong>{featured.author}</strong>
-                      <span>{featured.date}</span>
-                      <span>{featured.minutes}</span>
-                    </p>
+                    <p className="by">{POST_AUTHOR} · Dec 2026 · {featured.minutes}</p>
                     <span className="mkt-btn mkt-btn-primary feature-btn">Read post <ArrowIcon /></span>
                   </div>
                 </Link>
@@ -276,8 +210,8 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
                 {grid.length === 0 && !featured ? <p className="res-empty">No posts match that search.</p> : null}
                 <div className="post-grid">
                   {grid.map((post) => (
-                    <Link key={post.title} className="post-card" to={articleHref(post.slug)}>
-                      <Shot src={post.image} alt={post.alt} />
+                    <Link key={post.slug} className="post-card" to={postHref(post)}>
+                      <Shot src={post.image} alt="" />
                       <p className="meta">
                         <span className="tag">{post.topic}</span>
                         <span>{post.minutes}</span>
@@ -528,22 +462,8 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
         }
         .res-page .pill i { width: 6px; height: 6px; border-radius: 50%; background: #5b4bc4; }
         .res-page .by { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0; color: #5f647c; font-size: 14px; line-height: 20px; }
-        .res-page .by strong { color: #000929; font-weight: 600; }
-        .res-page .by .by-avatar {
-          width: 24px;
-          height: 24px;
-          border-radius: 50%;
-          background: #efedfb;
-          display: grid;
-          place-items: center;
-          font-size: 10px;
-          font-weight: 600;
-          line-height: 16px;
-          color: #3f3399;
-          flex: none;
-        }
         .res-page .feature-copy .feature-btn {
-          align-self: stretch;
+          align-self: flex-start;
           min-height: 40px;
           padding: 10px 16px;
           font-size: 14px;
@@ -821,8 +741,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .feature-copy { gap: 16px; padding: 32px; }
           .res-page .feature-copy h3 { font-size: 32px; line-height: 40px; letter-spacing: -0.008em; }
           .res-page .feature-copy .dek { font-size: 18px; line-height: 28px; letter-spacing: -0.001em; }
-          .res-page .by { gap: 4px 12px; }
-          .res-page .by .by-avatar { width: 32px; height: 32px; font-size: 12px; }
           .res-page .feature-copy .feature-btn { align-self: flex-start; margin-top: 4px; }
           .res-page .res-posts { margin-top: 88px; }
           .res-page .topic-row { margin-bottom: 32px; }
@@ -852,7 +770,6 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .feature-post { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .res-page .feature-media { aspect-ratio: auto; min-height: 400px; }
           .res-page .feature-copy { gap: 20px; padding: 40px; }
-          .res-page .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
           .res-page .term-list { column-gap: 48px; }
           /* All 26 letters on one row, shrinking a little until the 1440 frame's 40px squares fit */
           .res-page .letters { flex-wrap: nowrap; gap: 4px; margin: 40px 0; }
@@ -875,7 +792,8 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
           .res-page .feature-copy { padding: 48px; }
           .res-page .feature-copy h3 { font-size: 40px; line-height: 48px; letter-spacing: -0.012em; }
           .res-page .res-posts { margin-top: 120px; }
-          .res-page .post-grid { gap: 24px; }
+          .res-page .post-grid { gap: 40px 20px; }
+          .res-page .post-card img, .res-page .post-card .mkt-shot { height: 256px; aspect-ratio: auto; }
           .res-page .res-glossary, .res-page .res-faq { padding: 120px 0; }
           .res-page .res-title { font-size: 48px; line-height: 56px; letter-spacing: -0.015em; }
           .res-page .letters { gap: 8px; }
@@ -894,7 +812,8 @@ export default function ResourcesPage({ tab }: { tab?: Tab }) {
         }
         /* Figma Dec 2026: plain-text tags, grey help box, shared platform cards */
         .res-page .term-cat, .res-page .post-card .tag, .res-page .featured .tag, .res-page .feature-copy .pill { background: none !important; padding: 0 !important; border: 0 !important; color: #5f647c !important; font-size: 12px; line-height: 16px; font-weight: 500; }
-        .res-page .term-cat i, .res-page .post-card .tag i, .res-page .featured .tag i, .res-page .feature-copy .pill i { display: none !important; }
+        .res-page .term-cat i { display: none !important; }
+        .res-page .feature-copy .pill, .res-page .post-card .read, .res-page .post-card .read svg { color: #2e3a66 !important; }
         .res-page .term-cat.cat-selling { color: #1d8a4c !important; }
         .res-page .help-band { background: #f7f7fc !important; }
         .res-page .see-all { background: #000929 !important; border-color: #000929 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }

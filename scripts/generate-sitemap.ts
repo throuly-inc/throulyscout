@@ -5,6 +5,8 @@ import { resolve } from "path";
 
 // @ts-ignore relative to project root
 import { statesData } from "../src/lib/states";
+// @ts-ignore relative to project root
+import { POSTS, postHref } from "../src/waitlist/pages/posts";
 
 const BASE_URL = "https://throuly.com";
 
@@ -49,6 +51,7 @@ const entries: SitemapEntry[] = [
 
   // Resources + entry points
   { path: "/resources", lastmod: SITE_LASTMOD, changefreq: "monthly", priority: "0.6" },
+  ...POSTS.map((post) => ({ path: postHref(post), lastmod: "2026-12-26", changefreq: "monthly" as const, priority: "0.6" as const })),
   { path: "/news", lastmod: SITE_LASTMOD, changefreq: "weekly", priority: "0.6" },
 
   // Guides (blog-style, authored by The throuly Team)

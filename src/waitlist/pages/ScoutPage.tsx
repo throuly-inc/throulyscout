@@ -328,7 +328,7 @@ export default function ScoutPage() {
       </div>
 
       <QuoteBand
-        quote="I browsed for three weeks before anyone had my information. When I finally reached out, it was on my terms."
+        quote="The last site I clicked got me four sales calls before lunch. On throuly, I ran my numbers and browsed for a month in peace until I was ready to talk."
         name="Dana Ruiz"
         role="Buyer, New York NY"
         photo="/marketing/scout-quote.jpg"

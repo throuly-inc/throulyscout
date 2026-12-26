@@ -461,8 +461,27 @@
   cursor: pointer;
 }
 
+/* Phones and tablets: Get started beside a round menu button */
 .mkt-header.is-compact .mkt-burger {
   display: inline-flex;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.mkt-head-cta {
+  display: none;
+}
+
+.mkt-root .mkt-header.is-compact a.mkt-head-cta {
+  display: inline-flex;
+  min-height: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .mkt-menu {
@@ -872,20 +891,38 @@
 
 @media (max-width: 759px) {
   .mkt-tabs-label {
-    display: none;
+    font-size: 18px;
+    line-height: 27px;
   }
 
   .mkt-tabs-bar {
-    justify-content: flex-start;
-    min-height: 47px;
+    min-height: 55px;
   }
 
   .mkt-tabs-list {
-    gap: 22px;
+    gap: 20px;
   }
 
   .mkt-tabs-list a {
-    padding: 12px 0 13px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .mkt-tabs-list a[aria-current='page']::after {
+    bottom: 0;
+  }
+
+  .mkt-tabs.is-stacked .mkt-tabs-bar {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 14px;
+  }
+
+  .mkt-tabs.is-stacked .mkt-tabs-list {
+    justify-content: space-between;
+    gap: 12px;
+    height: 44px;
   }
 }
 
@@ -1116,8 +1153,8 @@
   font-weight: 500;
 }
 
-/* Phone frame: the legal links sit above the copyright and the link
-   rows run on a 36px pitch */
+/* Phone frame: the copyright sits above the legal links, which run in
+   two columns; the other link rows run on a 36px pitch */
 @media (max-width: 759px) {
   .mkt-footer-col ul {
     gap: 12px;
@@ -1128,9 +1165,16 @@
   }
 
   .mkt-footer-legal {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .mkt-footer-legal-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    font-size: 12px;
   }
 }
 

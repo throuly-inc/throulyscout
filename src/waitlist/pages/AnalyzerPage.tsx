@@ -150,8 +150,7 @@ export default function AnalyzerPage() {
         </section>
         <section className="analyzer-features">
           <div className="mkt-container">
-            <h2 className="what">What you get</h2>
-            <p className="what-lead">A plain-English report for any US area.</p>
+            <h2 className="sr">What you get</h2>
             <div className="card-3">
               {FEATURES.map((feature) => (
                 <Link key={feature.title} className="feature" to={marketHref(place, feature.id)}>
@@ -278,8 +277,6 @@ const css = `
 
 /* What you get, Figma 6:6310 and Feature tile 6:1803 */
 .analyzer-features { padding: 120px 0; }
-.what { display: none; margin: 0 0 4px; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.5px; color: #000929; }
-.what-lead { display: none; margin: 0 0 24px; font-size: 16px; line-height: 24px; color: #5f647c; }
 .card-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .feature {
   min-width: 0;
@@ -326,31 +323,30 @@ const css = `
   .feature { padding: 24px; }
 }
 
-/* Phone, Figma Analyzer / Mobile 375 (58:15679) */
+/* Phone, Figma "Analyzer · Mobile" (393) */
 @media (max-width: 759px) {
   .az-page .mkt-container { padding-inline: 20px; }
-  .az-hero { padding: 64px 0; text-align: left; }
-  .az-hero .mkt-container { align-items: stretch; gap: 32px; }
-  .az-heading { gap: 32px; }
-  .az-heading h1 { font-size: 44px; line-height: 48px; letter-spacing: -2.5px; }
-  .az-heading p { font-size: 16px; line-height: 24px; letter-spacing: 0; }
+  .az-hero { padding: 36px 0 40px; }
+  .az-hero .mkt-container { align-items: stretch; gap: 24px; }
+  .az-heading h1 { font-size: 40px; line-height: 46px; letter-spacing: -1.5px; }
+  .az-heading p { line-height: 27px; }
   .analyzer-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
-  .place-field { flex: 0 0 auto; }
+  .place-field { flex: 0 0 auto; height: 44px; padding: 0 16px; border-color: transparent; }
+  .az-page .analyzer-place-field input.analyzer-place-input { font-size: 18px !important; }
   .intent { width: 100%; box-sizing: border-box; }
   .intent button { flex: 1 1 0; }
-  .price-seg { flex: 0 0 auto; width: 100%; min-width: 0; }
+  .price-seg { flex: 0 0 auto; width: 100%; min-width: 0; height: 44px; }
   .price-face { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
   .az-page .analyzer-bar .mkt-btn.az-go { width: 100%; }
-  .locate-row { justify-content: flex-start; margin-top: 12px; }
-  .locate { min-height: 44px; padding: 0 8px; margin-left: -8px; }
-  .chips { justify-content: flex-start; row-gap: 8px; }
-  .chips > span { width: 100%; margin-bottom: 24px; font-size: 14px; line-height: 20px; font-weight: 600; }
-  .analyzer-features { padding: 64px 0; }
-  .what, .what-lead { display: block; }
-  .what { margin: 0 0 12px; font-size: 32px; line-height: 40px; letter-spacing: -0.8px; }
-  .what-lead { margin: 0 0 16px; }
+  .locate-row { margin-top: 12px; }
+  .locate { min-height: 44px; }
+  .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chips > span { grid-column: 1 / -1; text-align: left; }
+  .chips a { justify-content: center; padding: 0 8px; white-space: nowrap; }
+  .analyzer-features { padding: 40px 0 48px; }
   .card-3 { grid-template-columns: 1fr; gap: 16px; }
-  .feature { padding: 24px; }
+  .feature { gap: 16px; padding: 20px; }
+  .feature-icon { border-radius: 50%; }
 }
 
 @media (min-width: 760px) and (max-width: 800px) {

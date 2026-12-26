@@ -117,8 +117,10 @@ export default function ProgramsPage() {
           </div>
         </section>
         <QualifySection />
-        <FaqSection items={FAQS} />
-        <div className="pg-news"><NewsletterSection /></div>
+        <div className="pg-end">
+          <div className="pg-news"><NewsletterSection /></div>
+          <FaqSection items={FAQS} />
+        </div>
       </div>
       <style>{css}</style>
     </MarketingLayout>
@@ -150,6 +152,10 @@ const css = `
   .pg-table thead th { padding: 16px 24px 16px 0; color: #5f647c; font-size: 13px; line-height: 19px; font-weight: 500; }
   .pg-table tbody th, .pg-table tbody td { padding: 24px 24px 24px 0; border-top: 1px solid rgba(0, 9, 41, 0.08); }
 }
-.lp .pg-news .lp-news-section { padding-top: 64px; }
-@media (min-width: 1000px) { .lp .pg-news .lp-news-section { padding-top: 0; } }
+/* The email sign-up comes before the questions on desktop, and after them on phones and tablets */
+.lp .pg-news .lp-news-section { padding-top: 64px; padding-bottom: 64px; }
+@media (max-width: 999px) {
+  .pg-end { display: flex; flex-direction: column; }
+  .pg-news { order: 1; }
+}
 `

@@ -139,6 +139,24 @@ const css = `
 .lg li { position: relative; padding-left: 18px; font-size: 15px; line-height: 22px; }
 .lg li::before { content: '•'; position: absolute; left: 0; color: #5e637d; }
 .lg li a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+/* Phones and tablets: the section links are a numbered list in a card */
+@media (max-width: 999px) {
+  .lg { padding-top: 40px; padding-bottom: 56px; }
+  .lg h1 { font-size: 30px; line-height: 34px; }
+  .lg-row { margin-top: 20px; }
+  .lg nav { display: grid; gap: 0; overflow: hidden; border: 1px solid #e5e6ea; border-radius: 16px; counter-reset: legal; }
+  .lg nav a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 0; counter-increment: legal; font-size: 16px; line-height: 24px; }
+  .lg nav a + a { border-top: 1px solid #e0e2ea; }
+  .lg nav a::before { content: counter(legal, decimal-leading-zero); flex: none; width: 20px; color: #333b54; font-size: 12px; font-weight: 500; }
+  .lg nav a::after { content: '→' / ''; margin-left: auto; color: #5b4bc4; font-weight: 400; }
+  .lg section { padding-bottom: 24px; }
+  .lg h2 { font-size: 24px; line-height: 30px; }
+  .lg-note { margin-top: 12px !important; }
+  .lg ul { gap: 12px; margin-top: 12px; }
+  .lg li { padding-left: 15px; color: #333b54; font-size: 18px; line-height: 27px; }
+  .lg li::before { color: inherit; }
+  .lg li a { color: #000929; }
+}
 @media (min-width: 1000px) {
   .lg { padding-top: 64px; }
   .lg h1 { font-size: 48px; line-height: 58px; letter-spacing: -1.5px; }

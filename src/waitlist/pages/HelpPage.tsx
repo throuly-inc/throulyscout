@@ -77,13 +77,15 @@ export default function HelpPage() {
     <MarketingLayout>
       <SEO title="Help center | throuly" description="Answers for buyers and sellers in New York City." path="/help" />
       <div className="hc mkt-container">
-        <p className="hc-kicker">Help center</p>
-        <h1>How can we help?</h1>
-        <p className="hc-sub">Answers for buyers and sellers in New York City.</p>
-        <label className="hc-search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search help articles" aria-label="Search help articles" />
-        </label>
+        <div className="hc-hero">
+          <p className="hc-kicker">Help center</p>
+          <h1>How can we help?</h1>
+          <p className="hc-sub">Answers for buyers and sellers in New York City.</p>
+          <label className="hc-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search help articles" aria-label="Search help articles" />
+          </label>
+        </div>
 
         {topics.length > 0 ? (
           <section>
@@ -91,8 +93,10 @@ export default function HelpPage() {
             <div className="hc-grid">
               {topics.map((t) => (
                 <article key={t.title}>
-                  <h3>{t.title}</h3>
-                  <p>{t.body}</p>
+                  <header>
+                    <h3>{t.title}</h3>
+                    <p>{t.body}</p>
+                  </header>
                   <div>{t.articles.map((a) => <ArticleLink key={a.label} article={a} className="hc-link" />)}</div>
                 </article>
               ))}
@@ -152,6 +156,31 @@ const css = `
 .hc-help p { margin-top: 4px; color: #5e637d; font-size: 15px; line-height: 20px; }
 .hc-help > div:last-child { display: flex; flex-wrap: wrap; gap: 20px; }
 .mkt-root .hc-help .mkt-btn { height: 48px; padding: 0 16px; font-size: 16px; }
+/* Phones: dark search card, topics with a tinted heading, lilac help card */
+@media (max-width: 759px) {
+  .hc { padding-top: 24px; padding-bottom: 40px; }
+  .hc-hero { padding: 24px 20px; border-radius: 22px; background: #000929; }
+  .hc-kicker { display: inline-block; padding: 4px 10px; border-radius: 8px; background: #e2def8; color: #000929; line-height: 20px; }
+  .hc h1 { margin-top: 12px; color: #fff; font-size: 30px; line-height: 34px; }
+  .hc-hero .hc-sub { margin-top: 12px !important; color: #c5c8d5; line-height: 27px; }
+  .hc-search { height: 48px; margin-top: 12px; padding: 0 14px; background: #fff; }
+  .hc section { margin-top: 28px; }
+  .hc section > h2 { font-size: 24px; line-height: 30px; }
+  .hc-grid article { overflow: hidden; padding: 0; border-color: #e5e6ea; }
+  .hc-grid header { padding: 14px 16px; background: #f7f7fc; }
+  .hc h3 { font-size: 20px; }
+  .hc-grid p { margin-top: 3px; line-height: 20px; }
+  .hc-grid article > div { margin-top: 0; }
+  .hc-link { padding: 10px 16px; font-size: 16px; line-height: 24px; }
+  .hc-link i { color: #5b4bc4; }
+  .hc-popular { display: grid; gap: 8px; margin-top: 8px; }
+  .hc-popular .hc-link { padding: 14px; border: 1px solid #e5e6ea; border-radius: 14px; background: #f6f7fa; font-size: 18px; line-height: 27px; }
+  .hc-popular small { line-height: 20px; }
+  .hc-help { gap: 16px; margin-top: 28px; border: 1px solid #e5e6ea; border-radius: 18px; background: #e2def8; }
+  .hc-help h2 { font-size: 20px; line-height: 25px; }
+  .hc-help p { font-size: 16px; line-height: 24px; }
+  .hc-help > div:last-child { gap: 12px; }
+}
 @media (min-width: 760px) {
   .hc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hc-help { flex-direction: row; align-items: center; justify-content: space-between; padding: 20px 32px; }

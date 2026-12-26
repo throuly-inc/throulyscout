@@ -285,6 +285,7 @@ export function MarketingHeader() {
           </SiteLink>
         </div>
 
+        {compact ? <SiteLink to="#waitlist" className="mkt-btn mkt-btn-primary mkt-head-cta">Get started</SiteLink> : null}
         <button
           type="button"
           className="mkt-burger"

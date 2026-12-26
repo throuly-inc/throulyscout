@@ -72,10 +72,9 @@ const css = `
 .mkt-root .mb-ready .mb-ready-btn:hover { background: #edeef2; }
 
 @media (max-width: 759px) {
-  .mb-quote { text-align: left; }
-  .mb-quote blockquote { align-items: flex-start; gap: 20px; }
-  .mb-quote-mark { font-size: 44px; line-height: 48px; }
-  .mb-quote p { font-size: 24px; line-height: 32px; letter-spacing: -0.5px; }
+  .mb-quote { padding: 56px 0; }
+  .mb-quote-mark { height: 46px; font-size: 40px; line-height: 46px; }
+  .mb-quote p { font-size: 30px; line-height: 34px; letter-spacing: -0.8px; }
   .mkt-root .mb-ready .mb-ready-btn { width: 100%; justify-content: center; }
 }
 @media (min-width: 760px) {

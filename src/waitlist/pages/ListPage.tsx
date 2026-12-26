@@ -95,6 +95,15 @@ function Ico({ name, size = 16 }: { name: string; size?: number }) {
   return <svg {...common}>{paths[name]}</svg>
 }
 
+/* A product picture, with the taller version Figma draws for phones */
+function Pic({ src, phone, ...rest }: { src: string; phone: string; className?: string; width: number; height: number }) {
+  return (
+    <picture>
+      <source media="(max-width: 759px)" srcSet={`/marketing/${phone}.webp`} />
+      <img src={`/marketing/${src}.webp`} alt="" {...rest} />
+    </picture>
+  )
+}
 
 export default function ListPage() {
   return (
@@ -129,7 +138,7 @@ export default function ListPage() {
               </p>
             </div>
             <div className="lst-stage">
-              <img src="/marketing/list-stage.webp" alt="" width={810} height={728} />
+              <Pic src="list-stage" phone="list-app-m" width={810} height={728} />
             </div>
           </div>
         </section>
@@ -171,7 +180,7 @@ export default function ListPage() {
                 Start selling <Ico name="arrowUpRight" size={20} />
               </Link>
             </div>
-            <img className="lst-offers-pic" src="/marketing/list-offers.webp" alt="" width={820} height={324} />
+            <Pic className="lst-offers-pic" src="list-offers" phone="list-offers-m" width={820} height={324} />
           </div>
         </section>
 
@@ -180,19 +189,19 @@ export default function ListPage() {
             <article className="lst-tile">
               <h3>Document vault</h3>
               <p>Disclosures, title and inspection reports in one place.</p>
-              <img src="/marketing/list-vault-v1.webp" alt="" width={578} height={434} />
+              <Pic src="list-vault-v2" phone="list-vault-m" width={586} height={336} />
             </article>
             <article className="lst-tile">
               <h3>Showing scheduler</h3>
               <p>Book visits without the stress. Buyers pick a time you have opened.</p>
-              <img src="/marketing/list-scheduler-v1.webp" alt="" width={578} height={434} />
+              <Pic src="list-scheduler-v2" phone="list-scheduler-m" width={586} height={344} />
             </article>
           </div>
         </section>
       </div>
 
       <QuoteBand
-        quote="I listed it myself, saw every view and saved home, and compared three offers side by side. I knew exactly what I would keep before I said yes."
+        quote="We almost jumped on the highest offer before looking past the price tag. Seeing the real payout side by side on throuly completely changed our minds."
         name="Michael Henderson"
         role="Seller, Bayside, NY"
         photo="/marketing/list-quote.jpg"
@@ -303,15 +312,15 @@ const css = `
   /* the dashboard stage is 662 tall; the accepted-offer card hangs over its bottom edge */
   .lst-stage { position: relative; height: 662px; }
   .lst-stage img { position: absolute; left: 0; top: 0; }
-  /* Tools: two 628px tiles, 24px apart, no section padding (Figma "Tools" row) */
+  /* Tools: two 628 x 446 tiles, 24px apart, no section padding (Figma "Tools" row) */
   .lst-tools { padding: 0; }
   .lst-tools .mkt-container.lst-tools-grid { grid-template-columns: 628px 628px; gap: 24px; align-items: start; }
-  .lst-tile { padding: 24px; gap: 8px; }
-  .lst-tile { height: 552px; }
-  .lst-tile img { width: 578px; height: 434px; }
+  .lst-tile { height: 446px; padding: 20px; gap: 8px; }
+  .lst-tile img { width: 586px; margin-top: 0; }
 }
 @media (max-width: 759px) {
-  .lst-ctas { flex-direction: column; align-self: stretch; }
-  .mkt-root .lst .lst-ctas .mkt-btn { width: 100%; }
+  .lst-hero { padding-bottom: 0; }
+  .lst-offers-pic { border-radius: 16px; }
+  .lst-tile { padding: 20px; border-radius: 16px; }
 }
 `

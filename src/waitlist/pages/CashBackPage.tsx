@@ -60,7 +60,7 @@ export default function CashBackPage() {
             <div>
               <p className="cb-kicker">Equity</p>
               <h1>Keep more of the commission, buying or selling.</h1>
-              <p className="cb-lead">Buyers get most of the buyer-side commission back at closing, as equity or toward closing costs. Sellers pay one flat fee instead of a listing percentage, so more of the sale stays with them.</p>
+              <p className="cb-lead">Buying? Get most of the buyer-side commission back at closing, as equity or toward closing costs. Selling? Pay one flat fee, so you don’t lose your equity to commission.</p>
               <div className="cb-actions">
                 <Link className="mkt-btn cb-btn cb-btn-ghost" to="/signup?role=buy">Start free</Link>
                 <a className="mkt-btn cb-btn cb-btn-light" href="#tours">Book a tour</a>

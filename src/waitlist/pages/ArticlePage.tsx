@@ -3,15 +3,17 @@ import { SiteLink as Link } from '../SiteLink'
 import { Navigate, useLocation } from 'react-router-dom'
 import { MarketingLayout } from '../MarketingLayout'
 import { ResourceTabs } from '../MarketingTabs'
+import { SEO } from '@/components/seo/SEO'
 import { Shot } from './shots'
+import { POST_AUTHOR, POSTS, postHref, type Post } from './posts'
+import { POST_BODIES, type Block } from './postBodies'
 import { pageScrollTo } from '../pageScroll'
 
 const PHONE = 'how-to-make-an-offer-without-giving-out-your-phone-number'
 
+// Earlier guides. They still open by their links but are no longer listed on the blog.
 type Guide = {
   slug: string
-  /* Opens by its link, but is not suggested under “Keep reading” */
-  unlisted?: boolean
   title: string
   excerpt: string
   topic: string
@@ -116,7 +118,6 @@ const GUIDES: Guide[] = [
     section: 'Security',
     ...ED,
     updated: 'Updated December 2026, 3 min read',
-    unlisted: true,
     heading: 'One phone call stops it',
     paragraphs: [
       'Criminals watch for home sales. Just before closing, they send an email that looks like it is from your attorney, lender or title company, with new wire instructions. The money goes to them, and it is very hard to get back.',
@@ -126,7 +127,6 @@ const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-read-a-cap-rate-in-five-minutes',
-    unlisted: true,
     title: 'How to read a cap rate in five minutes',
     excerpt: 'One number tells you how hard a rental works. Here is how to find it, and when to ignore it.',
     topic: 'Investing',
@@ -146,7 +146,6 @@ const GUIDES: Guide[] = [
   },
   {
     slug: 'atlanta-rentals-where-yields-still-hold',
-    unlisted: true,
     title: 'Atlanta rentals: where yields still hold',
     excerpt: 'Five zip codes that beat the city average.',
     topic: 'Buying',
@@ -173,10 +172,10 @@ const STEPS = [
   ['Send it under your alias', 'The seller gets the offer with your badges. Replies arrive in your throuly inbox, so your information stays private.'],
 ]
 
-function keepReading(current: string) {
-  const listed = GUIDES.filter((guide) => !guide.unlisted && guide.slug !== current)
-  // Figma's offer article is followed by the three New York guides, not the featured post
-  return (current === PHONE ? listed.slice(1) : listed).slice(0, 3)
+// The next three posts after this one, going back to the start at the end
+function keepReading(current?: string) {
+  const at = POSTS.findIndex((post) => post.slug === current)
+  return [1, 2, 3].map((step) => POSTS[(at + step) % POSTS.length])
 }
 
 function ArrowIcon({ size = 16, stroke = 1.2 }: { size?: number; stroke?: number }) {
@@ -211,7 +210,7 @@ function Byline({ initials, author, updated }: { initials: string; author: strin
   )
 }
 
-function KeepReading({ current }: { current: string }) {
+function KeepReading({ current }: { current?: string }) {
   const posts = keepReading(current)
   return (
     <section className="keep">
@@ -219,8 +218,8 @@ function KeepReading({ current }: { current: string }) {
         <h2>Keep reading</h2>
         <div className="post-grid">
           {posts.map((post) => (
-            <Link key={post.slug} className="post-card" to={`/resources/${post.slug}`}>
-              <Shot src={post.image} alt={post.alt} />
+            <Link key={post.slug} className="post-card" to={postHref(post)}>
+              <Shot src={post.image} alt="" />
               <p className="meta">
                 <span className="tag">{post.topic}</span>
                 <span>{post.minutes}</span>
@@ -287,7 +286,7 @@ function PhoneArticle() {
           <Link className="offer-btn" to="/signup?role=buy">Start searching <ArrowIcon size={20} stroke={1.5} /></Link>
         </aside>
       </div>
-      <KeepReading current={PHONE} />
+      <KeepReading />
     </>
   )
 }
@@ -306,7 +305,78 @@ function GuideArticle({ guide }: { guide: Guide }) {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <KeepReading current={guide.slug} />
+      <KeepReading />
+    </>
+  )
+}
+
+function PostBlock({ block }: { block: Block }) {
+  if ('p' in block) return <p>{block.p}</p>
+  if ('h2' in block) return <h2>{block.h2}</h2>
+  if ('tip' in block) return <p className="tip"><strong>throuly tip:</strong> {block.tip}</p>
+  if ('link' in block) return <p><Link className="inline-cta" to={block.to}>{block.link}</Link></p>
+  if ('photo' in block) return <Shot className="hero-shot" src={`/marketing/blog-${block.photo}.webp`} alt={block.alt} />
+  if ('shot' in block) {
+    return (
+      <figure className={`visual is-${block.shot}`}>
+        <picture>
+          <source media="(max-width: 759px)" srcSet={`/marketing/blog-shot-${block.shot}-m.webp`} />
+          <img src={`/marketing/blog-shot-${block.shot}.webp`} alt={block.alt} loading="lazy" />
+        </picture>
+        <figcaption>{block.caption}</figcaption>
+      </figure>
+    )
+  }
+  if ('luna' in block) {
+    return (
+      <div className="visual luna">
+        <p className="is-you"><b>You</b>{block.luna[0]}</p>
+        <p><b>Luna</b>{block.luna[1]}</p>
+      </div>
+    )
+  }
+  const { from, points } = block
+  if (from) {
+    return (
+      <ol start={from}>
+        {points.map(([title, body], index) => (
+          <li key={title}>
+            <span aria-hidden="true">{from + index}</span>
+            <div><strong>{title}</strong><p>{body}</p></div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  return (
+    <ul className="points">
+      {points.map(([title, body]) => (
+        <li key={title}><div><strong>{title}</strong><p>{body}</p></div></li>
+      ))}
+    </ul>
+  )
+}
+
+function PostArticle({ post }: { post: Post }) {
+  return (
+    <>
+      <SEO title={`${post.title} | throuly`} description={post.excerpt} path={postHref(post)} />
+      <div className="article-col">
+        <Crumbs section={post.topic} />
+        <h1 className="article-title">{post.title}</h1>
+        <p className="article-dek">{post.excerpt}</p>
+        <Byline initials="th" author={POST_AUTHOR} updated={`December 2026, ${post.minutes}`} />
+        <Shot className="hero-shot" src={post.image} alt="" />
+        {POST_BODIES[post.id].map((block, index) => <PostBlock key={index} block={block} />)}
+        <aside className="offer-cta">
+          <div>
+            <h2>{post.cta.title}</h2>
+            <p>{post.cta.body}</p>
+          </div>
+          <Link className="offer-btn" to={post.cta.to}>{post.cta.label} <ArrowIcon size={20} stroke={1.5} /></Link>
+        </aside>
+      </div>
+      <KeepReading current={post.slug} />
     </>
   )
 }
@@ -318,6 +388,7 @@ const MOVED: Record<string, string> = {
 
 export default function ArticlePage() {
   const slug = useLocation().pathname.replace(/\/$/, '').split('/').pop() ?? ''
+  const post = POSTS.find((item) => item.slug === slug)
   const guide = GUIDES.find((item) => item.slug === slug)
 
   useEffect(() => {
@@ -330,7 +401,7 @@ export default function ArticlePage() {
     <MarketingLayout>
       <ResourceTabs active="blog" />
       <article className="article art-page">
-        {slug === PHONE || !guide ? <PhoneArticle /> : <GuideArticle guide={guide} />}
+        {post ? <PostArticle post={post} /> : slug === PHONE || !guide ? <PhoneArticle /> : <GuideArticle guide={guide} />}
       </article>
       <style>{`
         /* Base styles copy the 375 phone frame; wider breakpoints follow */
@@ -599,6 +670,40 @@ export default function ArticlePage() {
 
         @media (prefers-reduced-motion: reduce) {
           .art-page *, .art-page *::before, .art-page *::after { transition: none !important; }
+        }
+
+        /* Figma blog posts (Dec 2026) */
+        .art-page .article-col { gap: 24px; padding: 32px 0 40px; }
+        .art-page .crumbs a, .art-page .crumbs a:hover { color: #2e3a66; }
+        .art-page .avatar, .art-page .article-col li > span { background: #f7f7fc; color: #0a1536; }
+        .art-page .article-title { font-size: 30px; line-height: 36px; }
+        .art-page .article-col > p { font-size: 18px; line-height: 28px; }
+        .art-page .article-col > .crumbs { color: #5f647c; font-size: 14px; line-height: 20px; }
+        .art-page .article-col > .article-dek { color: #5f647c; }
+        .art-page .hero-shot { aspect-ratio: 16 / 9; }
+        .art-page .article-col ol, .art-page .points { display: flex; flex-direction: column; gap: 20px; margin: 0; padding: 0; list-style: none; }
+        .art-page .points li { padding-left: 16px; border-left: 2px solid rgba(0, 9, 41, .18); }
+        .art-page .article-col > .tip { padding: 8px 20px; border-left: 3px solid #2e3a66; }
+        .art-page .tip strong { font-weight: 600; }
+        .art-page .inline-cta { color: #000929; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .art-page .visual { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 20px; box-sizing: border-box; border-radius: 16px; background: #f6f7fa; }
+        .art-page .visual img { display: block; width: 100%; height: auto; }
+        .art-page .visual figcaption { color: #5f647c; font-size: 12px; line-height: 16px; text-align: center; }
+        .art-page .luna p { align-self: flex-start; max-width: 452px; margin: 0; padding: 12px 16px; box-sizing: border-box; border-radius: 14px; background: #fff; color: #000929; font-size: 16px; line-height: 24px; }
+        .art-page .luna p.is-you { align-self: flex-end; background: #000929; color: #fff; }
+        .art-page .luna b { display: block; font-size: 13px; line-height: 20px; font-weight: 600; }
+        .art-page .offer-cta { align-items: flex-start; padding: 20px; }
+        .art-page .offer-btn { padding: 0 16px; }
+        .art-page .keep .tag { height: auto; padding: 0; background: none; }
+        .art-page .post-card .read, .art-page .post-card .read svg, .art-page .post-card:hover h3 { color: #2e3a66; }
+        @media (min-width: 760px) {
+          .art-page .article-col { padding: 44px 0; }
+          .art-page .article-title { font-size: 44px; line-height: 52px; }
+          .art-page .offer-cta { align-items: center; }
+          .art-page .visual.is-afford img, .art-page .visual.is-messages img { width: 460px; }
+        }
+        @media (min-width: 1200px) {
+          .art-page .article-title { font-size: 48px; line-height: 56px; }
         }
         .art-page .seller-card { display: block; width: min(361px, 100%); height: auto; margin: 0 auto; }
 `}</style>

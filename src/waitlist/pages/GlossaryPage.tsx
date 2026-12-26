@@ -152,8 +152,7 @@ const css = `
 .gl-stages small, .gl-stages em { color: #616678; font-size: 12px; line-height: 17px; font-style: normal; font-variant-numeric: tabular-nums; }
 .gl-stages button.is-on { background: #000929; border-color: #000929; color: #fff; }
 .gl-stages button.is-on small, .gl-stages button.is-on em { color: #b2bad1; }
-.gl-note { position: relative; margin-top: 28px; padding: 16px 24px 16px 44px; background: #f3f4fa; border: 1px solid #dbdeeb; border-radius: 14px; }
-.gl-note::before { content: ''; position: absolute; left: 24px; top: 17px; bottom: 17px; width: 3px; background: #000929; border-radius: 2px; }
+.gl-note { position: relative; margin-top: 28px; padding: 16px 24px; background: #f3f4fa; border: 1px solid #dbdeeb; border-radius: 14px; }
 .gl-note strong { display: block; color: #000929; font-size: 15px; line-height: 21px; font-weight: 600; }
 .gl-note p { margin-top: 4px; color: #616678; font-size: 14px; line-height: 22px; }
 

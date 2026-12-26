@@ -2,9 +2,10 @@ import { SiteLink as Link } from './SiteLink'
 
 type TabItem = { id: string; label: string; to: string }
 
-function TabBar({ label, active, items }: { label: string; active: string; items: TabItem[] }) {
+/* stacked: on phones the label sits above the tabs, for bars too long to share one row */
+function TabBar({ label, active, items, stacked }: { label: string; active: string; items: TabItem[]; stacked?: boolean }) {
   return (
-    <nav className="mkt-tabs" aria-label={label}>
+    <nav className={stacked ? 'mkt-tabs is-stacked' : 'mkt-tabs'} aria-label={label}>
       <div className="mkt-container mkt-tabs-bar">
         <span className="mkt-tabs-label">{label}</span>
         <div className="mkt-tabs-list">
@@ -37,6 +38,7 @@ export function AnalyzerTabs({ active }: { active: 'market' | 'rent' | 'readines
   return (
     <TabBar
       label="Analyzer"
+      stacked
       active={active}
       items={[
         { id: 'readiness', label: 'Home readiness', to: '/analyzer/readiness' },
